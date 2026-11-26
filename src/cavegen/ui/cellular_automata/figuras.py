@@ -108,11 +108,14 @@ def fatia(matriz: np.ndarray, eixo: str, indice: int) -> np.ndarray:
     return corte.T if eixo == "largura" else corte
 
 
-def figura_cortes(paineis: list, eixo: str) -> go.Figure:
+def figura_cortes(paineis: list, eixo: str,
+                  limites_peso: tuple[float, float] | None = None) -> go.Figure:
     """
         Cortes lado a lado na mesma posição, como seed | resultado | peso.
         paineis: lista de (titulo, corte 2D, "binario" ou "peso").
         eixo: uma das chaves de EIXOS_CORTE, para rotular os eixos.
+        limites_peso: (mínimo, máximo) do peso no volume inteiro, para a cor não
+            mudar de escala a cada corte; None usa o mínimo e o máximo do corte.
     """
     _, rotulo_x, rotulo_y = EIXOS_CORTE[eixo]
     figura = make_subplots(rows=1, cols=len(paineis), horizontal_spacing=0.04,
@@ -126,11 +129,14 @@ def figura_cortes(paineis: list, eixo: str) -> go.Figure:
                 hovertemplate="x=%{x} y=%{y}<br>%{z}<extra></extra>",
             )
         else:
-            # A paleta vai do mínimo (vermelho) ao máximo (azul) do corte. Com zmid=0 o
+            # A paleta vai do mínimo (vermelho) ao máximo (azul) do volume. Com zmid=0 o
             # plotly espelhava o extremo mais longe do zero e gastava metade da escala
-            # num lado sem valores, como o positivo de um peso só negativo.
+            # num lado sem valores, como o positivo de um peso só negativo. Sem limites
+            # fixos, cada corte esticava a paleta na própria faixa e um peso baixo podia
+            # sair azul só por ser o maior daquele corte.
+            zmin, zmax = limites_peso if limites_peso is not None else (None, None)
             trace = go.Heatmap(
-                z=corte, colorscale="RdBu",
+                z=corte, colorscale="RdBu", zmin=zmin, zmax=zmax,
                 colorbar=dict(title="peso", thickness=12, len=0.8),
                 hovertemplate="x=%{x} y=%{y}<br>peso=%{z:.2f}<extra></extra>",
             )

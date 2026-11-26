@@ -362,7 +362,7 @@ def aba_cortes(execucao: Execucao) -> None:
     tamanho = execucao.final.shape[eixo_matriz]
     indice = coluna_indice.slider("posição do corte", 0, tamanho - 1, tamanho // 2)
 
-    paineis = []
+    paineis, limites_peso = [], None
     if execucao.seed is not None:
         paineis.append(("seed (passo 0)", fatia(execucao.seed, eixo, indice), "binario"))
     paineis.append((f"resultado (passo {execucao.iterations})",
@@ -372,11 +372,13 @@ def aba_cortes(execucao: Execucao) -> None:
         peso = preparar_peso(carregar_peso(execucao.peso_id), execucao.modo_peso)
         paineis.append((f"peso {execucao.peso_id:03d}{sufixo_modo_peso(execucao.modo_peso)}",
                         fatia(peso, eixo, indice), "peso"))
+        # A escala é a do volume todo: a mesma cor é o mesmo peso em qualquer corte.
+        limites_peso = (float(np.min(peso)), float(np.max(peso)))
 
-    st.plotly_chart(figura_cortes(paineis, eixo), width="stretch")
+    st.plotly_chart(figura_cortes(paineis, eixo, limites_peso), width="stretch")
     st.caption("verde = vazio (caverna), cinza = rocha. No peso, a cor vai do menor valor "
-               "do corte (vermelho, fora da caverna de referência) ao maior (azul); o "
-               "branco fica no meio da faixa, não no zero.")
+               "do volume (vermelho, fora da caverna de referência) ao maior (azul), igual "
+               "em todos os cortes; o branco fica no meio da faixa, não no zero.")
 
 
 @st.fragment

@@ -203,6 +203,15 @@ class FigurasTests(unittest.TestCase):
         self.assertIsNone(heatmap.zmid)
         self.assertNotEqual(heatmap.zauto, False)
 
+    def test_corte_do_peso_segue_os_limites_do_volume_e_nao_os_do_corte(self) -> None:
+        # O corte só tem pesos baixos; com a escala do volume eles não saem azuis.
+        corte = np.array([[-6.0, -5.0], [-5.5, -4.0]])
+        figura = figura_cortes([("peso", corte, "peso")], "altura", limites_peso=(-6.0, 10.0))
+        heatmap = figura.data[0]
+
+        self.assertEqual((heatmap.zmin, heatmap.zmax), (-6.0, 10.0))
+        self.assertIsNone(heatmap.zmid)
+
 
 @unittest.skipIf(importlib.util.find_spec("streamlit") is None, "extra ui não instalado")
 class AppTests(unittest.TestCase):
