@@ -51,7 +51,7 @@ def celulas_visiveis(matriz: np.ndarray) -> np.ndarray:
 
 def figura_3d(matriz: np.ndarray, border_treatment: str, modo: str = "vizinhos",
               paleta: str = "Purp", so_superficie: bool = True, titulo: str = "",
-              com_escala: bool = True) -> go.Figure:
+              com_escala: bool = True, escala_ponto: float = 1.0) -> go.Figure:
     """
         Nuvem 3D de um passo do CA, nos modos de cor do plot.py.
         matriz: matriz binária do passo.
@@ -61,6 +61,7 @@ def figura_3d(matriz: np.ndarray, border_treatment: str, modo: str = "vizinhos",
         so_superficie: desenha só as células visíveis (ver celulas_visiveis).
         titulo: texto no topo da figura.
         com_escala: desenha a barra de cores à esquerda do cubo.
+        escala_ponto: multiplicador do tamanho do ponto, que já segue a resolução.
     """
     vivas = np.asarray(matriz, dtype=bool)
     desenhadas = celulas_visiveis(vivas) if so_superficie else vivas
@@ -85,6 +86,7 @@ def figura_3d(matriz: np.ndarray, border_treatment: str, modo: str = "vizinhos",
         limites_cor=limites,
         paleta=paleta,
         opacidades=opacidades,
+        escala_ponto=escala_ponto,
     )
     if not com_escala:
         # Sem a barra, a margem esquerda que ela ocupava volta para o cubo.
