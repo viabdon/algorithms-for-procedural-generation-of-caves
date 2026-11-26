@@ -85,6 +85,9 @@ EXPLICACAO_MODOS_PESO = {
 }
 AJUDA_SUPERFICIE = ("Desenha só as células vivas que encostam em rocha ou na borda. As "
                     "do miolo ficam escondidas de qualquer jeito, e tirá-las alivia o navegador.")
+AJUDA_PONTO = ("Multiplica o tamanho padrão do ponto, que já acompanha a resolução (64³ "
+               "dá 4 px). Menor mostra o interior da nuvem; maior mostra a forma fechada.")
+ESCALAS_PONTO = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
 
 
 # --- cache: tudo o que lê disco ou monta figura pesada -----------------------
@@ -106,12 +109,13 @@ def carregar_resultado(result_id: int) -> dict:
 
 @st.cache_resource(max_entries=16, show_spinner="montando a nuvem 3D...")
 def nuvem_3d(chave: int, passo: int, _matriz, borda: str, modo: str, paleta: str,
-             so_superficie: bool, com_escala: bool = True):
+             so_superficie: bool, com_escala: bool = True, escala_ponto: float = 1.0):
     """
         figura_3d guardada por (execução, passo, visual). O underscore em _matriz
         tira a matriz do hash: quem identifica o volume é a chave da execução.
     """
-    return figura_3d(_matriz, borda, modo, paleta, so_superficie, com_escala=com_escala)
+    return figura_3d(_matriz, borda, modo, paleta, so_superficie, com_escala=com_escala,
+                     escala_ponto=escala_ponto)
 
 
 # --- rótulos -----------------------------------------------------------------
@@ -336,6 +340,8 @@ def aba_3d(execucao: Execucao) -> None:
     with coluna_controles:
         st.radio("cor", MODOS_COR, index=MODOS_COR.index("vizinhos"), key="modo")
         st.selectbox("paleta", PALETAS, index=PALETAS.index("Purp"), key="paleta")
+        st.select_slider("tamanho do ponto", ESCALAS_PONTO, value=1.0, key="escala_ponto",
+                         format_func=lambda escala: f"{escala:g}x", help=AJUDA_PONTO)
         st.toggle("só superfície", value=True, key="superficie", help=AJUDA_SUPERFICIE)
         desenhadas = (int(celulas_visiveis(execucao.final).sum())
                       if st.session_state.superficie else int(execucao.final.sum()))
@@ -350,7 +356,7 @@ def figura_do_passo(execucao: Execucao, passo: int, com_escala: bool = True):
     matriz = execucao.final if passo < 0 else execucao.passos[passo]
     return nuvem_3d(st.session_state.chave, passo, matriz, execucao.border_treatment,
                     st.session_state.modo, st.session_state.paleta,
-                    st.session_state.superficie, com_escala)
+                    st.session_state.superficie, com_escala, st.session_state.escala_ponto)
 
 
 @st.fragment

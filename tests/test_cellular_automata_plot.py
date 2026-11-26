@@ -39,6 +39,7 @@ from cavegen.generators.cellular_automata.plot import (
 )
 from cavegen.generators.cellular_automata.results import load_result, result_path
 from cavegen.sdf.manipulacao import comprimir_log
+from cavegen.tools.plot_volumes import TAMANHO_PONTO_MAX, TAMANHO_PONTO_MIN, tamanho_do_ponto
 
 
 class PlotTests(unittest.TestCase):
@@ -93,6 +94,25 @@ class CorPorVizinhosTests(unittest.TestCase):
         self.assertEqual(sum(len(t.x) for t in nuvem), int(matriz.sum()))
         self.assertEqual(sum(bool(t.marker.showscale) for t in nuvem), 1)
         self.assertEqual(nuvem[-1].marker.opacity, max(t.marker.opacity for t in nuvem))
+
+    def test_tamanho_do_ponto_segue_a_caixa_e_nao_a_contagem_de_pontos(self) -> None:
+        # Mesma caixa 64³, um ponto e 6.000 pontos: antes saíam 6 px e 2 px.
+        x, y, z = np.random.default_rng(1).integers(0, 64, size=(3, 6_000))
+        caixa = dict(minimos=[-0.5] * 3, maximos=[63.5] * 3)
+        poucos = figura_volumetrica(x[:1], y[:1], z[:1], z[:1], "teste", **caixa)
+        muitos = figura_volumetrica(x, y, z, z, "teste", **caixa)
+
+        tamanho = poucos.data[0].marker.size
+        self.assertEqual(tamanho, muitos.data[0].marker.size)
+        self.assertEqual(tamanho, tamanho_do_ponto(64))
+
+    def test_tamanho_do_ponto_cai_com_a_resolucao_e_aceita_multiplicador(self) -> None:
+        self.assertGreater(tamanho_do_ponto(32), tamanho_do_ponto(64))
+        self.assertGreater(tamanho_do_ponto(64), tamanho_do_ponto(128))
+        self.assertAlmostEqual(tamanho_do_ponto(64, 2.0), 2 * tamanho_do_ponto(64))
+        # Os extremos ficam presos: o ponto não some nem vira uma bola.
+        self.assertEqual(tamanho_do_ponto(10_000), TAMANHO_PONTO_MIN)
+        self.assertEqual(tamanho_do_ponto(1), TAMANHO_PONTO_MAX)
 
     def test_modo_e_paleta_entram_no_nome_da_figura(self) -> None:
         caminho = caminho_da_figura(7, "vizinhos", "Mint", directory=Path(tempfile.gettempdir()))

@@ -177,6 +177,18 @@ class FigurasTests(unittest.TestCase):
         self.assertFalse(any(trace.marker.showscale for trace in sem.data
                              if trace.type == "scatter3d"))
 
+    def test_figura_3d_multiplica_o_tamanho_do_ponto(self) -> None:
+        matriz = seed_aleatoria(8).astype(bool)
+
+        def tamanhos(figura) -> set:
+            return {trace.marker.size for trace in figura.data
+                    if trace.type == "scatter3d" and trace.mode == "markers"}
+
+        padrao = tamanhos(figura_3d(matriz, "zeros"))
+        dobro = tamanhos(figura_3d(matriz, "zeros", escala_ponto=2.0))
+        self.assertEqual(len(padrao), 1)
+        self.assertEqual(dobro, {2 * tamanho for tamanho in padrao})
+
     def test_evolucao_mostra_as_transicoes_como_o_plot_do_ca(self) -> None:
         execucao = execucao_de(seed_aleatoria())
         para_1, para_0 = transicoes_dos_passos(execucao.passos)

@@ -24,6 +24,12 @@ FAIXA_VERTICAL_HISTORICO = (0.2, 0.8)
 # As pontas escuras das paletas sumiriam no fundo, entao ficam de fora das linhas.
 CONTRASTE_MINIMO_LINHA = 3.0
 
+# Pixels divididos entre os voxels do lado do cubo para achar o tamanho do ponto:
+# 64³ dá 4 px, 128³ dá 2 px, 32³ dá 8 px. Os limites seguram os extremos, onde o
+# ponto sumiria (resolução alta) ou viraria uma bola (resolução baixa).
+PIXELS_DO_CUBO = 256
+TAMANHO_PONTO_MIN, TAMANHO_PONTO_MAX = 1.5, 12.0
+
 def camera_isometrica(elevacao=ELEVACAO, azimute=AZIMUTE, raio=RAIO):
     """Converte elevacao/azimute (convencao matplotlib) para o eye do plotly."""
     e, a = np.radians(elevacao), np.radians(azimute)
@@ -266,10 +272,22 @@ def trace_da_nuvem(x, y, z, valores, tamanho, paleta, limites_cor, opacidade,
     )
 
 
+def tamanho_do_ponto(lado: float, escala: float = 1.0) -> float:
+    """
+        Tamanho do marcador, em pixels, proporcional ao voxel na câmera padrão.
+        O plotly mede o marcador em pixels de tela, não em unidades do cubo, então
+        o tamanho que parece um voxel cai à medida que a resolução sobe.
+        lado: maior dimensão da caixa, em voxels.
+        escala: multiplicador escolhido por quem olha (1 = padrão).
+    """
+    base = np.clip(PIXELS_DO_CUBO / max(float(lado), 1.0), TAMANHO_PONTO_MIN, TAMANHO_PONTO_MAX)
+    return float(base * escala)
+
+
 def figura_volumetrica(x, y, z, valores, titulo, minimos=None, maximos=None,
                     rotulo_escala="intensidade", limites_cor=None,
                     historico=None, total_celulas=None, paleta="Jet", opacidades=None,
-                    viraram_1=None, viraram_0=None):
+                    viraram_1=None, viraram_0=None, escala_ponto=1.0):
     """
         Nuvem 3D; com historico, ganha ao lado as linhas de células por iteração.
         historico: células vivas em cada passo, do 0 (seed) ao último.
@@ -277,6 +295,7 @@ def figura_volumetrica(x, y, z, valores, titulo, minimos=None, maximos=None,
         paleta: nome de uma escala de cor do plotly, como as de PALETAS.
         opacidades: opacidade de cada ponto; sem ela, a nuvem toda fica com 0.7.
         viraram_1, viraram_0: células que mudaram em cada iteração, se conhecidas.
+        escala_ponto: multiplicador do tamanho padrão do ponto (ver tamanho_do_ponto).
     """
     x, y, z, valores = (np.asarray(v) for v in (x, y, z, valores))
     # Sem limites explicitos o plotly normaliza pelo min/max dos proprios dados,
@@ -287,8 +306,9 @@ def figura_volumetrica(x, y, z, valores, titulo, minimos=None, maximos=None,
     maximos = np.asarray(maximos if maximos is not None
                         else [x.max() + 0.5, y.max() + 0.5, z.max() + 0.5], float)
 
-    # Nuvens densas pedem ponto pequeno; poucos pontos somem se ficarem 2px.
-    tamanho = 2 if valores.size > 5_000 else 6
+    # O tamanho vem da caixa, não da contagem de pontos: a mesma caverna sai com o
+    # mesmo ponto em todas as iterações, e só a forma muda de um passo para outro.
+    tamanho = tamanho_do_ponto((maximos - minimos).max(), escala_ponto)
 
     olho = camera_isometrica()
     com_historico = historico is not None
