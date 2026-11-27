@@ -1,6 +1,6 @@
 {
-  "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-  "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+  "source": "../../../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+  "centreline": "../full10x_16cm/centreline.npz",
   "centreline_extraction": null,
   "source_origin_xyz": [
     -52.01074437747145,
@@ -13,8 +13,8 @@
     "fold": "holdout_indian_tunnel",
     "units": "m",
     "plan_id": "cortes_refitos_16cm",
-    "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-    "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+    "source": "../../../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+    "centreline": "../full10x_16cm/centreline.npz",
     "count": 32,
     "voxel_size": 0.16,
     "batch_size": 131072,

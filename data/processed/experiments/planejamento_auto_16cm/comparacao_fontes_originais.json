@@ -3,7 +3,7 @@
     {
       "levantamento": "archamps/PreEtroiture",
       "plano_anterior": "pre_5cm_16cm",
-      "plano": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/auto_pre_5cm_16cm/plan.json",
+      "plano": "../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/auto_pre_5cm_16cm/plan.json",
       "resultado": "planejado",
       "total": 21,
       "completos_antes": 10,
@@ -43,7 +43,7 @@
     {
       "levantamento": "cascadedemotiers/MainGallery",
       "plano_anterior": "las5cm_16cm_rev",
-      "plano": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/plan.json",
+      "plano": "../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/plan.json",
       "resultado": "planejado",
       "total": 63,
       "completos_antes": 44,
@@ -61,7 +61,7 @@
     {
       "levantamento": "cascadedemotiers/MainGallery",
       "plano_anterior": "ramos_adicionais_16cm",
-      "plano": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/plan.json",
+      "plano": "../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/plan.json",
       "resultado": "planejado",
       "total": 14,
       "completos_antes": 1,
@@ -94,7 +94,7 @@
     {
       "levantamento": "markovspodmol/MainGallery",
       "plano_anterior": "las5cm_16cm_rev",
-      "plano": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/plan.json",
+      "plano": "../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/plan.json",
       "resultado": "planejado",
       "total": 65,
       "completos_antes": 46,
@@ -121,7 +121,7 @@
     {
       "levantamento": "markovspodmol/MainGallery",
       "plano_anterior": "ramos_adicionais_16cm",
-      "plano": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/plan.json",
+      "plano": "../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/plan.json",
       "resultado": "planejado",
       "total": 15,
       "completos_antes": 0,
@@ -147,7 +147,7 @@
     {
       "levantamento": "indian_tunnel/Full",
       "plano_anterior": "full10x_16cm_rev",
-      "plano": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/plan.json",
+      "plano": "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/plan.json",
       "resultado": "planejado",
       "total": 32,
       "completos_antes": 9,
@@ -173,7 +173,7 @@
     {
       "levantamento": "indian_tunnel/Full",
       "plano_anterior": "ramos_adicionais_16cm",
-      "plano": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_ramos_adicionais_16cm/plan.json",
+      "plano": "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_ramos_adicionais_16cm/plan.json",
       "resultado": "planejado",
       "total": 2,
       "completos_antes": 0,
