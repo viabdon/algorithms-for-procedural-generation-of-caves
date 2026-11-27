@@ -1,14 +1,41 @@
-# Proposta: linha central percorrida por random walk
+# Linha central percorrida por random walk
 
-**Estado: proposta de 27/11/2026 (Felipe). A etapa 1 foi implementada
-em [`centreline_walk.py`](../../../src/cavegen/datastream/centreline_walk.py)
-e testada em duas junções de Cascade de Môtiers
-([resultado](#resultado-do-primeiro-ensaio-27112026)). Ainda não entra
-no planejador de recortes nem na busca de junções.**
-Este documento registra a primeira etapa da ideia. As etapas de
-correção seguintes e a organização da função ainda serão decididas.
-A implementação deve ficar separada do código atual para que as duas
-linhas centrais possam ser comparadas no mesmo lote de junções.
+**Estado em 27/11/2026 (Felipe):** a etapa 1 está implementada em
+[`centreline_walk.py`](../../../src/cavegen/datastream/centreline_walk.py)
+e foi testada em duas junções de Cascade de Môtiers
+([resultado](#resultado-do-primeiro-ensaio-27112026)). O código fica
+separado do fluxo atual e ainda não entra no planejador de recortes nem
+na busca de junções. Aguarda a revisão do Pablo antes do merge na
+branch `feat/neural-models`.
+
+O documento começa pela proposta como foi pensada, segue com o ensaio e
+termina com as regras que mudaram ao implementar. As etapas de correção
+seguintes e a organização final da função ainda serão decididas.
+
+## Resumo
+
+As linhas centrais dos recortes vêm de contração laplaciana. Nas
+bifurcações, essa contração corta a quina e deixa o eixo colado à parede
+ou atravessando a rocha, o que impede as tampas da junção. A proposta usa
+o grafo existente só como mapa. O eixo é refeito por um caminhante que
+anda dentro da nuvem de pontos: ele conta os pontos da parede em volta
+para ficar longe das bordas, segue a direção do grafo, evita a boca das
+ramificações e as percorre depois, numa segunda passada.
+
+![Junção 003 de Cascade de Môtiers: eixo atual e linha central do random walk](linha-central-rw-juncao-003.png)
+
+*Junção 003 de Cascade de Môtiers na prévia Plotly do ensaio. Em preto,
+o eixo atual (contração laplaciana do catálogo) com o nó da junção
+(losango). Em vermelho, a rota principal do random walk; em laranja, o
+ramo lateral 48, percorrido a partir do checkpoint. Os pontos coloridos
+são os recortes do plano `las5cm_16cm_rev`; em cinza, a nuvem em volta
+da junção. O eixo atual faz uma quina no nó e corre junto à parede; o
+random walk atravessa a junção pelo meio da galeria.*
+
+Na junção 003, a rota principal passou de 62 para 1 voxel de parede
+cruzado e a folga mediana até a nuvem, de 0,14–0,22 m para 0,46 m. Na
+junção 023, que serve de controle, foi de 16 para 0 voxels e de
+0,63–0,73 m para 1,01 m.
 
 ## O problema nas bifurcações
 
@@ -84,6 +111,11 @@ A nuvem é um levantamento da superfície. O interior da galeria tem
 poucos pontos, que vêm de erros de medição, e a parede tem muitos. Se o
 caminhante está quase batendo na parede direita, o setor da direita fica
 cheio. Se ele está encostando no teto, o setor de cima fica cheio.
+
+Na implementação, cada ponto passou a contar com um peso que cresce
+quanto mais perto ele está do caminhante. A contagem pura não bastou para
+centralizar o eixo; ver
+[o que mudou nas regras](#o-que-mudou-nas-regras-durante-o-ensaio).
 
 ### Pesos que mudam com a proximidade da borda
 
@@ -209,7 +241,13 @@ Separar os dois casos antes de ajustar parâmetros. O ensaio varia:
 
 O tempo de cada configuração entra no registro, medido com
 `track_resources`, para que o custo do kernel maior fique documentado
-com a mesma régua do resto do projeto.
+com a mesma régua do resto do projeto. No ensaio, o tempo foi medido com
+o `ResourceSampler` da mesma régua e guardado no `resultado.json` de cada
+execução, sem ir para a planilha geral de benchmarks.
+
+Na execução, a plotagem do Pablo não foi alterada. O ensaio gera uma
+prévia própria em volta da junção, reaproveitando as funções de
+`crop_preview.py`, com os mesmos botões e a camada do random walk.
 
 ## Resultado do primeiro ensaio (27/11/2026)
 
@@ -224,6 +262,63 @@ são os de uma caixa de ±14,4 m em volta do nó, o mesmo alcance do
 O planejamento do plano `las5cm_16cm_rev`, refeito com caminhos locais,
 reproduziu os 63 recortes do Pablo com a mesma origem, as mesmas
 estações e os mesmos alertas. A plotagem usa esses recortes.
+
+### Algoritmo implementado
+
+A função `walk_junction` recebe os pontos da nuvem, o grafo atual e o nó
+de uma junção. Tudo fica no referencial local do grafo, com origem no
+primeiro nó, o mesmo do planejador de recortes.
+
+1. **Ramos locais.** Cada ramo que toca o nó é orientado para fora dele
+   e cortado a 12 m do nó.
+2. **Rota principal.** Para cada ramo, mede-se o caminho mais longo no
+   grafo que sai do nó por ele. A rota principal junta os dois ramos de
+   maior caminho. Se dois pares ficam a até 5% um do outro, vence o par
+   mais colinear. Os outros ramos ficam pendentes.
+3. **Direção de cada ramo.** É a média dos primeiros 2 m do ramo, porque
+   o grafo está deslocado justamente perto do nó.
+4. **Largada.** O caminhante parte do centro medido da primeira seção
+   transversal quando ela fecha (mesma rotina do recentramento por
+   âncoras). Caso contrário, parte do eixo atual.
+5. **Passo.** A cada passo de 0,16 m, o caminhante avalia 96 direções
+   num cone de 30° em volta da direção atual. Cada direção recebe uma
+   nota:
+
+   ```text
+   nota(d) = guia·(d·t) + inércia·(d·h) − ré·max(0, −d·t)
+             − parede·P(d) − ramificação·R(d) − visitado·V(d)
+   ```
+
+   - `t` é a tangente do grafo no ponto projetado (só a direção, sem
+     atrair o caminhante para a posição do grafo) e `h` é a direção
+     atual.
+   - `P(d)` é a fração de pontos da nuvem no setor de 60° em volta de
+     `d`, dentro do kernel. Cada ponto pesa `1 − distância/raio`, então a
+     parede próxima pesa mais que a distante. O setor mais cheio vale 1.
+   - `R(d)` só age a até 2,5 m do nó: é a componente de `d` na direção
+     do ramo lateral, reduzida com a distância ao nó.
+   - `V(d)` só age na segunda passada: é a fração de trechos já
+     percorridos no setor de `d`.
+6. **Kernel adaptativo.** O kernel começa com 1,0 m de raio. Se enxerga
+   menos de 30 pontos, cresce ×1,5 até 3,0 m. Se nem assim enxerga a
+   parede por cinco passos, o caminhante para com `fora_da_nuvem`.
+7. **Folga mínima.** Uma direção cujo passo termina a menos de 0,10 m de
+   algum ponto é descartada. Se todas forem descartadas, por causa de
+   pontos de ruído soltos, vale a de maior folga.
+8. **Escolha.** Com `temperature` 0, vence a maior nota. Com temperatura
+   positiva, a direção é sorteada com pesos `exp(nota/temperatura)` por
+   `numpy_rng(seed)`.
+9. **Checkpoints.** Durante a rota principal, guarda-se o ponto em que o
+   caminhante passou mais perto de cada nó com ramo pendente.
+10. **Parada.** O caminhante para em `fim_da_rota` quando a projeção no
+    grafo chega ao fim do trecho, ou em `longe_do_grafo` quando se afasta
+    mais de 2 m do eixo atual (ele saiu da caverna).
+11. **Segunda passada.** De cada checkpoint, um novo caminhante percorre
+    o ramo pendente, com a direção do ramo como guia e penalidade nos
+    trechos já percorridos.
+
+O resultado é uma polilinha para a rota principal e uma para cada ramo,
+além do status de cada passada e dos checkpoints.
 
 ### O que mudou nas regras durante o ensaio
 
@@ -302,21 +397,54 @@ rota principal não subir em direção ao ramo.
 
 ### Como refazer
 
-```bash
-# 1. Nuvem e grafo do HD em data/raw/CascadeDeMotiers/MainGallery/{pointclouds,centreline}/
-# 2. Recortes: entrada.json com os parâmetros de las5cm_16cm_rev e caminhos relativos
-uv run python -c "from pathlib import Path; from cavegen.datastream.crop_planner import propose_crops; propose_crops(Path('data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/entrada.json'), Path('data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes'))"
-# 3. Caixa de pontos de cada junção (juncao_NNN_pontos.npy + juncao_NNN.json com origem e nó)
-# 4. Ensaio e plotagem
-uv run python -m cavegen.datastream.centreline_walk_trial --juncao juncao_003 \
-    --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes \
-    --rotulo base   # --param kernel_radius=1.4 para variar
-```
+O código está em
+[`centreline_walk.py`](../../../src/cavegen/datastream/centreline_walk.py)
+(o caminhante) e
+[`centreline_walk_trial.py`](../../../src/cavegen/datastream/centreline_walk_trial.py)
+(recorte da caixa, métricas e plotagem). Os testes estão em
+[`tests/test_centreline_walk.py`](../../../tests/test_centreline_walk.py).
+Eles usam um Y sintético com o nó do grafo deslocado em direção ao ramo,
+e os testes da rota principal falham com a contagem pura em setores de
+30°.
+
+1. Copiar do HD para `data/raw/`, com a mesma estrutura de pastas:
+   `CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las`
+   e, em `CascadeDeMotiers/MainGallery/centreline/`, os arquivos
+   `CascadeDeMotiers_MainGallery_nodes_from_LBC.txt` e
+   `CascadeDeMotiers_MainGallery_links_from_LBC.txt`. A nuvem de 2 mm
+   (~55 GB) não é usada.
+2. Refazer os recortes: criar
+   `data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/entrada.json`
+   com o objeto `parameters` do
+   [`plan.json` do Pablo](../../../data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/plan.json),
+   trocando `source` e `centreline` por
+   `../../../../raw/CascadeDeMotiers/MainGallery/...`. Depois:
+
+   ```bash
+   uv run python -c "from pathlib import Path; from cavegen.datastream.crop_planner import propose_crops; d = Path('data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev'); propose_crops(d / 'entrada.json', d / 'recortes')"
+   ```
+
+3. Rodar o ensaio. Na primeira vez, `--nuvem` e `--no` recortam a caixa
+   de pontos da junção. O nó está nas coordenadas da nuvem, tirado de
+   `no_xyz` no
+   `data/processed/experiments/juncoes_auto/recentramento_ancoras_003_023_16cm/resultados.json`.
+
+   ```bash
+   uv run python -m cavegen.datastream.centreline_walk_trial --juncao juncao_003        --nuvem data/raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las        --no 2537657.327 1195235.534 775.26        --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes
+   # Controle: --juncao juncao_023 --no 2537858.786 1195201.517 769.226
+   ```
+
+4. Variar parâmetros: com a caixa já recortada, basta repetir sem
+   `--nuvem`/`--no` e com um rótulo novo, por exemplo
+   `--rotulo kernel_radius_1_4 --param kernel_radius=1.4`.
 
 Cada execução grava `resultado.json` e `juncao_NNN.html` em
 `data/processed/experiments/linha_central_rw/juncoes/juncao_NNN/ROTULO/`.
-A plotagem tem os mesmos botões da prévia dos recortes: nuvem,
-recortes, tampas, linha central atual e linha central RW.
+O JSON tem os parâmetros, a rota escolhida, os checkpoints, as métricas
+dos dois eixos, o tempo e as coordenadas do random walk. A plotagem tem
+os mesmos botões da prévia dos recortes: nuvem, recortes, tampas, linha
+central atual e linha central RW. Esses arquivos são regeneráveis e
+ficam fora do Git.
 
 ## Como avaliar
 
