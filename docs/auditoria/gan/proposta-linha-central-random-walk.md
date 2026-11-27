@@ -1,6 +1,10 @@
 # Proposta: linha central percorrida por random walk
 
-**Estado: proposta de 27/11/2026 (Felipe), ainda não implementada.**
+**Estado: proposta de 27/11/2026 (Felipe). A etapa 1 foi implementada
+em [`centreline_walk.py`](../../../src/cavegen/datastream/centreline_walk.py)
+e testada em duas junções de Cascade de Môtiers
+([resultado](#resultado-do-primeiro-ensaio-27112026)). Ainda não entra
+no planejador de recortes nem na busca de junções.**
 Este documento registra a primeira etapa da ideia. As etapas de
 correção seguintes e a organização da função ainda serão decididas.
 A implementação deve ficar separada do código atual para que as duas
@@ -206,6 +210,113 @@ Separar os dois casos antes de ajustar parâmetros. O ensaio varia:
 O tempo de cada configuração entra no registro, medido com
 `track_resources`, para que o custo do kernel maior fique documentado
 com a mesma régua do resto do projeto.
+
+## Resultado do primeiro ensaio (27/11/2026)
+
+O ensaio usou a junção 003 de Cascade de Môtiers, que liga os ramos 19,
+27 e 48. É o caso da auditoria do eixo: o recentramento não encontrou
+âncoras e o eixo cruzava parede nos três ramos. A junção 023 (ramos 14,
+15 e 16), a única que fecha volume, serviu de controle. A nuvem é o LAS
+de 5 cm, e o grafo é o fornecido pelo catálogo (`*_from_LBC`). Os pontos
+são os de uma caixa de ±14,4 m em volta do nó, o mesmo alcance do
+`junction_fallback`. Os eixos foram comparados até 12 m do nó.
+
+O planejamento do plano `las5cm_16cm_rev`, refeito com caminhos locais,
+reproduziu os 63 recortes do Pablo com a mesma origem, as mesmas
+estações e os mesmos alertas. A plotagem usa esses recortes.
+
+### O que mudou nas regras durante o ensaio
+
+| Regra | Por que mudou |
+| --- | --- |
+| Contagem por setor ponderada pela proximidade, com setores de 60° | Com contagem pura em setores de 30°, o caminhante só evitava a parede e ficava parado a ~0,5 m do eixo. A ponderação faz a parede próxima pesar mais, como na regra dos pesos graduais, e centraliza o caminhante. |
+| Passo proibido a menos de 10 cm da nuvem | No Y sintético, o caminhante do ramo lateral atravessou a parede numa emenda da superfície e seguiu por fora. |
+| Kernel adaptativo, de 1,0 m até 3,0 m | Na junção 023 a galeria tem raio de ~1,1 m. Com o kernel centrado, ele não via parede e parava achando que tinha saído da nuvem. |
+| Rota principal pelo maior caminho no grafo | A regra do par mais colinear escolheu, na 023, um ramo que termina em 5,5 m. O maior caminho a partir do nó escolhe as duas galerias que continuam. Empates de até 5% vão para o par mais colinear. |
+| Parada `longe_do_grafo` a mais de 2 m do eixo atual | Com peso de parede 4, o caminhante saiu da caverna e andou por fora sem nenhum alerta. A folga até a nuvem também é alta do lado de fora, então ela sozinha não mostra o problema. |
+
+### Parâmetros usados
+
+| Parâmetro | Valor | Significado |
+| --- | ---: | --- |
+| `step` | 0,16 m | Um voxel por passo. |
+| `kernel_radius` / `kernel_max_radius` / `kernel_growth` | 1,0 / 3,0 m / ×1,5 | Kernel inicial, teto e crescimento quando há menos de `wall_min_points` pontos. |
+| `wall_min_points` | 30 | Mínimo de pontos para o kernel contar como parede. |
+| `sector_angle` | 60° | Meia-abertura do setor de cada direção candidata. |
+| `proximity_falloff` | 1 | Peso de cada ponto: `(1 − d/raio)^1`. Zero volta à contagem pura. |
+| `candidates` / `max_turn` | 96 / 30° | Direções candidatas num cone de 30° em volta da direção atual. |
+| `min_clearance` | 0,10 m | Folga mínima no fim de cada passo. |
+| `guide_weight` / `guide_lookahead` | 1,0 / 1,0 m | Guia pela tangente do grafo, sem atrair para a posição dele. |
+| `inertia_weight` | 1,0 | Mantém a direção anterior. |
+| `reverse_weight` | 4,0 | Penaliza andar contra o sentido do grafo. |
+| `wall_weight` | 2,0 | Medo das bordas. |
+| `branch_weight` / `branch_radius` / `branch_probe` | 1,0 / 2,5 m / 2,0 m | Desvio da ramificação até 2,5 m do nó. A direção do ramo é a média dos primeiros 2 m. |
+| `visited_weight` | 2,0 | Penaliza trechos já percorridos na segunda passada. |
+| `max_graph_distance` | 2,0 m | Parada `longe_do_grafo`. |
+| `temperature` / `seed` | 0 / 0 | Escolha determinística. Com temperatura maior que zero, o sorteio usa `numpy_rng(seed)`. |
+
+### Eixo atual contra o caminhante
+
+| Junção | Trecho | Parede cruzada (voxels) | Folga mediana | Folga p10 |
+| --- | --- | ---: | ---: | ---: |
+| 003 | Rota principal, ramos 19 + 27 (eixo atual) | 62 | 0,14–0,22 m | 0,04–0,05 m |
+| 003 | Rota principal (RW) | 1 | 0,46 m | 0,26 m |
+| 003 | Ramo 48 (eixo atual / RW) | 4 / 0 | 0,13 / 0,41 m | |
+| 023 | Rota principal, ramos 15 + 16 (eixo atual) | 16 | 0,63–0,73 m | 0,07–0,21 m |
+| 023 | Rota principal (RW) | 0 | 1,01 m | 0,74 m |
+| 023 | Ramo 14 (eixo atual / RW) | 0 / 0 | 1,10 / 1,15 m | |
+
+Nas seções transversais da 003, o eixo atual corre colado ao piso e o
+caminhante fica no meio da galeria. O voxel restante e os cruzamentos da
+primeira versão eram pontos soltos de ruído dentro da galeria, não
+parede. O caminhante passou pela junção a 1,45 m do nó do grafo na 003
+e a 0,34 m na 023. Cada junção levou de 0,9 a 1,9 s.
+
+### Variação de parâmetros
+
+| Variante | Junção 003 | Junção 023 |
+| --- | --- | --- |
+| Kernel 0,6 m | 0 voxels, folga 0,49 m | 0 voxels, folga 1,00 m |
+| Kernel 1,4 m | 37 voxels, folga 0,25 m: pior | 0 voxels, folga 1,06 m |
+| Peso da parede 1 | igual à base | folga 0,84 m |
+| Peso da parede 4 | saiu da caverna (`longe_do_grafo`) | igual à base |
+| Peso da ramificação 0 ou 2 | igual à base | muda só onde passa pela boca do ramo (0,45 m e 0,60 m do nó) |
+
+O kernel maior não foi melhor: na 003 ele piorou. O peso da parede alto
+fez o caminhante sair da caverna, como previsto. Nas duas junções, o
+caminhante não entrou no ramo lateral nem com o peso de ramificação
+desligado. No Y sintético dos testes, esse peso foi necessário para a
+rota principal não subir em direção ao ramo.
+
+### Limites do ensaio
+
+- Foram só duas junções, e o novo eixo ainda não foi usado para refazer
+  as tampas nem o volume. Não se sabe ainda se ele fecha a 003.
+- A contagem de voxels de parede inclui pontos de ruído dentro da
+  galeria.
+- Na 023, o caminhante ficou um pouco abaixo do centro em algumas seções.
+  A contagem empurra para o lado com menos pontos, e o teto parece mais
+  denso que o piso.
+- A largada usa o centro medido da primeira seção quando ela fecha. Nas
+  duas junções a seção não fechou, e o caminhante partiu do eixo atual.
+
+### Como refazer
+
+```bash
+# 1. Nuvem e grafo do HD em data/raw/CascadeDeMotiers/MainGallery/{pointclouds,centreline}/
+# 2. Recortes: entrada.json com os parâmetros de las5cm_16cm_rev e caminhos relativos
+uv run python -c "from pathlib import Path; from cavegen.datastream.crop_planner import propose_crops; propose_crops(Path('data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/entrada.json'), Path('data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes'))"
+# 3. Caixa de pontos de cada junção (juncao_NNN_pontos.npy + juncao_NNN.json com origem e nó)
+# 4. Ensaio e plotagem
+uv run python -m cavegen.datastream.centreline_walk_trial --juncao juncao_003 \
+    --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes \
+    --rotulo base   # --param kernel_radius=1.4 para variar
+```
+
+Cada execução grava `resultado.json` e `juncao_NNN.html` em
+`data/processed/experiments/linha_central_rw/juncoes/juncao_NNN/ROTULO/`.
+A plotagem tem os mesmos botões da prévia dos recortes: nuvem,
+recortes, tampas, linha central atual e linha central RW.
 
 ## Como avaliar
 
