@@ -3,7 +3,7 @@
   "axis_order": "ZYX",
   "coordinate_units": "m",
   "voxel_size": 0.16,
-  "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+  "source": "../../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
   "source_size_bytes": 3253750976,
   "source_mtime_ns": 1793202140955263000,
   "source_points": 116205392,

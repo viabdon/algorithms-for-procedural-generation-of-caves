@@ -5,7 +5,7 @@
   "plan_id": "contornos_malha_16cm",
   "fold": "holdout_indian_tunnel",
   "branch": "passagem_001",
-  "source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_001_008/cloud.ply",
+  "source": "../../pre_5cm_16cm/ramo_001_008/cloud.ply",
   "source_origin_xyz": [
     943833.256,
     6562017.192,
@@ -2470,7 +2470,7 @@
   },
   "auxiliary_cap_radius_voxels": 4,
   "malha_contorno": {
-    "fonte": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/mesh/Archamps_PreEtroiture_mesh_5cm.ply",
+    "fonte": "../../../../../../../raw/Archamps/PreEtroiture/mesh/Archamps_PreEtroiture_mesh_5cm.ply",
     "recorte_origem": "data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_001_008/crop.json",
     "cortes": [
       [
@@ -2481,7 +2481,7 @@
     ]
   },
   "leak_diagnostics": {
-    "raw_source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
-    "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt"
+    "raw_source": "../../../../../../../raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+    "centreline": "../../../../../../../raw/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt"
   }
 }

@@ -1,7 +1,7 @@
 {
   "recortes": [
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_012_001/crop_validacao.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_012_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "3c093c4f874a/juncao_021",
@@ -10,7 +10,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_040_001/crop_validacao.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_040_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "3c093c4f874a/juncao_012"
@@ -18,7 +18,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_018_005/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_018_005/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_028"
@@ -26,7 +26,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_028_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_028_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_039"
@@ -34,7 +34,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_037_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_037_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_013"
@@ -42,7 +42,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_037_008/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_037_008/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_016"
@@ -50,7 +50,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_040_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_040_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_024",
@@ -59,7 +59,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_040_002/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_las5cm_16cm_rev/ramo_040_002/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_024",
@@ -68,7 +68,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_004_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_004_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_002",
@@ -77,7 +77,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_023_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_023_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_012"
@@ -85,7 +85,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_026_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_026_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_011",
@@ -94,7 +94,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_027_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_027_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_039"
@@ -102,7 +102,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_032_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_032_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_009",
@@ -111,7 +111,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_036_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_036_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_013"
@@ -119,7 +119,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_052_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_052_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_023",
@@ -128,7 +128,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_057_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_057_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_034",
@@ -137,7 +137,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_069_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_069_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_017"
@@ -145,7 +145,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_075_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_075_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_021",
@@ -154,7 +154,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_080_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_080_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_035",
@@ -163,7 +163,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_082_001/crop_validacao.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_082_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "a8f087b5a82c/juncao_031",
@@ -172,55 +172,55 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_002/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_002/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_003/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_003/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_004/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_004/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_005/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_005/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_006/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_006/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_007/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_007/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_008/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_008/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_009/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_009/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_001"
@@ -228,7 +228,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_010/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_010/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_001"
@@ -236,7 +236,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_002_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_002_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_002"
@@ -244,7 +244,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_007_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_007_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_003"
@@ -252,7 +252,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_007_002/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_007_002/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_003"
@@ -260,7 +260,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_007_003/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_007_003/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_003"
@@ -268,7 +268,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_003"
@@ -276,7 +276,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_002/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_002/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_003"
@@ -284,13 +284,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_003/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_003/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_004/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_004/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_007"
@@ -298,7 +298,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_005/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_005/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_007"
@@ -306,13 +306,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_002/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_002/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_004"
@@ -320,7 +320,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_003/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_003/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_004"
@@ -328,7 +328,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_006_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_006_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_003"
@@ -336,7 +336,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_018_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_ramos_adicionais_16cm/ramo_018_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "67fe61f051ae/juncao_011"
@@ -344,7 +344,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_002_004/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_002_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_018"
@@ -352,7 +352,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_018_001/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_018_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_024"
@@ -360,7 +360,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_027_004/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_027_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_003"
@@ -368,7 +368,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_008_001/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_008_001/crop.json",
       "falha_anterior": "seed_blocked",
       "juncoes": [
         "3c093c4f874a/juncao_014"
@@ -376,7 +376,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_037_001/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_037_001/crop.json",
       "falha_anterior": "seed_blocked",
       "juncoes": [
         "3c093c4f874a/juncao_001"
@@ -384,7 +384,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_019_002/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_019_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_006",
@@ -393,13 +393,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_028_002/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_028_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_029_002/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_029_002/crop.json",
       "falha_anterior": "seed_blocked",
       "juncoes": [
         "3c093c4f874a/juncao_008",
@@ -408,7 +408,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_042_001/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_042_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_018"
@@ -416,7 +416,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_011_002/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_011_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_005"
@@ -424,7 +424,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_037_002/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_037_002/crop.json",
       "falha_anterior": "seed_blocked",
       "juncoes": [
         "a8f087b5a82c/juncao_013"
@@ -432,7 +432,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_011_001/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_011_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_005"
@@ -440,13 +440,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_028_003/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_028_003/crop.json",
       "falha_anterior": "seed_blocked",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_001/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "ccc1794c10d5/juncao_001"
@@ -454,55 +454,55 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_002/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_002/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_003/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_001_006/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_001_006/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_010/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_010/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_011/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_011/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_003/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_004/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_004/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_006/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_006/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_002_008/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_002_008/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "ccc1794c10d5/juncao_002"
@@ -510,7 +510,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_004_002/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_004_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "ccc1794c10d5/juncao_002"
@@ -518,7 +518,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_002_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_002_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_017"
@@ -526,7 +526,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_002_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_002_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_017"
@@ -534,7 +534,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_002_005/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_002_005/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_018"
@@ -542,7 +542,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_005"
@@ -550,7 +550,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_005",
@@ -559,7 +559,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_003/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_002"
@@ -567,7 +567,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_006_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_006_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_005"
@@ -575,7 +575,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_006_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_006_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_005"
@@ -583,7 +583,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_010_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_010_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_001"
@@ -591,7 +591,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_010_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_010_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_001"
@@ -599,7 +599,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_015_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_015_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_023"
@@ -607,7 +607,7 @@
       "resultado": "volume_de_juncao_salvo"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_015_004/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_015_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_024"
@@ -615,7 +615,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_016_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_016_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_023"
@@ -623,7 +623,7 @@
       "resultado": "volume_de_juncao_salvo"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_016_003/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_016_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_022"
@@ -631,7 +631,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_024"
@@ -639,7 +639,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_024"
@@ -647,13 +647,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_004/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_019_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_019_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_006",
@@ -662,7 +662,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_020_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_020_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_006"
@@ -670,7 +670,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_006"
@@ -678,19 +678,19 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_003/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_004/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_005/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_005/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_007"
@@ -698,7 +698,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_021_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_021_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_010"
@@ -706,7 +706,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_021_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_021_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_010",
@@ -715,7 +715,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_021_003/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_021_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_011"
@@ -723,7 +723,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_024_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_024_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_009",
@@ -732,7 +732,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_024_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_024_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_009",
@@ -741,7 +741,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_027_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_027_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_004"
@@ -749,7 +749,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_028_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_028_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_004"
@@ -757,7 +757,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_029_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_029_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_008",
@@ -766,7 +766,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_035_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_035_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_019"
@@ -774,7 +774,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_038_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_038_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_002"
@@ -782,7 +782,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_042_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_042_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_018"
@@ -790,7 +790,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_044_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_044_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_013",
@@ -799,7 +799,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_044_002/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_044_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_013",
@@ -808,7 +808,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_017",
@@ -817,7 +817,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_007_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_007_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_014",
@@ -826,7 +826,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_adicionais_16cm/ramo_014_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_adicionais_16cm/ramo_014_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_023"
@@ -834,7 +834,7 @@
       "resultado": "volume_de_juncao_salvo"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_023_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_023_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_010",
@@ -843,7 +843,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_025_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_025_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_009"
@@ -851,7 +851,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_032_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_032_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_016",
@@ -860,7 +860,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/contornos_malha_16cm/ramo_033_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/contornos_malha_16cm/ramo_033_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_019",
@@ -869,7 +869,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_036_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_036_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_001",
@@ -878,7 +878,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_041_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_041_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_012",
@@ -887,7 +887,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_047_001/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_047_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "3c093c4f874a/juncao_022"
@@ -895,7 +895,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_001_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_001_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_003"
@@ -903,7 +903,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_001_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_001_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_003"
@@ -911,7 +911,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_002"
@@ -919,7 +919,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_002"
@@ -927,7 +927,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_005_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_004"
@@ -935,7 +935,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_005_004/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_005_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_004"
@@ -943,7 +943,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_009_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_009_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_005"
@@ -951,7 +951,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_009_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_009_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_005",
@@ -960,7 +960,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_009_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_009_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_004"
@@ -968,7 +968,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_010_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_010_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_005"
@@ -976,7 +976,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_010_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_010_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_006"
@@ -984,7 +984,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_016_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_016_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_004"
@@ -992,7 +992,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_016_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_016_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_004"
@@ -1000,7 +1000,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_019"
@@ -1008,7 +1008,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_019"
@@ -1016,25 +1016,25 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_008/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_008/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_009/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_009/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_012/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_012/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_015/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_015/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_006"
@@ -1042,7 +1042,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_016/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_016/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_006"
@@ -1050,7 +1050,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_018_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_018_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_019"
@@ -1058,7 +1058,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_019"
@@ -1066,13 +1066,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_004/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_028"
@@ -1080,7 +1080,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_028_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_028_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_039"
@@ -1088,7 +1088,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_035_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_035_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_012",
@@ -1097,7 +1097,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_035_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_035_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_012",
@@ -1106,31 +1106,31 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_004/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_004/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_005/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_005/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_006/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_006/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_007/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_007/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_016"
@@ -1138,7 +1138,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_041_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_041_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_024"
@@ -1146,7 +1146,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_041_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_041_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_024",
@@ -1155,7 +1155,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_041_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_041_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_025"
@@ -1163,13 +1163,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_001"
@@ -1177,7 +1177,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_001"
@@ -1185,7 +1185,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_065_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_065_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_007"
@@ -1193,7 +1193,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_065_002/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_065_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_007"
@@ -1201,19 +1201,19 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_065_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_065_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_065_004/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_065_004/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/contornos_malha_16cm/ramo_019_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/contornos_malha_16cm/ramo_019_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_019"
@@ -1221,7 +1221,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_051_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_051_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_006"
@@ -1229,7 +1229,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_066_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/ramos_cortes_16cm/ramo_066_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "a8f087b5a82c/juncao_007",
@@ -1238,7 +1238,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm_rev/ramo_002_002/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm_rev/ramo_002_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "67fe61f051ae/juncao_002"
@@ -1246,37 +1246,37 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm_rev/ramo_002_003/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm_rev/ramo_002_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_004/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_005/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_005/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_008/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_008/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_009/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_009/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_010/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_010/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "5865abbe2035/juncao_012"
@@ -1284,7 +1284,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/cortes_refitos_16cm/ramo_002_011/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/cortes_refitos_16cm/ramo_002_011/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "67fe61f051ae/juncao_012"
@@ -1340,8 +1340,8 @@
         1195258.318,
         779.131
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_002": {
@@ -1437,8 +1437,8 @@
         1195257.736,
         780.49
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_003": {
@@ -1469,8 +1469,8 @@
         1195235.534,
         775.26
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_004": {
@@ -1501,8 +1501,8 @@
         1195210.556,
         765.104
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_005": {
@@ -1535,8 +1535,8 @@
         1195249.899,
         781.556
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_006": {
@@ -1569,8 +1569,8 @@
         1195248.721,
         780.917
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_007": {
@@ -1601,8 +1601,8 @@
         1195239.646,
         784.473
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_008": {
@@ -1634,8 +1634,8 @@
         1195232.837,
         784.62
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_009": {
@@ -1668,8 +1668,8 @@
         1195227.135,
         779.155
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_010": {
@@ -1697,8 +1697,8 @@
         1195227.061,
         779.144
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_011": {
@@ -1728,8 +1728,8 @@
         1195218.319,
         774.169
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_012": {
@@ -1758,8 +1758,8 @@
         1195216.924,
         783.139
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_013": {
@@ -1856,8 +1856,8 @@
         1195213.752,
         778.116
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_014": {
@@ -1886,8 +1886,8 @@
         1195211.943,
         781.459
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_015": {
@@ -1914,8 +1914,8 @@
         1195211.506,
         781.318
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_016": {
@@ -1944,8 +1944,8 @@
         1195210.113,
         781.633
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_017": {
@@ -1974,8 +1974,8 @@
         1195208.176,
         783.079
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_018": {
@@ -2062,8 +2062,8 @@
         1195189.518,
         774.117
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_019": {
@@ -2091,8 +2091,8 @@
         1195194.614,
         777.862
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_020": {
@@ -2123,8 +2123,8 @@
         1195187.173,
         765.84
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_021": {
@@ -2153,8 +2153,8 @@
         1195188.757,
         766.448
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_022": {
@@ -2186,8 +2186,8 @@
         1195190.574,
         767.682
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "3c093c4f874a/juncao_023": {
@@ -2518,8 +2518,8 @@
         1195201.517,
         769.226
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16,
       "volume": "3c093c4f874a/juncao_023"
     },
@@ -2623,8 +2623,8 @@
         1195178.231,
         755.229
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_001": {
@@ -2653,8 +2653,8 @@
         65980.293,
         556.1
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_002": {
@@ -2683,8 +2683,8 @@
         65980.631,
         555.972
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_003": {
@@ -2711,8 +2711,8 @@
         65979.377,
         555.963
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_004": {
@@ -2809,8 +2809,8 @@
         65992.638,
         557.466
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_005": {
@@ -2912,8 +2912,8 @@
         65984.013,
         556.157
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_006": {
@@ -3010,8 +3010,8 @@
         65976.305,
         554.771
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_007": {
@@ -3043,8 +3043,8 @@
         65786.34,
         554.474
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_008": {
@@ -3073,8 +3073,8 @@
         65790.933,
         555.323
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_009": {
@@ -3101,8 +3101,8 @@
         65793.646,
         555.09
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_011": {
@@ -3129,8 +3129,8 @@
         65795.12,
         555.463
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_012": {
@@ -3161,8 +3161,8 @@
         65799.661,
         556.246
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_013": {
@@ -3193,8 +3193,8 @@
         65810.266,
         555.048
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_016": {
@@ -3223,8 +3223,8 @@
         65861.973,
         557.878
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_017": {
@@ -3255,8 +3255,8 @@
         65861.287,
         557.868
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_019": {
@@ -3355,8 +3355,8 @@
         65885.264,
         554.898
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_020": {
@@ -3383,8 +3383,8 @@
         65859.279,
         557.709
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_021": {
@@ -3413,8 +3413,8 @@
         65859.463,
         557.907
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_023": {
@@ -3443,8 +3443,8 @@
         65859.162,
         557.905
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_024": {
@@ -3473,8 +3473,8 @@
         65857.226,
         557.319
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_025": {
@@ -3503,8 +3503,8 @@
         65864.852,
         556.216
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_026": {
@@ -3531,8 +3531,8 @@
         65867.276,
         555.936
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_028": {
@@ -3559,8 +3559,8 @@
         65870.212,
         555.628
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_030": {
@@ -3587,8 +3587,8 @@
         65869.308,
         555.748
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_031": {
@@ -3615,8 +3615,8 @@
         65868.917,
         555.805
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_033": {
@@ -3643,8 +3643,8 @@
         65865.782,
         556.214
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_034": {
@@ -3671,8 +3671,8 @@
         65867.782,
         556.041
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_035": {
@@ -3699,8 +3699,8 @@
         65867.975,
         556.053
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "a8f087b5a82c/juncao_039": {
@@ -3729,8 +3729,8 @@
         65868.9,
         556.086
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
+      "source": "../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "67fe61f051ae/juncao_001": {
@@ -3757,8 +3757,8 @@
         55.26071876082451,
         1.3941528429845018
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "67fe61f051ae/juncao_002": {
@@ -3785,8 +3785,8 @@
         54.86815706449709,
         1.395393436230659
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "67fe61f051ae/juncao_003": {
@@ -3817,8 +3817,8 @@
         -28.174422980446593,
         9.09460515384626
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "67fe61f051ae/juncao_004": {
@@ -3847,8 +3847,8 @@
         -6.424424485983906,
         4.565454907370398
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "67fe61f051ae/juncao_007": {
@@ -3877,8 +3877,8 @@
         -7.23626767450213,
         4.574225941900023
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "67fe61f051ae/juncao_011": {
@@ -3905,8 +3905,8 @@
         -5.915348175103148,
         4.329400215145565
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "67fe61f051ae/juncao_012": {
@@ -3935,8 +3935,8 @@
         -1.778368741941776,
         3.842155249739222
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "ccc1794c10d5/juncao_001": {
@@ -3966,8 +3966,8 @@
         6562012.316,
         1079.268
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
+      "source": "../../../../raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "ccc1794c10d5/juncao_002": {
@@ -3998,8 +3998,8 @@
         6561984.989,
         1050.103
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
-      "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
+      "source": "../../../../raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "../../../../raw/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "5865abbe2035/juncao_012": {
@@ -4028,8 +4028,8 @@
         -1.778368741941776,
         3.842155249739222
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     }
   }

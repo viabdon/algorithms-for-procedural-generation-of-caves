@@ -97,7 +97,7 @@
   },
   "auxiliary_cap_radius_voxels": 4,
   "leak_diagnostics": {
-    "raw_source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-    "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz"
+    "raw_source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+    "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz"
   }
 }

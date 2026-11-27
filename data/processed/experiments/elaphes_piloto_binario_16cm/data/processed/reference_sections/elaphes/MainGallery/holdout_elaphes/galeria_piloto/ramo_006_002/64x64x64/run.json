@@ -228,7 +228,7 @@
     "progress_every": 1000000
   },
   "partition": "test",
-  "source_path": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/elaphes_piloto_binario_16cm/galeria_piloto/ramo_006_002/cloud.ply",
+  "source_path": "../../../../../../../../../galeria_piloto/ramo_006_002/cloud.ply",
   "source_size_bytes": 180961337,
   "source_mtime_ns": 1795760995729031810,
   "counts": {

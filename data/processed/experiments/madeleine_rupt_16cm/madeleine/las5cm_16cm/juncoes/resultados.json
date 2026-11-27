@@ -1,43 +1,43 @@
 {
   "recortes": [
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_001/crop.json",
+      "config": "../recortes/ramo_001_001/crop.json",
       "falha_anterior": "seed_blocked",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_003/crop.json",
+      "config": "../recortes/ramo_001_003/crop.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_004/crop.json",
+      "config": "../recortes/ramo_001_004/crop.json",
       "falha_anterior": "missing_contour",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_005/crop.json",
+      "config": "../recortes/ramo_001_005/crop.json",
       "falha_anterior": "seed_blocked",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_007/crop.json",
+      "config": "../recortes/ramo_001_007/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_008/crop.json",
+      "config": "../recortes/ramo_001_008/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_009/crop.json",
+      "config": "../recortes/ramo_001_009/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "92151bc24816/juncao_002"
@@ -45,7 +45,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_001_010/crop.json",
+      "config": "../recortes/ramo_001_010/crop.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "92151bc24816/juncao_002"
@@ -53,13 +53,13 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_002_002/crop.json",
+      "config": "../recortes/ramo_002_002/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "juncoes": [],
       "resultado": "sem_juncao_proxima"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_002_004/crop.json",
+      "config": "../recortes/ramo_002_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "92151bc24816/juncao_001"
@@ -67,7 +67,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_002_005/crop.json",
+      "config": "../recortes/ramo_002_005/crop.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "92151bc24816/juncao_001"
@@ -75,7 +75,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_003_001/crop.json",
+      "config": "../recortes/ramo_003_001/crop.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "92151bc24816/juncao_002"
@@ -83,7 +83,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_003_002/crop.json",
+      "config": "../recortes/ramo_003_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "92151bc24816/juncao_002"
@@ -91,7 +91,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_004_001/crop.json",
+      "config": "../recortes/ramo_004_001/crop.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "92151bc24816/juncao_002",
@@ -100,7 +100,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/recortes/ramo_005_001/crop.json",
+      "config": "../recortes/ramo_005_001/crop.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "92151bc24816/juncao_001"
@@ -228,8 +228,8 @@
         -30.875,
         186.26
       ],
-      "source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/GrotteDeLaMadeleine/Filleul/pointclouds/GrotteDeLaMadeleine_Filleul_sampled_5cm_PCV_normals_classified.las",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/GrotteDeLaMadeleine/Filleul/centreline/GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt",
+      "source": "../../../fontes/GrotteDeLaMadeleine/Filleul/pointclouds/GrotteDeLaMadeleine_Filleul_sampled_5cm_PCV_normals_classified.las",
+      "centreline": "../../../fontes/GrotteDeLaMadeleine/Filleul/centreline/GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt",
       "voxel_size": 0.16
     },
     "92151bc24816/juncao_002": {
@@ -378,8 +378,8 @@
         -32.719,
         185.336
       ],
-      "source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/GrotteDeLaMadeleine/Filleul/pointclouds/GrotteDeLaMadeleine_Filleul_sampled_5cm_PCV_normals_classified.las",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/GrotteDeLaMadeleine/Filleul/centreline/GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt",
+      "source": "../../../fontes/GrotteDeLaMadeleine/Filleul/pointclouds/GrotteDeLaMadeleine_Filleul_sampled_5cm_PCV_normals_classified.las",
+      "centreline": "../../../fontes/GrotteDeLaMadeleine/Filleul/centreline/GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt",
       "voxel_size": 0.16
     }
   }

@@ -1,17 +1,17 @@
 {
-  "amostra_base": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/secoes_indian_16cm/amostra_8cm.npz",
+  "amostra_base": "../secoes_indian_16cm/amostra_8cm.npz",
   "plys_full1x": [
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_001/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_002/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_003/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_004/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_005/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_006/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_007/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_008/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_009/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_010/cloud.ply",
-    "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_011/cloud.ply"
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_001/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_002/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_003/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_004/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_005/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_006/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_007/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_008/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_009/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_010/cloud.ply",
+    "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_011/cloud.ply"
   ],
   "passo_plys_full1x": 32,
   "celula_amostral_m": 0.04,
@@ -36,6 +36,6 @@
   "cortes_deslocados": 0,
   "cortes_reajustados": 0,
   "cortes_pendentes": 11,
-  "plan": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_amostra_4cm_ramo_002/plan.json",
+  "plan": "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_amostra_4cm_ramo_002/plan.json",
   "validacao_recuperados": {}
 }

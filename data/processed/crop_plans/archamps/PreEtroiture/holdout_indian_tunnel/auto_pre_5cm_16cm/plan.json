@@ -1,6 +1,6 @@
 {
-  "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
-  "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
+  "source": "../../../../../../raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+  "centreline": "../../../../../../raw/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
   "centreline_extraction": null,
   "source_origin_xyz": [
     943833.256,
@@ -13,8 +13,8 @@
     "fold": "holdout_indian_tunnel",
     "units": "m",
     "plan_id": "auto_pre_5cm_16cm",
-    "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
-    "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
+    "source": "../../../../../../raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+    "centreline": "../../../../../../raw/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt",
     "count": 21,
     "passages": [
       1,
