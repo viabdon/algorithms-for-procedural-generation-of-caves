@@ -1,4 +1,7 @@
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -6,6 +9,7 @@ from cavegen.datastream.centreline import passages_from_graph
 from cavegen.datastream.centreline_walk import (
     WalkSettings, longest_outward, main_pair, walk_junction, walk_route,
 )
+from cavegen.datastream.centreline_walk_trial import gather_junction
 
 SIDE_ORIGIN = np.array([8.0, 0.0, 0.0])
 SIDE_AXIS = np.array([0.0, 0.6, 0.8])
@@ -112,6 +116,33 @@ class CentrelineWalkTests(unittest.TestCase):
             WalkSettings(kernel_radius=2.0, kernel_max_radius=1.0)
         with self.assertRaises(ValueError):
             WalkSettings(max_turn=95)
+
+
+class GatherJunctionTests(unittest.TestCase):
+    def test_keeps_the_box_around_the_node_in_the_graph_frame(self):
+        origin = np.array([1000.0, 2000.0, 300.0])
+        node = origin + [5.0, 0, 0]
+        cloud = np.array([node + [0.5, 0, 0], node + [0, -0.8, 0.3], node + [2.0, 0, 0],
+                          origin, node + [0, 0, -0.95]])
+        with TemporaryDirectory() as folder:
+            folder = Path(folder)
+            source = folder / "nuvem.xyz"
+            source.write_text("\n".join(" ".join(map(str, p)) for p in cloud) + "\n")
+            graph = folder / "grafo.npz"
+            np.savez(graph, nodes_xyz=np.array([origin, node, node + [3.0, 0, 0]]),
+                     edges=np.array([[0, 1], [1, 2]]))
+            # size 0.01 m gives a reach of (50 + 32 + 8) voxels = 0.9 m around the node.
+            points_path, meta_path = gather_junction("juncao_x", source, node, root=folder,
+                                                     graph=graph, size=0.01)
+            points = np.load(points_path)
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            with self.assertRaises(FileExistsError):
+                gather_junction("juncao_x", source, node, root=folder, graph=graph, size=0.01)
+        # The XYZ text reader parses float32 before translating: ~1e-4 m at these magnitudes.
+        np.testing.assert_allclose(points, cloud[:2] - origin, atol=1e-3)
+        np.testing.assert_allclose(meta["no_local"], [5.0, 0, 0])
+        np.testing.assert_allclose(meta["origem_xyz"], origin)
+        self.assertAlmostEqual(meta["alcance_m"], 0.9)
 
 
 if __name__ == "__main__":
