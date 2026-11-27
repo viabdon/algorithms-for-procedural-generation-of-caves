@@ -1,7 +1,9 @@
 """Trial of the random-walk centreline on one junction, with metrics and a Plotly preview.
 
-Example (after gathering the junction box into NPY/JSON):
+Example (the first run also cuts the cloud box around the node given in source XYZ):
     uv run python -m cavegen.datastream.centreline_walk_trial --juncao juncao_003 \
+        --nuvem data/raw/CascadeDeMotiers/MainGallery/pointclouds/CLOUD.las \
+        --no 2537657.327 1195235.534 775.26 \
         --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes
 """
 
@@ -18,7 +20,8 @@ from cavegen.datastream.centreline import passages_from_graph, read_graph
 from cavegen.datastream.centreline_recentering import _crossings
 from cavegen.datastream.centreline_walk import WalkSettings, walk_junction
 from cavegen.datastream.crop_preview import _outline, _sample_ply
-from cavegen.datastream.gallery_junctions import _indices
+from cavegen.datastream.gallery_junctions import CONTEXT, MAX_STATION, PADDING, _indices
+from cavegen.datastream.point_cloud import iter_point_cloud_xyz
 from cavegen.profiling.resource_tracker import ResourceSampler, resumo_da_execucao
 
 DEFAULT_ROOT = Path("data/processed/experiments/linha_central_rw/juncoes")
@@ -27,6 +30,36 @@ DEFAULT_GRAPH = Path("data/raw/CascadeDeMotiers/MainGallery/centreline") / (
 )
 BUTTON_LABELS = {"nuvem": "nuvem", "recortes": "recortes", "tampas": "tampas",
                  "atual": "linha central atual", "rw": "linha central RW"}
+
+
+def gather_junction(name, source, node_xyz, *, root=DEFAULT_ROOT, graph=DEFAULT_GRAPH,
+                    size=0.16, batch_size=262_144):
+    """Save the cloud box around a node, with the same reach as the junction search.
+
+    Points are translated to the graph's first node, the origin used by the crop planner.
+    """
+    root = Path(root)
+    points_path, meta_path = root / f"{name}_pontos.npy", root / f"{name}.json"
+    if points_path.exists() or meta_path.exists():
+        raise FileExistsError(f"A caixa da junção {name} já existe em {root}.")
+    nodes, _ = read_graph(Path(graph))
+    origin = nodes[0].copy()
+    joint = np.asarray(node_xyz, dtype=float) - origin
+    reach = (MAX_STATION + CONTEXT + PADDING) * size
+    parts = []
+    for batch in iter_point_cloud_xyz(source, batch_size, origin_xyz=origin):
+        keep = np.all(np.abs(batch - joint) <= reach, axis=1)
+        if keep.any():
+            parts.append(batch[keep])
+    if not parts:
+        raise ValueError("Nenhum ponto da nuvem cai na caixa da junção.")
+    points = np.concatenate(parts)
+    root.mkdir(parents=True, exist_ok=True)
+    np.save(points_path, points)
+    meta = {"origem_xyz": origin.tolist(), "no_local": joint.tolist(), "alcance_m": reach,
+            "pontos": len(points), "fonte": str(source)}
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    return points_path, meta_path
 
 
 def line_metrics(xyz, tree, wall, size):
@@ -201,7 +234,15 @@ def main():
     parser.add_argument("--alcance", type=float, default=12.0)
     parser.add_argument("--param", action="append", default=[],
                         help="Ex.: --param kernel_radius=1.2")
+    parser.add_argument("--nuvem", type=Path,
+                        help="Nuvem original para recortar a caixa da junção.")
+    parser.add_argument("--no", type=float, nargs=3, metavar=("X", "Y", "Z"),
+                        help="Nó da junção nas coordenadas da nuvem (com --nuvem).")
     args = parser.parse_args()
+    if (args.nuvem is None) != (args.no is None):
+        parser.error("Use --nuvem e --no juntos.")
+    if args.nuvem is not None:
+        gather_junction(args.juncao, args.nuvem, args.no, root=args.pasta, graph=args.grafo)
     record, output = run_trial(
         args.juncao, root=args.pasta, graph=args.grafo, recortes=args.recortes,
         label=args.rotulo, settings=_settings(args.param), reach=args.alcance,
