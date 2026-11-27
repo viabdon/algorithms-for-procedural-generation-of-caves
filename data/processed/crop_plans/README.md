@@ -28,10 +28,15 @@ registrados no histórico. [Origem das nuvens](../../../docs/auditoria/README.md
 1. Use o `entrada.json` associado. Quando só houver `plan.json`, copie o
    objeto `parameters` para um novo JSON de entrada. O `plan.json` completo
    é o resultado do planejamento.
-2. Na cópia, aponte `source` e `centreline` para a nuvem e o grafo da sua
-   máquina. Os caminhos absolutos nos arquivos preservam a procedência da
-   execução antiga. Caminhos relativos são resolvidos a partir da pasta do
-   JSON que os usa. Nas referências do Indian Tunnel, `IndianTunnel_cave`
+2. Copie os arquivos usados pelo plano de `DATA/RAW/` no HD para
+   `data/raw/` na raiz do repositório. Preserve a estrutura abaixo de
+   `DATA/RAW/`, incluindo os nomes e as maiúsculas das pastas e arquivos.
+   Por exemplo, copie as nuvens e os grafos de Cascade para
+   `data/raw/CascadeDeMotiers/MainGallery/pointclouds/` e
+   `data/raw/CascadeDeMotiers/MainGallery/centreline/`, respectivamente.
+   O planejador resolve `source` e `centreline` a partir da pasta do JSON
+   de entrada. Se extrair `parameters` de um `plan.json`, salve o novo JSON
+   na mesma pasta. Nas referências do Indian Tunnel, `IndianTunnel_cave`
    aparece em caminhos antigos que hoje podem corresponder a
    `IndianTunnel/Full` na organização do HD.
 3. Na Datastream, use a opção **5** com uma pasta nova para reextrair os
