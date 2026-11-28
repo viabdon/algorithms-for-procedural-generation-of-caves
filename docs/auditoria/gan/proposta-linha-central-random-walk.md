@@ -8,9 +8,11 @@ separado do fluxo atual e ainda não entra no planejador de recortes nem
 na busca de junções. Aguarda a revisão do Pablo antes do merge na
 branch `feat/neural-models`.
 
-O documento começa pela proposta como foi pensada, segue com o ensaio e
-termina com as regras que mudaram ao implementar. As etapas de correção
-seguintes e a organização final da função ainda serão decididas.
+Depois do resumo, [Para integrar](#para-integrar) reúne o que é preciso
+para encaixar o código no fluxo de recortes. Em seguida vêm a proposta
+como foi pensada, o ensaio e as regras que mudaram ao implementar. As
+etapas de correção seguintes e a organização final da função ainda serão
+decididas.
 
 ## Resumo
 
@@ -36,6 +38,86 @@ Na junção 003, a rota principal passou de 62 para 1 voxel de parede
 cruzado e a folga mediana até a nuvem, de 0,14–0,22 m para 0,46 m. Na
 junção 023, que serve de controle, foi de 16 para 0 voxels e de
 0,63–0,73 m para 1,01 m.
+
+## Para integrar
+
+Esta seção é para quem vai encaixar o caminhante no fluxo de recortes.
+O resto do documento explica o porquê de cada regra.
+
+### Arquivos
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| [`centreline_walk.py`](../../../src/cavegen/datastream/centreline_walk.py) | O caminhante: `WalkSettings`, `walk_route` (uma passada), `walk_junction` (junção inteira) e utilitários de `Passage` (`clip`, `reverse`, `join`, `longest_outward`, `main_pair`). |
+| [`centreline_walk_trial.py`](../../../src/cavegen/datastream/centreline_walk_trial.py) | Só para o ensaio: recorte da caixa da junção, métricas dos dois eixos e prévia Plotly. Não é necessário para integrar. |
+| [`test_centreline_walk.py`](../../../tests/test_centreline_walk.py) | Y sintético com o nó deslocado, kernel adaptativo, parada `longe_do_grafo`, reprodutibilidade e recorte da caixa. Usa `unittest`. |
+
+### Entrada e saída de `walk_junction`
+
+```python
+result = walk_junction(points, passages, joint, WalkSettings(), reach=12.0, size=0.16)
+```
+
+- `points`: pontos da nuvem em volta da junção (N × 3), no mesmo
+  referencial local das `passages`.
+- `passages`: a lista de `passages_from_graph` do grafo inteiro. Os
+  índices são os mesmos ramos do `junction_fallback`.
+- `joint`: o nó da junção, igual às pontas das passagens que o tocam.
+- Devolve um dicionário com:
+  - `principal`: um `Walk` com `xyz` (polilinha), `status`,
+    `checkpoints` e `kernel_radii`;
+  - `ramos`: `{índice do ramo: Walk}` para cada ramo lateral;
+  - `rota_principal`: os dois índices de ramo da rota principal, na
+    ordem em que ela é percorrida;
+  - `ramos_locais`: as passagens orientadas para fora do nó e cortadas
+    em `reach`;
+  - `parametros`, `inicio` e `maior_caminho_por_ramo_m`, para registro.
+
+Só use as polilinhas quando todos os `status` forem `fim_da_rota`. Os
+outros valores (`longe_do_grafo`, `fora_da_nuvem`, `limite_de_passos`)
+indicam que o caminhante falhou naquela junção.
+
+### Onde encaixar (proposta, ainda não implementada nem testada)
+
+O lugar natural é o
+[`solve_junction`](../../../src/cavegen/datastream/gallery_junctions.py),
+no mesmo ponto em que o `recenter_passage` troca hoje o eixo de um ramo
+antes de repetir `_solve_measured`. A diferença é que o caminhante
+devolve a junção inteira, e não um ramo por vez.
+
+1. Rodar `walk_junction` com os mesmos `points` e `lines` do
+   `solve_junction`.
+2. Usar como ponto da junção `J` o checkpoint do ramo lateral, onde o
+   caminhante passou mais perto do nó. Numa junção com mais de três
+   ramos, há um checkpoint por ramo lateral, e a regra para escolher `J`
+   ainda precisa ser definida.
+3. Cortar a polilinha principal no ponto mais próximo de `J`. A primeira
+   metade, invertida, é o novo eixo do primeiro ramo de `rota_principal`.
+   A segunda metade é o novo eixo do segundo ramo. Cada ramo lateral usa a
+   polilinha da sua passada, que já começa no checkpoint.
+4. Para cada ramo, emendar depois de `reach` o resto da passagem original,
+   como o `recenter_passage` faz fora do intervalo entre as âncoras.
+   Voltar à orientação original: se a junção está no fim da passagem
+   (`tip == 1`), inverter. Manter `junctions` da passagem original.
+5. Montar o `CentrelineIndex` com as passagens corrigidas, medir os pontos
+   de novo e chamar `_solve_measured` passando `J` como `joint`.
+
+O passo 5 importa por um motivo além do eixo: em `_trial`, o `joint` é a
+semente do flood fill. Na junção 003, o nó do grafo fica colado à parede,
+e `J` fica no meio da galeria.
+
+### Dependências internas de código existente
+
+O caminhante e o ensaio importam funções privadas de módulos da
+Datastream. Se elas mudarem de nome ou de assinatura, os testes de
+`test_centreline_walk.py` quebram.
+
+| Função | Módulo | Usada em | Para quê |
+| --- | --- | --- | --- |
+| `_section_centres` | `centreline_recentering.py` | caminhante | Centro medido da primeira seção (largada). |
+| `_crossings` | `centreline_recentering.py` | ensaio | Voxels de parede cruzados por um eixo. |
+| `_indices`, `CONTEXT`, `MAX_STATION`, `PADDING` | `gallery_junctions.py` | ensaio | Voxels ocupados e alcance da caixa da junção. |
+| `_outline`, `_sample_ply` | `crop_preview.py` | ensaio | Contorno das tampas e amostra dos PLYs na prévia. |
 
 ## O problema nas bifurcações
 
@@ -193,42 +275,41 @@ serão definidas, depois de ver a etapa 1 em casos reais.
 
 ## Pontos em aberto
 
-- **Ponto 0 e maior caminho**: qual extremidade é o ponto de partida e
-  como escolher a rota principal. Uma opção é o caminho mais longo entre
-  duas folhas da árvore.
-- **Aleatório ou determinístico**: se o passo for sorteado, usar
-  `numpy_rng(seed)` e registrar a semente, como no resto do projeto.
-- **Tamanho do kernel e do passo**: um kernel pequeno pode passar por uma
-  fresta achando que é galeria; um kernel grande custa mais por passo e
-  pode ser grande demais nas passagens estreitas. O passo precisa ser
-  comparável ao voxel de 16 cm usado nos recortes. O primeiro ensaio
-  varia o kernel para medir essa troca.
-- **Limiar de borda**: separar os pontos de ruído do interior da parede
-  real. A densidade varia entre levantamentos (LAS de 5 cm, Indian
-  Tunnel Full 1x e 10x).
-- **Lacunas na nuvem**: o argumento de que a falha é menor que a seção
-  vale para as lacunas comuns. Vale conferir nos casos reais as entradas
-  abertas e as oclusões grandes do Indian Tunnel, onde a falha pode
-  chegar perto do calibre da galeria.
-- **Alcance do desvio da ramificação**: a que distância do nó o peso
-  começa a agir e como medir a direção do ramo no grafo (tangente no nó
-  ou média dos primeiros metros, já que o próprio grafo está deslocado
-  perto da junção).
-- **Rota principal versus ramo**: numa junção em Y simétrico, os dois
-  ramos têm calibre parecido e a escolha da rota principal decide qual
-  deles é penalizado.
-- **Critério de parada**: chegar à extremidade final, ficar preso entre
-  paredes ou se afastar demais do grafo.
+O primeiro ensaio resolveu parte da lista original:
 
-## Primeiro ensaio: um recorte com erro
+| Ponto | Como ficou |
+| --- | --- |
+| Ponto de partida e rota principal | A rota principal junta os dois ramos com o maior caminho no grafo a partir do nó. Empates de até 5% vão para o par mais colinear, o que também cobre o Y simétrico. |
+| Aleatório ou determinístico | Determinístico por padrão (`temperature` 0). Com temperatura positiva, o sorteio usa `numpy_rng(seed)`. |
+| Tamanho do kernel e do passo | Passo de 0,16 m. Kernel de 1,0 m que cresce até 3,0 m em galerias largas. Um kernel fixo de 1,4 m piorou a junção 003. |
+| Alcance do desvio da ramificação | Até 2,5 m do nó. A direção do ramo é a média dos primeiros 2 m. |
+| Critério de parada | `fim_da_rota`, `longe_do_grafo` (mais de 2 m do eixo atual), `fora_da_nuvem` ou `limite_de_passos`. |
 
-Antes do lote completo, o caminhante é testado num único recorte que
-está falhando, indicado pelo Pablo. O resultado é visto na mesma prévia
-Plotly que ele já usa para os recortes (`recorte.html`, gerado por
-[`crop_preview.py`](../../../src/cavegen/datastream/crop_preview.py)). A
-linha central do random walk entra como mais uma camada da figura, ao
-lado do eixo atual, sobre os mesmos pontos. A comparação é visual: onde
-cada eixo passa na junção e se algum deles atravessa a parede.
+Continuam em aberto:
+
+- **Ruído e densidade**: a contagem empurra o caminhante para o lado com
+  menos pontos. Na junção 023, ele ficou um pouco abaixo do centro, e a
+  densidade varia entre levantamentos (LAS de 5 cm, Indian Tunnel Full
+  1x e 10x).
+- **Lacunas grandes**: o argumento de que a falha é menor que a seção
+  vale para as lacunas comuns. Falta conferir as entradas abertas e as
+  oclusões grandes do Indian Tunnel.
+- **Junções com mais de três ramos** e o ponto da junção quando há mais
+  de um checkpoint.
+- **Integração e efeito no volume**: ainda não se sabe se o novo eixo
+  fecha a junção 003 (ver [Para integrar](#para-integrar)).
+
+## Primeiro ensaio: uma junção com erro
+
+Antes do lote completo, o caminhante é testado em poucas junções que
+estão falhando. O plano era usar um recorte indicado pelo Pablo e a
+prévia Plotly que ele já usa (`recorte.html`, gerado por
+[`crop_preview.py`](../../../src/cavegen/datastream/crop_preview.py)),
+com o random walk como mais uma camada. Na execução, o Pablo indicou a
+caverna (Cascade de Môtiers), e a junção 003 foi escolhida por ser o
+caso documentado de eixo cruzando a parede. A comparação é visual (onde
+cada eixo passa na junção) e por métricas (se algum deles atravessa a
+parede).
 
 Os primeiros erros devem ser de código, não necessariamente da lógica.
 Separar os dois casos antes de ajustar parâmetros. O ensaio varia:
@@ -448,10 +529,14 @@ ficam fora do Git.
 
 ## Como avaliar
 
-A nova função deve ter o mesmo contrato de `estimate_centreline`: nós
-XYZ, arestas por índice e proveniência, com um nome de método próprio.
-Assim o planejador de recortes e o `junction_fallback` aceitam as duas
-linhas centrais sem mudança.
+A ideia inicial era dar à nova função o mesmo contrato de
+`estimate_centreline` (nós XYZ, arestas por índice e proveniência), para
+o planejador e o `junction_fallback` aceitarem as duas linhas centrais
+sem mudança. A implementação trabalha uma junção por vez e devolve
+polilinhas. Por isso, a comparação no lote passa pelo encaixe no
+`solve_junction` descrito em [Para integrar](#para-integrar). Gerar um
+grafo inteiro novo, junção por junção, fica como alternativa se o Pablo
+preferir manter o planejador sem mudança.
 
 1. **Caso sintético** em `tests/`: um Y invertido voxelizado em que a
    linha central atual cruza a parede. O novo eixo não pode cruzar.

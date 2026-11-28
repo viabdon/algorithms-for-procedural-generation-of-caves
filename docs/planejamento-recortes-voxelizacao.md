@@ -460,6 +460,10 @@ de parede observada, em até 58 voxels de distância do nó.
 Para rodar o ensaio, acrescente `--recenter-axes` ao comando do lote
 de junções e use uma pasta de saída nova.
 
+Uma alternativa em avaliação refaz o eixo da junção inteira por um
+random walk dentro da nuvem, usando o grafo só como mapa. Ela ainda não
+está ligada a este fluxo. [Linha central por random walk](auditoria/gan/proposta-linha-central-random-walk.md#para-integrar)
+
 ### Busca automática quando a semente cai na barreira
 
 A opção **3** procura voxels livres dentro da seleção e dos dois
