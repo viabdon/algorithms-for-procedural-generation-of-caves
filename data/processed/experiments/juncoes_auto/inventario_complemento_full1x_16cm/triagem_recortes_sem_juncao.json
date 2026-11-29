@@ -7,7 +7,7 @@
   },
   "recortes": [
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -23,7 +23,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_002/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_002/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -39,7 +39,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_003/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_003/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -55,7 +55,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_004/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_004/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -71,7 +71,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_005/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_005/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -87,7 +87,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_006/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_006/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -103,7 +103,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_007/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_007/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -119,7 +119,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_008/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_001_008/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -135,7 +135,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_003/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_008_003/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -151,7 +151,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_001/crop_validacao.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_full10x_16cm_rev/ramo_009_001/crop_validacao.json",
       "falha_anterior": "missing_contour",
       "grupo": "contorno",
       "levantamento": "indian_tunnel/Full",
@@ -167,7 +167,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_028_002/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/cascadedemotiers/MainGallery/ramo_028_002/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "semente",
       "levantamento": "cascadedemotiers/MainGallery",
@@ -183,7 +183,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_028_003/crop.json",
+      "config": "../../planejamento_auto_16cm/config_sementes_originais/markovspodmol/MainGallery/ramo_028_003/crop.json",
       "falha_anterior": "seed_blocked",
       "grupo": "semente",
       "levantamento": "markovspodmol/MainGallery",
@@ -199,7 +199,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_002/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_002/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -215,7 +215,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_003/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -231,7 +231,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_001_006/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_001_006/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -247,7 +247,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_010/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_010/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -263,7 +263,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_011/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/ramos_cortes_16cm/ramo_001_011/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -279,7 +279,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_003/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -295,7 +295,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_004/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_004/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -311,7 +311,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_006/crop.json",
+      "config": "../../../crop_plans/archamps/PreEtroiture/holdout_indian_tunnel/pre_5cm_16cm/ramo_002_006/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "archamps/PreEtroiture",
@@ -327,7 +327,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_004/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "cascadedemotiers/MainGallery",
@@ -343,7 +343,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_003/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "cascadedemotiers/MainGallery",
@@ -359,7 +359,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_004/crop.json",
+      "config": "../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_020_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "cascadedemotiers/MainGallery",
@@ -375,7 +375,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_008/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_008/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -391,7 +391,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_009/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_017_009/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -407,7 +407,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_012/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_012/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -423,7 +423,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_018_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -439,7 +439,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "markovspodmol/MainGallery",
@@ -455,7 +455,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_004/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_004/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -471,7 +471,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_005/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_005/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -487,7 +487,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_006/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_037_006/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "markovspodmol/MainGallery",
@@ -503,7 +503,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_001/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_058_001/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "markovspodmol/MainGallery",
@@ -519,7 +519,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_065_003/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_065_003/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -535,7 +535,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_065_004/crop.json",
+      "config": "../../../crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_065_004/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "markovspodmol/MainGallery",
@@ -551,7 +551,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm_rev/ramo_002_003/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm_rev/ramo_002_003/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "indian_tunnel/Full",
@@ -567,7 +567,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_004/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_004/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "indian_tunnel/Full",
@@ -583,7 +583,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_005/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_005/crop.json",
       "falha_anterior": "escape_path_without_supported_voxels",
       "grupo": "fechamento_anterior_falhou",
       "levantamento": "indian_tunnel/Full",
@@ -599,7 +599,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_008/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_008/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "indian_tunnel/Full",
@@ -615,7 +615,7 @@
       "alcance_triagem_m": 8.0
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_009/crop.json",
+      "config": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full1x_16cm/ramo_002_009/crop.json",
       "falha_anterior": "ambiguous_passage",
       "grupo": "aviso_de_passagem",
       "levantamento": "indian_tunnel/Full",

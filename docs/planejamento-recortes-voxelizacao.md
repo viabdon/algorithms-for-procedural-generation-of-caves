@@ -460,9 +460,48 @@ de parede observada, em até 58 voxels de distância do nó.
 Para rodar o ensaio, acrescente `--recenter-axes` ao comando do lote
 de junções e use uma pasta de saída nova.
 
+### Center Line com Random Walk
+
 Uma alternativa em avaliação refaz o eixo da junção inteira por um
 random walk dentro da nuvem, usando o grafo só como mapa. Ela ainda não
 está ligada a este fluxo. [Linha central por random walk](auditoria/gan/proposta-linha-central-random-walk.md#para-integrar)
+### Proposta de linha central por Random Walk
+
+Felipe registrou a proposta em 27/11/2026 na branch
+`r-walk-center-line`. A revisão consultada contém o desenho do método
+e o protocolo de ensaio. A implementação e os resultados ficam
+pendentes. [Proposta de Felipe na revisão `b68c189`](https://github.com/viabdon/algorithms-for-procedural-generation-of-caves/blob/b68c18952dca69ffad4849db6a3fa128127e61cc/docs/auditoria/gan/proposta-linha-central-random-walk.md)
+
+O caminhante usaria o grafo atual como guia de direção e topologia.
+Na primeira passada, a inércia e a penalidade de ré sustentariam o
+avanço pela rota principal. A contagem de pontos da nuvem por setor
+aumentaria gradualmente a repulsão da parede. Perto das bifurcações,
+um peso menor desestimularia a entrada prematura no ramo lateral. Uma
+segunda passada partiria dos pontos visitados nas junções e percorreria
+os ramos laterais guiada pelo grafo. A posição de passagem seria candidata
+ao novo nó. A rota inicial, o passo, o raio da vizinhança, o critério de
+parada e o comportamento em lacunas grandes ainda precisam de avaliação.
+
+O método proposto é um estimador geométrico para nuvens medidas. Seu
+contrato previsto é o de `estimate_centreline`, com nós XYZ, arestas por
+índice e proveniência. Um eixo com menos cruzamentos de parede pode
+melhorar a posição e a orientação dos cortes. A tampa continua dependendo
+do apoio angular do contorno na nuvem, da separação entre tampas e da
+auditoria do exterior. Lacunas de aquisição e aberturas reais exigem
+interpretação própria.
+
+1. Sobrepor os eixos na mesma prévia Plotly de um recorte que falha.
+   Variar raio da vizinhança e pesos de parede e de ramificação, registrando
+   configuração e tempo. Usar um Y sintético como controle geométrico.
+2. Comparar os dois eixos sobre as mesmas nuvens no lote de 62 avaliações
+   de junção, com voxel de 16 cm e mesmas regras de tampas e flood fill.
+   Registrar cruzamentos com parede, folga mínima, deslocamento dos nós,
+   tampas válidas e isolamento do componente que alcança todas as tampas.
+   Conferir se a junção 023 de Cascade continua fechando.
+3. Guardar versões de eixo e resultados separadamente. Contar novos
+   fechamentos por identificador de recorte e registrar reparos e tampas
+   auxiliares. Uma eventual atualização das referências da GAN exige
+   nova auditoria e manifesto. [Linha de base do lote](auditoria/gan/historico-voxelizacao.md#reexecução-no-inventário-de-recortes-pendentes)
 
 ### Busca automática quando a semente cai na barreira
 

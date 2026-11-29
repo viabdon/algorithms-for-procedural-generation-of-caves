@@ -48,6 +48,7 @@ def evaluate_checkpoint(checkpoint: str | Path, root: str | Path, splits: dict,
         raise FileExistsError("Evaluation output must be a new directory")
     output.mkdir(parents=True, exist_ok=True)
     generated, field_errors, timings = [], [], []
+    scale = {"voxel_size": generator.provenance["voxel_size"]} if "voxel_size" in generator.provenance else {}
     for seed in seeds:
         start = time.perf_counter()
         field = generator.generate_field(seed)
@@ -57,8 +58,9 @@ def evaluate_checkpoint(checkpoint: str | Path, root: str | Path, splits: dict,
         metadata = {"algorithm": "gan_" + generator.config.representation,
             "axis_order": "ZYX", "semantic": "true_means_cave_air", "seed": seed,
             "checkpoint_sha256": generator.checkpoint_sha256, "threshold": generator.threshold,
+            "training_step": generator.training_step,
             "model_config": generator.config.to_dict(), "provenance": generator.provenance,
-            "backend": device, "postprocessing": "none"}
+            "backend": device, "postprocessing": "none", **scale}
         save_volume_npz(Volume3D(air, metadata), output / f"seed_{seed}.npz")
         np.savez_compressed(output / f"seed_{seed}.field.npz", field=field,
                             metadata=json.dumps({**metadata, "semantic": "continuous_generated_field"}))
@@ -73,7 +75,8 @@ def evaluate_checkpoint(checkpoint: str | Path, root: str | Path, splits: dict,
                                          datasets["test"].arrays, datasets["train"].arrays)
     val_start = checkpoint_data["config"]["validation_seed_start"]
     val_end = val_start + checkpoint_data["config"]["validation_count"]
-    result.update(checkpoint_sha256=generator.checkpoint_sha256, provenance=generator.provenance,
+    result.update(checkpoint_sha256=generator.checkpoint_sha256, training_step=generator.training_step,
+                  provenance=generator.provenance,
                   seeds=seeds, seeds_id=canonical_hash(seeds), threshold=generator.threshold,
                   validation_seed_overlap=[s for s in seeds if val_start <= s < val_end],
                   inference_seconds_per_seed=timings, backend=device,

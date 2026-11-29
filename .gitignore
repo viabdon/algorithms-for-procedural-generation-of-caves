@@ -41,6 +41,8 @@ __pycache__/
 # Resultados gerados e busca de parâmetros do CA
 /results/csv/*
 /results/figures/*
+# Execuções da GAN. Os registros compactos ficam em docs/auditoria/gan.
+/results/gans/
 /results/meshes/*
 /results/optimization/*
 /results/profiling/*

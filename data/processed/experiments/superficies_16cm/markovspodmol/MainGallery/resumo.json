@@ -3,7 +3,7 @@
   "axis_order": "ZYX",
   "coordinate_units": "m",
   "voxel_size": 0.16,
-  "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+  "source": "../../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
   "source_size_bytes": 322100859,
   "source_mtime_ns": 1738080001706902500,
   "source_points": 5553445,

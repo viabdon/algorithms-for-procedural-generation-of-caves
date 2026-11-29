@@ -228,7 +228,7 @@
   "plane_tolerance": 1e-08,
   "progress_every": 1000000,
   "parede_medida": {
-    "fonte": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+    "fonte": "../../../../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
     "origem": "data/processed/reference_sections/cascadedemotiers/MainGallery/holdout_indian_tunnel/cortes_refitos_16cm/ramo_035_009/64x64x64_sem_volume/20261126T035724122540Z-2a19cec3/summary.csv",
     "criterio": "caixa_e_planos",
     "voxels": 35,

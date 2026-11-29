@@ -1,5 +1,5 @@
 {
-  "original": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Elaphes/elaphes_cave.ply",
+  "original": "../../../raw/Elaphes/elaphes_cave.ply",
   "vertices": 94465067,
   "bounds_xyz": [
     [

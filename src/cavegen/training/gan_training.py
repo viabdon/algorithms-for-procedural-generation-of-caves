@@ -219,15 +219,18 @@ def preflight(root: str | Path, splits: dict, fold: str, config: TrainingConfig)
     datasets = {split: ReferenceDataset(root, splits, fold, split, config.model,
                                        allow_candidate_proxy=config.allow_candidate_proxy)
                 for split in ("train", "validation", "test")}
+    voxel_sizes = set().union(*(dataset.voxel_sizes for dataset in datasets.values()))
+    if len(voxel_sizes) != 1:
+        raise ValueError("All GAN references must share the same voxel size convention")
     return {"counts": {k: len(v) for k, v in datasets.items()}, "fold": fold,
-            "splits_id": splits["splits_id"], "config": config.to_dict()}
+            "voxel_size": voxel_sizes.pop(), "splits_id": splits["splits_id"], "config": config.to_dict()}
 
 
 def train(root: str | Path, splits: dict, fold: str, config: TrainingConfig,
           output: str | Path, *, resume: bool = False, device: str | None = None) -> Path:
     """Explicit opt-in; never called by imports or the notebook's default cells."""
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-    preflight(root, splits, fold, config)
+    checked = preflight(root, splits, fold, config)
     if config.require_cuda and device.type != "cuda":
         raise RuntimeError("CUDA required; select a GPU Colab runtime")
     datasets = {split: ReferenceDataset(root, splits, fold, split, config.model,
@@ -240,6 +243,8 @@ def train(root: str | Path, splits: dict, fold: str, config: TrainingConfig,
     provenance = {"splits_id": splits["splits_id"], "audit_id": splits["audit_id"],
                   "fold": fold, "environment": environment_record(device),
                   "reference_mode": "candidate_proxy" if config.allow_candidate_proxy else "validated_air"}
+    if checked["voxel_size"] is not None:
+        provenance["voxel_size"] = checked["voxel_size"]
     source_root = Path(__file__).resolve().parents[1]
     provenance["code_sha256"] = canonical_hash({p.relative_to(source_root).as_posix(): sha256_file(p)
         for p in sorted(source_root.rglob("*.py"))})

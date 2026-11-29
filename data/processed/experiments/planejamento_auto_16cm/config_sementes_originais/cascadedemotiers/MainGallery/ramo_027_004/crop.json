@@ -5,7 +5,7 @@
   "plan_id": "auto_sementes_originais_16cm",
   "fold": "holdout_indian_tunnel",
   "branch": "passagem_027",
-  "source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_027_004/cloud.ply",
+  "source": "../../../../../../crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_027_004/cloud.ply",
   "source_origin_xyz": [
     2537750.899,
     1195208.176,
@@ -227,7 +227,7 @@
   "auxiliary_cap_radius_voxels": 4,
   "seed_search_radius_voxels": 4,
   "leak_diagnostics": {
-    "raw_source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-    "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt"
+    "raw_source": "../../../../../../../raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+    "centreline": "../../../../../../../raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt"
   }
 }

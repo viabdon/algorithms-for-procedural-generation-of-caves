@@ -3,7 +3,7 @@
   "axis_order": "ZYX",
   "coordinate_units": "m",
   "voxel_size": 0.16,
-  "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+  "source": "../../../../../raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
   "source_size_bytes": 47810217,
   "source_mtime_ns": 1741111724211846800,
   "source_points": 824296,

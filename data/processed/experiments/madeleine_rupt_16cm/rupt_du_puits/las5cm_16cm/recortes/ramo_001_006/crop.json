@@ -228,7 +228,7 @@
   "seed_search_radius_voxels": 4,
   "progress_every": 20000,
   "leak_diagnostics": {
-    "raw_source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/pointclouds/RuptDuPuits_Cascades_sampled_5cm_PCV_normals_classified.las",
-    "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/centreline/RuptDuPuits_Cascades_nodes_from_LBC.txt"
+    "raw_source": "../../../../fontes/RuptDuPuits/Cascades/pointclouds/RuptDuPuits_Cascades_sampled_5cm_PCV_normals_classified.las",
+    "centreline": "../../../../fontes/RuptDuPuits/Cascades/centreline/RuptDuPuits_Cascades_nodes_from_LBC.txt"
   }
 }

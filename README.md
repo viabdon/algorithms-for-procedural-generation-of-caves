@@ -1,13 +1,12 @@
 # CaveGen TCC — Algoritmos de Geração Procedural de Cavernas 3D
 
-> **Estado em 17/11/2026:** a GAN tem código, configurações e notebook Colab,
-> sem treino nas referências. A auditoria rejeitou os interiores globais atuais;
-> a próxima etapa é [preparar recortes por seções](docs/planejamento-recortes-voxelizacao.md).
-> O benchmark/menu dos clássicos ainda dependem da integração da API do CA.
-> Veja o [roadmap](docs/roadmap.md), o [plano neural](docs/plano-redes-neurais.md)
-> e a [verificação da implementação](docs/auditoria/gan/verificacao.md).
-> Os documentos externos do projeto de TC, inclusive os intitulados atualizados,
-> estão desatualizados em relação ao rollback descrito na arquitetura.
+> **Estado em 27/11/2026.** As GANs de ocupação e SDF foram treinadas e
+> avaliadas em Colab no fold cárstico, com uma semente de treino por
+> variante. A integração da API do CA ao benchmark comum segue pendente.
+> Felipe registrou uma proposta de linha central por Random Walk para
+> investigar o fechamento de recortes em bifurcações. [Linha do tempo](docs/relatorios/linha-do-tempo-do-tcc.md) ·
+> [Guia do piloto](docs/relatorios/guia-intuitivo-gan-piloto.md) ·
+> [Roadmap](docs/roadmap.md)
 
 Repositório do Trabalho de Conclusão de Curso **"Algoritmos de Geração Procedural de Cavernas: Uma Comparação Holística"**.
 
@@ -22,10 +21,9 @@ A arquitetura prioriza um pipeline científico **offline-first**:
    domínio, resolução, sementes e orçamento documentados.
 3. O Plotly permite inspecionar os resultados em HTML. A pesquisa compara a estrutura
    dos volumes e o custo dos algoritmos de geração. As métricas são calculadas nos voxels.
-4. GAN tem pipeline de ocupação/SDF preparado para Colab, aguardando dados
-   geométricos adequados. PCGRL e PCGARL continuam em planejamento; o pacote
-   contém um protótipo de CA com peso espacial. O ajuste genético de CA e Random Walk
-   está planejado; seus espaços de busca e orçamento ainda serão definidos.
+4. As GANs de ocupação e SDF já têm um piloto em recortes de galeria de
+   64³ a 16 cm. O CA com peso espacial já tem ensaios de ajuste genético.
+   O ajuste evolutivo de Random Walk, o PCGRL e o PCGARL estão em planejamento.
 5. O Elaphes permanece referência de superfície para inspeção qualitativa,
    sem IoU volumétrica ou SDF real no benchmark atual.
 
@@ -69,8 +67,8 @@ shell POSIX; no PowerShell, reúna-os em uma linha.
   3D-Cave-Generation ([`docs/random-walk.md`](docs/random-walk.md))
 - Cellular Automata 3D básico; uma variante guiada por campo procedural
   poderá ser estudada depois
-- Ajuste genético dos parâmetros de CA e Random Walk
-- GAN 3D, após auditar a semântica e a independência dos volumes de treino
+- Ajuste genético dos parâmetros do CA e adaptação futura ao Random Walk
+- GAN 3D de ocupação e SDF, com piloto em recortes separados por caverna
 - PCGRL 3D, após definir e validar um ambiente pequeno e a recompensa
 
 ## Convenção de volume
@@ -537,8 +535,10 @@ ver [`docs/random-walk.md`](docs/random-walk.md). Os waypoints vêm de modelos
 de cavernas reais, então essa caverna não é um controle totalmente
 independente de referências. Um guia procedural com semântica, escala e
 sinal definidos continua pendente. O benchmark mede pelo `ResourceSampler`, mas
-ainda não importa neste checkout, por falta da integração do CA. O ajuste genético de CA e Random Walk está planejado, com custo de
-busca separado do tempo de geração.
+ainda precisa da integração do CA neste checkout. O ajuste genético do CA
+já tem ensaios com busca aleatória de mesmo orçamento. A extensão para
+Random Walk segue em planejamento, com o custo da busca medido separadamente
+do tempo de geração.
 
 ## Exportação de volumes gerados para malha
 
@@ -571,9 +571,9 @@ de cada gerador, como o histórico do CA ou os caminhos do Random Walk.
 | --- | --- | --- |
 | Resumo estatístico legado | `uv run python -m cavegen.benchmark.summarize_results --input results/csv/baseline_32.csv --output results/csv/baseline_32_summary.csv` | Agrupa apenas por algoritmo. Usar somente um conjunto homogêneo; não resumir diretamente o CSV central com variantes/experimentos misturados. O destino é regravado. |
 | IoU genérica | `uv run python -m cavegen.benchmark.run_iou_benchmark --reference CAMINHO_VOID_VALIDADO.npz --generated-dir PASTA_DO_EXPERIMENTO --out results/csv/iou.csv` | Exige volumes de vazio comparáveis, alinhados e com mesmo shape. Lê NPZ diretamente na pasta indicada, sem recursão; destino regravado. Não usar a superfície do Elaphes. Fora do benchmark atual. |
-| GAN: preflight | `uv run --extra gan python -m cavegen.training.train_gan` | Código implementado; só inicia otimização com `--train`. Os interiores atuais falham na triagem. |
+| GAN: preflight | [Comando para o fold ativo](docs/plano-redes-neurais.md#piloto-ativo-de-27112026) | Verifica os recortes do manifesto. A otimização exige `--train`. |
 | Treino PCGRL | `uv run python -m cavegen.training.train_pcgrl` | Placeholder: encerra com mensagem, sem treinar. |
-| Colab GAN | [Orientações de notebooks](notebooks/colab/README.md) | Notebook implementado, com treino/avaliação desativados por padrão e pacote de upload verificável. |
+| Colab GAN | [Orientações de notebooks](notebooks/colab/README.md) | Template com treino e avaliação desativados. Notebooks de ocupação e SDF usados no piloto. |
 | Menu experimental do CA | `uv run python -m cavegen.generators.cellular_automata.menu` | Disponível no pacote, com API própria; integração ao benchmark pendente. |
 | Reconstrução e linha central do Elaphes | Branch `experiment/elaphes-meshing` | Comandos e artefatos descritos na documentação daquela branch; não são etapas exigidas na avaliação atual. |
 
@@ -623,8 +623,9 @@ ser transferidos separadamente quando necessários à reprodução.
 
 1. Felipe finaliza a integração dos clássicos, passa à coleta de métricas e
    consolida a tabela comparativa com rastreabilidade por execução.
-2. Pablo inicia GAN, PCGRL e PCGARL em paralelo, começando por contratos,
-   ambiente pequeno e auditoria de dados conforme o [plano neural](docs/plano-redes-neurais.md).
+2. Pablo repete o piloto da GAN com as sementes de treino 29 e 43 e
+   prepara a avaliação de memorização, diversidade e generalização.
+   PCGRL e PCGARL têm etapas próprias no [plano neural](docs/plano-redes-neurais.md).
 3. A dupla acorda métricas, seeds, orçamento, hardware e esquema comum antes
    da coleta final, separando custo de treino, ajuste e geração.
 4. Parsing adicional e ajuste evolutivo seguem o

@@ -62,13 +62,13 @@
       "selection_radius": 2.016754458362735
     },
     "resultado": "volume_salvo",
-    "volume": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/elaphes_piloto_binario_16cm/data/processed/reference_sections/elaphes/MainGallery/holdout_elaphes/galeria_piloto/ramo_006_002/64x64x64",
+    "volume": "data/processed/reference_sections/elaphes/MainGallery/holdout_elaphes/galeria_piloto/ramo_006_002/64x64x64",
     "air_voxels": 7334,
     "grade": [
       64,
       64,
       64
     ],
-    "replay": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/elaphes_piloto_binario_16cm/data/processed/reference_sections/elaphes/MainGallery/holdout_elaphes/galeria_piloto/ramo_006_002/64x64x64/relatorio_volume/checks_replay.csv"
+    "replay": "data/processed/reference_sections/elaphes/MainGallery/holdout_elaphes/galeria_piloto/ramo_006_002/64x64x64/relatorio_volume/checks_replay.csv"
   }
 ]

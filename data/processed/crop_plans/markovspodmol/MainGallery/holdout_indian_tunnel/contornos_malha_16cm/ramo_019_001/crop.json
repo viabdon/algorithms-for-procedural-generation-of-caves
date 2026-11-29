@@ -5,7 +5,7 @@
   "plan_id": "contornos_malha_16cm",
   "fold": "holdout_indian_tunnel",
   "branch": "passagem_019",
-  "source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/ramos_adicionais_16cm/ramo_019_001/cloud.ply",
+  "source": "../../ramos_adicionais_16cm/ramo_019_001/cloud.ply",
   "source_origin_xyz": [
     430842.428,
     65788.001,
@@ -6307,7 +6307,7 @@
   },
   "auxiliary_cap_radius_voxels": 4,
   "malha_contorno": {
-    "fonte": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/mesh/MarkovSpodmol_MainGallery_mesh_5cm.ply",
+    "fonte": "../../../../../../../raw/MarkovSpodmol/MainGallery/mesh/MarkovSpodmol_MainGallery_mesh_5cm.ply",
     "recorte_origem": "data/processed/crop_plans/markovspodmol/MainGallery/holdout_indian_tunnel/ramos_adicionais_16cm/ramo_019_001/crop.json",
     "cortes": [
       [
@@ -6318,7 +6318,7 @@
     ]
   },
   "leak_diagnostics": {
-    "raw_source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
-    "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt"
+    "raw_source": "../../../../../../../raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+    "centreline": "../../../../../../../raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt"
   }
 }
