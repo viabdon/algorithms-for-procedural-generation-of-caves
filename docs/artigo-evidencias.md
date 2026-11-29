@@ -75,6 +75,8 @@ Situação de cada item: **pronto** (implementado, com teste ou registro),
 
 - A forma do RW por waypoints vem de cavernas reais marcadas à mão.
 - No CA guiado, peso e alvo vêm da mesma caverna; a nota mede aderência.
+- O acréscimo de 1,5 no alvo foi escolhido por inspeção visual das cavernas, sem
+  justificativa matemática ([diário, Dia 12](diario-naufrago.md#dia-12--consertando-a-nota-o-alvo-uma-segunda-caverna-e-a-escala-2)).
 - Os campos do Elaphes e do Indian Tunnel vêm da parede, não do ar.
 - Voxels sem unidade física nos geradores clássicos; a GAN usa 16 cm.
 - Tempos de máquinas diferentes (CPU local, GPU do Colab) não se comparam
