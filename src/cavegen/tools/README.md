@@ -57,6 +57,51 @@ uv run python -m cavegen.tools.ca_geodes.menu
 Os testes ficam em `tests/` (por exemplo `tests/test_random_walk_points.py`) e
 rodam com a suíte completa.
 
+## Montagem de galerias
+
+`assemble_galleries` é uma etapa opcional depois da geração. Ela coloca
+máscaras de ar numa grade comum nas posições indicadas pelo plano. Use
+os arquivos booleanos `seed_N.npz` e mantenha os trechos na mesma
+orientação e escala. Informe a escala em metros em `voxel_size` e as
+posições inteiras em voxels em `offset_zyx`, na ordem Z, Y, X. Se um
+arquivo declarar outra escala, a ferramenta rejeita o plano.
+
+Inspecione as extremidades no Plotly para escolher posições onde os
+voxels de ar se sobreponham ou se toquem por uma face. A ferramenta
+preserva a união exata do ar nas posições indicadas. Se essa união
+tiver mais de um componente por faces, informa a contagem e encerra
+sem exportar. A topologia da união depende do plano fornecido.
+
+O exemplo abaixo desloca o segundo trecho 60 voxels em X. Para trechos
+de 64³, suas grades se sobrepõem em quatro planos. A união depende da
+posição do ar nesses planos. Os caminhos relativos partem da pasta
+do JSON.
+
+```json
+{
+  "voxel_size": 0.16,
+  "parts": [
+    {"volume": "seed_17.npz", "offset_zyx": [0, 0, 0]},
+    {"volume": "seed_29.npz", "offset_zyx": [0, 0, 60]}
+  ]
+}
+```
+
+Na próxima máquina, coloque o plano e o resultado em uma pasta de
+execução, como `results/gans/montagem/`. Escolha um arquivo de saída
+novo. O visualizador grava um HTML ao lado do NPZ.
+
+```bash
+uv run python -m cavegen.tools.assemble_galleries results/gans/montagem/plano.json --output results/gans/montagem/caverna.npz
+uv run python -m cavegen.tools.plot_volumes results/gans/montagem/caverna.npz
+```
+
+O NPZ guarda a origem ZYX, a escala e a posição de cada trecho, junto da
+semente e da identificação do checkpoint quando disponíveis. No primeiro
+ensaio com saídas das GANs, registre os trechos, o plano, a conectividade
+da união e a quantidade de ar. O piloto da semente 17 avaliou os trechos
+individualmente. [Relatório do piloto](../../../docs/relatorios/gan-piloto-holdout-carste.md)
+
 ## Dados
 
 Cada ferramenta grava suas saídas dentro da própria pasta (`npz/`, `plots/`,

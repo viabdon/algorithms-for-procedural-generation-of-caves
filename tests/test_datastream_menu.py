@@ -5,6 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import json
+import subprocess
+import sys
 import unittest
 import laspy
 import numpy as np
@@ -61,7 +63,10 @@ class DatastreamMenuTests(unittest.TestCase):
             self.assertNotIn('--interior-output', command)
             self.assertEqual(command[command.index('--shape') + 1:command.index('--shape') + 4],
                              ['8', '10', '12'])
-            self.assertTrue(launch.call_args.kwargs['start_new_session'])
+            if sys.platform == 'win32':
+                self.assertEqual(launch.call_args.kwargs['creationflags'], subprocess.DETACHED_PROCESS)
+            else:
+                self.assertTrue(launch.call_args.kwargs['start_new_session'])
             self.assertTrue((folder / 'surface.log').is_file())
             self.assertEqual((folder / 'surface.pid').read_text().strip(), '12345')
 
@@ -93,3 +98,40 @@ class DatastreamMenuTests(unittest.TestCase):
         with patch('builtins.input', side_effect=EOFError), redirect_stdout(StringIO()) as log:
             main()
         self.assertIn('Menu encerrado', log.getvalue())
+
+
+def test_whole_cloud_menu_prints_reproducible_relative_paths(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    source = tmp_path / "nuvem local.xyz"
+    source.write_text("0 0 0\n1 1 1\n")
+    folder = tmp_path / "saidas"
+    answers = iter(["1", str(source), "8", str(folder), "", "", "", "n", "1", "0"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+
+    main()
+
+    receipt = json.loads((folder / "surface.command.json").read_text())
+    assert receipt["working_directory"] == str(tmp_path)
+    command = receipt["command_shell"]
+    if sys.platform == "win32":
+        assert command.startswith("& ")
+        assert "'--input' 'nuvem local.xyz'" in command
+        assert "'--output' 'saidas/surface.npz'" in command
+    else:
+        assert "--input 'nuvem local.xyz'" in command
+        assert "--output saidas/surface.npz" in command
+    assert command in capsys.readouterr().out
+    assert (folder / "surface.npz").is_file()
+
+
+def test_crop_menu_lists_raw_clouds_from_the_repository(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    source = tmp_path / "data/raw/galeria/nuvem.xyz"
+    source.parent.mkdir(parents=True)
+    source.write_text("0 0 0\n")
+    answers = iter(["2", "1", "", "0", "0"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+
+    main()
+
+    assert "data/raw/galeria/nuvem.xyz" in capsys.readouterr().out

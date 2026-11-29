@@ -21,12 +21,19 @@ dependencies = [
   "psutil>=5.9",
   "pyyaml>=6.0",
   "plotly>=6.0",
+  "matplotlib>=3.10.9",
   "laspy>=2.5,<3",
 ]
 
 [project.optional-dependencies]
 centreline = [
   "robust-laplacian==1.1.0",
+]
+gan = [
+  "torch>=2.2",
+]
+test = [
+  "pytest>=8.0",
 ]
 ml = [
   "torch>=2.2",
@@ -49,6 +56,9 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 src = ["src", "."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
