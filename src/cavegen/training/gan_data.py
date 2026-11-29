@@ -54,6 +54,7 @@ class ReferenceDataset(Dataset):
         rows = verify_splits(splits, root, fold)
         self.rows = [row for row in rows if row["split"] == split]
         self.arrays, self.tensors = [], []
+        self.voxel_sizes: set[float | None] = set()
         for row in self.rows:
             data, metadata, key = read_reference(Path(root) / row["path"])
             semantic = CANDIDATE_SEMANTIC if "gallery_evidence" in row else metadata.get("semantic")
@@ -62,6 +63,15 @@ class ReferenceDataset(Dataset):
             if semantic == CANDIDATE_SEMANTIC and not allow_candidate_proxy:
                 raise ValueError("Candidate flood-fill air: explicitly enable the proxy experiment")
             data = gallery_training_air(data, row)
+            if data.shape != (config.resolution,) * 3:
+                raise ValueError(f"{row['path']}: expected native resolution {config.resolution}³ "
+                                 "or a verified air window of that size")
+            voxel_size = None
+            if "gallery_evidence" in row:
+                voxel_size = metadata["config"].get("voxel_size")
+                if type(voxel_size) not in (int, float) or not np.isfinite(voxel_size) or voxel_size <= 0:
+                    raise ValueError(f"{row['path']}: expected a positive gallery voxel size")
+            self.voxel_sizes.add(voxel_size)
             metrics = evaluate_structure(Volume3D(data))
             if metrics.largest_component_voxels < 64 or (metrics.distance_max or 0) < 2:
                 raise ValueError(f"Insufficient resolved cave interior: {row['path']}; "

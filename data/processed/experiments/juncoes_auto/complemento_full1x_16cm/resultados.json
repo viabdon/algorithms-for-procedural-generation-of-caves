@@ -1,7 +1,7 @@
 {
   "recortes": [
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_001_009.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_001_009.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_001"
@@ -9,7 +9,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_001_010.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_001_010.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_001"
@@ -17,7 +17,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_002_001.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_002_001.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_002"
@@ -25,7 +25,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_007_001.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_007_001.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_003"
@@ -33,7 +33,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_007_002.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_007_002.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_003"
@@ -41,7 +41,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_007_003.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_007_003.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_003"
@@ -49,7 +49,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_008_001.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_008_001.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_003"
@@ -57,7 +57,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_008_002.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_008_002.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_003"
@@ -65,7 +65,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_008_004.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_008_004.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_007"
@@ -73,7 +73,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_008_005.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_008_005.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_007"
@@ -81,7 +81,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_009_002.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_009_002.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_004"
@@ -89,7 +89,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_009_003.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_009_003.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_004"
@@ -97,7 +97,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_006_001.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_006_001.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_003"
@@ -105,7 +105,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_018_001.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_018_001.json",
       "falha_anterior": "missing_contour",
       "juncoes": [
         "5865abbe2035/juncao_011"
@@ -113,7 +113,7 @@
       "resultado": "juncao_sem_volume"
     },
     {
-      "config": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/juncoes_auto/inventario_complemento_full1x_16cm/ramo_002_002.json",
+      "config": "../inventario_complemento_full1x_16cm/ramo_002_002.json",
       "falha_anterior": "ambiguous_passage",
       "juncoes": [
         "5865abbe2035/juncao_002"
@@ -182,8 +182,8 @@
         55.26071876082451,
         1.3941528429845018
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "5865abbe2035/juncao_002": {
@@ -246,8 +246,8 @@
         54.86815706449709,
         1.395393436230659
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "5865abbe2035/juncao_003": {
@@ -333,8 +333,8 @@
         -28.174422980446593,
         9.09460515384626
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "5865abbe2035/juncao_004": {
@@ -402,8 +402,8 @@
         -6.424424485983906,
         4.565454907370398
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "5865abbe2035/juncao_007": {
@@ -480,8 +480,8 @@
         -7.23626767450213,
         4.574225941900023
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     },
     "5865abbe2035/juncao_011": {
@@ -544,8 +544,8 @@
         -5.915348175103148,
         4.329400215145565
       ],
-      "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
-      "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
+      "source": "../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_1x.f32",
+      "centreline": "../../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/full10x_16cm/centreline.npz",
       "voxel_size": 0.16
     }
   }

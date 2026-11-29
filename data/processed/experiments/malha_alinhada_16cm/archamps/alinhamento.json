@@ -29,6 +29,6 @@
     0
   ],
   "unit": "m",
-  "mesh": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/mesh/Archamps_PreEtroiture_mesh_5cm.ply",
-  "cloud": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las"
+  "mesh": "../../../../raw/Archamps/PreEtroiture/mesh/Archamps_PreEtroiture_mesh_5cm.ply",
+  "cloud": "../../../../raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las"
 }

@@ -651,7 +651,7 @@
   },
   "conversao_quadro": {
     "plano_original": "data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/perfis_16cm/ramo_002_001/crop.json",
-    "fonte_original": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+    "fonte_original": "../../../../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
     "origem_fonte_xyz": [
       -52.01074437747145,
       98.82685720435171,

@@ -223,7 +223,7 @@
     "selection_radius": 2.4219029181176146
   },
   "leak_diagnostics": {
-    "raw_source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PostEtroiture/pointclouds/Archamps_PostEtroiture_sampled_2mm_PCV_normals_classified_georef.las",
-    "centreline": "/run/media/midnavi/Pablo/TCC/DATA/RAW/Archamps/PostEtroiture/centreline/Archamps_PostEtroiture_nodes_from_LBC.txt"
+    "raw_source": "../../../../../../../raw/Archamps/PostEtroiture/pointclouds/Archamps_PostEtroiture_sampled_2mm_PCV_normals_classified_georef.las",
+    "centreline": "../../../../../../../raw/Archamps/PostEtroiture/centreline/Archamps_PostEtroiture_nodes_from_LBC.txt"
   }
 }

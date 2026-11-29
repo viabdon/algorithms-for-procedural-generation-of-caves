@@ -1,5 +1,5 @@
 {
-  "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+  "source": "../../../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
   "centreline": "centreline.npz",
   "centreline_extraction": {
     "method": "laplacian_contraction_sparse_mst",
@@ -38,7 +38,7 @@
     "fold": "holdout_indian_tunnel",
     "units": "m",
     "plan_id": "full10x_16cm",
-    "source": "/run/media/midnavi/Pablo/TCC/DATA/RAW/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
+    "source": "../../../../../../raw/IndianTunnel/IndianTunnel_cave/Full/IndianTunnel_full_10x.f32",
     "centreline": "",
     "count": 32,
     "voxel_size": 0.16,

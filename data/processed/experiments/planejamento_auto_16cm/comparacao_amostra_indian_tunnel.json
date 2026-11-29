@@ -1,5 +1,5 @@
 {
-  "origem": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/secoes_indian_16cm/amostra_8cm.npz",
+  "origem": "../secoes_indian_16cm/amostra_8cm.npz",
   "pontos": 879386,
   "celula_amostral_m": 0.08,
   "resultados": [
@@ -25,7 +25,7 @@
       "cortes_deslocados": 0,
       "cortes_reajustados": 0,
       "cortes_pendentes": 36,
-      "plan": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_amostra_8cm_principal/plan.json",
+      "plan": "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_amostra_8cm_principal/plan.json",
       "validacao_recuperados": {}
     },
     {
@@ -40,7 +40,7 @@
       "cortes_deslocados": 0,
       "cortes_reajustados": 0,
       "cortes_pendentes": 4,
-      "plan": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_amostra_8cm_ramos/plan.json",
+      "plan": "../../crop_plans/indian_tunnel/Full/holdout_indian_tunnel/auto_amostra_8cm_ramos/plan.json",
       "validacao_recuperados": {}
     }
   ]

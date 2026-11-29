@@ -151,6 +151,41 @@ def test_colab_bundle_contains_audited_inputs_and_no_raw_clouds(tmp_path):
                    for name, digest in manifest.items())
 
 
+def test_colab_bundle_selects_gallery_fold_and_evidence_under_a_broad_root(tmp_path):
+    import zipfile
+    from cavegen.training.gallery_reference_data import audit_gallery_references
+    from cavegen.training.prepare_colab import build_bundle
+
+    repository = tmp_path / "repo"
+    root = repository / "data/processed"
+    plans = write_gallery_plans(root)
+    audit = audit_gallery_references(root, plans, resolution=16, voxel_size=0.28)
+    splits = make_splits(audit)
+    splits_file = repository / "docs/auditoria/gan/pilot/splits.json"
+    for name in ("README.md", "pyproject.toml", "docs/plano-redes-neurais.md",
+                 "docs/plano-reconstrucao-secoes.md", "docs/planejamento-recortes-voxelizacao.md",
+                 "docs/resumo-gargalo-gan.md", "docs/preparacao-volumes.md",
+                 "data/processed/README.md", "docs/auditoria/origem_nuvens.csv"):
+        path = repository / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("fixture")
+    splits_file.parent.mkdir(parents=True)
+    splits_file.write_text(json.dumps(splits))
+    (root / "unrelated.las").touch()
+    fold = "holdout_markovspodmol"
+    output = build_bundle(repository, tmp_path / "pilot.zip", reference_root=root,
+                          splits_path=splits_file, fold=fold)
+    dest = tmp_path / "unpacked"
+    with zipfile.ZipFile(output) as archive:
+        settings = json.loads(archive.read("bundle_dataset.json"))
+        assert settings["fold"] == fold
+        assert settings["reference_root"] == "data/processed"
+        assert settings["splits"] == "docs/auditoria/gan/pilot/splits.json"
+        assert "data/processed/unrelated.las" not in archive.namelist()
+        archive.extractall(dest)
+    assert len(verify_splits(splits, dest / settings["reference_root"], fold)) == 4
+
+
 def test_audit_cli_still_emits_report_when_splits_are_impossible(tmp_path):
     from cavegen.training.reference_data import main
 

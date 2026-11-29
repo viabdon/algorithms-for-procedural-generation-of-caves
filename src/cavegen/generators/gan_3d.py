@@ -49,9 +49,10 @@ class GAN3DGenerator:
             raise ValueError("Output shape must match checkpoint resolution; no hidden resizing")
         effective_seed = secrets.randbelow(2**63) if seed is None else seed
         field = self.generate_field(effective_seed)
+        scale = {"voxel_size": self.provenance["voxel_size"]} if "voxel_size" in self.provenance else {}
         return Volume3D(decode_volume(field, self.config, self.threshold), metadata={
             "algorithm": "gan_" + self.config.representation, "semantic": "true_means_cave_air",
             "axis_order": "ZYX", "seed": effective_seed, "threshold": self.threshold,
             "model_config": self.config.to_dict(), "checkpoint_sha256": self.checkpoint_sha256,
             "training_step": self.training_step, "provenance": self.provenance,
-            "postprocessing": "none", "backend": str(self.device)})
+            "postprocessing": "none", "backend": str(self.device), **scale})

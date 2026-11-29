@@ -1,6 +1,6 @@
 {
-  "source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/pointclouds/RuptDuPuits_Cascades_sampled_2mm_PCV_normals_classified.las",
-  "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/centreline/RuptDuPuits_Cascades_nodes_from_LBC.txt",
+  "source": "../../../fontes/RuptDuPuits/Cascades/pointclouds/RuptDuPuits_Cascades_sampled_2mm_PCV_normals_classified.las",
+  "centreline": "../../../fontes/RuptDuPuits/Cascades/centreline/RuptDuPuits_Cascades_nodes_from_LBC.txt",
   "centreline_extraction": null,
   "source_origin_xyz": [
     61.078,
@@ -8,8 +8,8 @@
     -0.505
   ],
   "parameters": {
-    "source": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/pointclouds/RuptDuPuits_Cascades_sampled_2mm_PCV_normals_classified.las",
-    "centreline": "/home/midnavi/Documents/CESUPA/TCC/algorithms-for-procedural-generation-of-caves/data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/centreline/RuptDuPuits_Cascades_nodes_from_LBC.txt",
+    "source": "../../../fontes/RuptDuPuits/Cascades/pointclouds/RuptDuPuits_Cascades_sampled_2mm_PCV_normals_classified.las",
+    "centreline": "../../../fontes/RuptDuPuits/Cascades/centreline/RuptDuPuits_Cascades_nodes_from_LBC.txt",
     "cave": "rupt_du_puits",
     "survey": "Cascades",
     "fold": "teste_externo",
