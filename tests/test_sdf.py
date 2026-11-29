@@ -20,6 +20,7 @@ from cavegen.tools.sdf.sdf import (
     gravar_campo,
     nome_do_campo,
     sdf_da_superficie,
+    sdf_do_volume,
 )
 
 
@@ -127,6 +128,33 @@ class GravacaoTests(unittest.TestCase):
 
         np.testing.assert_array_equal(matriz, esperado)
         self.assertIn("d = -4", info["convencao"])
+
+    def test_resultado_de_gerador_entra_pelo_volume_em_matrix(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            resultados = pasta / "uma_tool" / "results"
+            resultados.mkdir(parents=True)
+            entrada = resultados / "result_001.npz"
+            np.savez_compressed(entrada, matrix=caixa_oca(), seed=3)
+
+            campo = gravar_campo(entrada, escala_log=2, pasta=pasta / "npz")
+
+            with np.load(campo) as c:
+                self.assertEqual(campo.name, "uma_tool_result_001_sdf_log2.npz")
+                self.assertNotIn("metadata", c.files)
+                np.testing.assert_array_equal(
+                    c["sdf"], manipular_sdf(sdf_do_volume(caixa_oca())[0], 0, 2))
+                # Lida como vazio, a caixa oca tem rocha cercada no meio: ela fica
+                # negativa, e não interna como na leitura de superfície.
+                self.assertLess(float(c["sdf"][7, 7, 7]), 0)
+                self.assertGreater(float(sdf_da_superficie(caixa_oca())[0][7, 7, 7]), 0)
+
+    def test_npz_sem_grade_e_erro(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            entrada = Path(pasta) / "vazio.npz"
+            np.savez_compressed(entrada, outra_coisa=np.zeros(3))
+            with self.assertRaises(ValueError):
+                gravar_campo(entrada, pasta=Path(pasta) / "npz")
 
     def test_parametro_invalido_nao_grava_nada(self):
         with tempfile.TemporaryDirectory() as pasta:

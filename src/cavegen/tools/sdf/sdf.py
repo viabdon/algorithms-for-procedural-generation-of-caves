@@ -42,9 +42,16 @@
     borda e passa pela mesma manipulação do campo, então os voxels mostrados são
     os mesmos com e sem limiar ou log.
 
-    Sem superfície, usa a grade do Elaphes 64³.
+    Sem superfície, usa a grade do Elaphes 64³. A entrada também pode ser o
+    resultado de um gerador ou de uma ferramenta, com o volume em "matrix" (True =
+    vazio): os geradores gravam só o volume, e o SDF dele sai daqui. Nesse caso
+    borda e interno não vêm do flood fill, e sim da erosão (classificar, do RW):
+    borda é o vazio que encosta em rocha por face, como pede o
+    docs/architecture.md. Com o flood fill, a rocha cercada de vazio viraria
+    interno e ficaria positiva.
 
     uv run python -m cavegen.tools.sdf.sdf [superficie.npz] [--limiar -4] [--log 2]
+    uv run python -m cavegen.tools.sdf.sdf <tool>/results/result_001.npz --log 2
 """
 import argparse
 import hashlib
@@ -55,6 +62,7 @@ import plotly.graph_objects as go
 from scipy.ndimage import distance_transform_edt
 
 from cavegen.generators.cellular_automata.pesos import caminho_legivel
+from cavegen.generators.random_walk.voxelizacao import classificar
 from cavegen.tools.plot_volumes import (
     caixa_wireframe,
     dados_da_matriz,
@@ -159,6 +167,42 @@ def sdf_da_classificacao(classificacao: np.ndarray) -> tuple[np.ndarray, np.ndar
     interno = classificacao == INTERNO
     return aplicar_sinal(distancia_ate_borda(borda), interno), borda, interno
 
+def ler_grade(entrada: Path) -> tuple[np.ndarray, str, np.ndarray | None, bool]:
+    """
+        Lê a grade de um npz e devolve (cheio, nome, metadata, volume).
+        A grade de superfície vem em "surface_voxels", com "metadata". O resultado
+        de um gerador ou ferramenta vem em "matrix", sem metadata obrigatória; o
+        nome dele leva a pasta da ferramenta, porque os resultados de todas se
+        chamam result_000 e os SDF iriam para o mesmo arquivo.
+        volume: True quando a grade veio de "matrix" (o vazio de um gerador).
+        entrada: caminho do npz.
+    """
+    entrada = Path(entrada)
+    with np.load(entrada) as dados:
+        if "surface_voxels" in dados.files:
+            return (dados["surface_voxels"].astype(bool), entrada.stem, dados["metadata"],
+                    False)
+        if "matrix" not in dados.files:
+            raise ValueError(f"{entrada} não tem 'surface_voxels' nem 'matrix'.")
+        cheio = dados["matrix"].astype(bool)
+        metadata = dados["metadata"] if "metadata" in dados.files else None
+
+    # resolve(): rodando de dentro de results/, o caminho relativo não tem a pasta acima.
+    pasta = entrada.resolve().parent
+    ferramenta = pasta.parent.name if pasta.name == "results" else pasta.name
+    return cheio, f"{ferramenta}_{entrada.stem}", metadata, True
+
+def sdf_do_volume(vazio: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+        Devolve (sdf, borda, interno) do vazio de um gerador.
+        Borda é o vazio que encosta em rocha por face (erosão, como o classificar
+        do RW), e não o que encosta na água do flood fill: assim a rocha cercada
+        de vazio continua negativa, como pede o docs/architecture.md. É o mesmo
+        cálculo do antigo peso.py da random_walk_points.
+        vazio: matriz booleana (depth, height, width), True no vazio.
+    """
+    return sdf_da_classificacao(classificar(np.asarray(vazio, dtype=bool)))
+
 def gravar_campo(entrada: Path, limiar: float = 0.0, escala_log: float | None = None,
                  pasta: Path = PASTA_NPZ) -> Path:
     """
@@ -166,7 +210,8 @@ def gravar_campo(entrada: Path, limiar: float = 0.0, escala_log: float | None = 
         O campo vai no campo "sdf", que é o que o importar_sdf do CA lê. Junto
         vão a grade de origem (entrada e sha256_entrada) e a versao do cálculo,
         para saber depois de onde e de que versão o campo veio.
-        entrada: npz com "surface_voxels" e "metadata".
+        entrada: npz com "surface_voxels" e "metadata", ou com o volume em "matrix"
+                 (ver ler_grade).
         limiar, escala_log: os de manipular_sdf.
         pasta: onde o npz é gravado.
     """
@@ -174,17 +219,17 @@ def gravar_campo(entrada: Path, limiar: float = 0.0, escala_log: float | None = 
     # Valida antes da EDT, para um parâmetro errado não custar o cálculo inteiro.
     manipular_sdf(np.zeros(1, dtype=np.float32), limiar, escala_log)
 
-    with np.load(entrada) as dados:
-        cheio = dados["surface_voxels"].astype(bool)
-        metadata = dados["metadata"]
+    cheio, nome, metadata, volume = ler_grade(entrada)
     sha256_entrada = hashlib.sha256(entrada.read_bytes()).hexdigest()
 
-    sdf, borda, interno = sdf_da_superficie(cheio)
+    sdf, borda, interno = sdf_do_volume(cheio) if volume else sdf_da_superficie(cheio)
     extras = {} if escala_log is None else {"escala_log": float(escala_log)}
+    if metadata is not None:
+        extras["metadata"] = metadata
 
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
-    destino = pasta / f"{nome_do_campo(entrada.stem, limiar, escala_log)}.npz"
+    destino = pasta / f"{nome_do_campo(nome, limiar, escala_log)}.npz"
     np.savez_compressed(
         destino,
         sdf=manipular_sdf(sdf, limiar, escala_log),
@@ -192,7 +237,6 @@ def gravar_campo(entrada: Path, limiar: float = 0.0, escala_log: float | None = 
         interno=interno.astype(np.uint8),
         convencao=convencao_do_campo(limiar, escala_log),
         limiar=float(limiar),
-        metadata=metadata,
         entrada=caminho_legivel(entrada),
         sha256_entrada=sha256_entrada,
         versao=VERSAO_SDF,
@@ -277,7 +321,8 @@ def figura(sdf: np.ndarray, titulo: str, corte: float = CORTE_NEGATIVO,
 def main():
     parser = argparse.ArgumentParser(description="SDF de uma grade de superfície, manipulável.")
     parser.add_argument("superficie", nargs="?", type=Path, default=SUPERFICIE_ELAPHES,
-                        help="npz com surface_voxels (padrão: Elaphes 64³)")
+                        help="npz com surface_voxels, ou um resultado com o volume em matrix "
+                             "(padrão: Elaphes 64³)")
     parser.add_argument("--limiar", type=float, default=0.0,
                         help="valor do SDF onde o zero passa a ficar; -4 empurra 4 voxels "
                              "para fora (padrão: 0, sem deslocar)")

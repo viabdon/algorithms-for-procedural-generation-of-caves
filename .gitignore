@@ -45,7 +45,6 @@ __pycache__/
 /indian_tunnel_temp/plots/
 
 # Random Walk com pontos sorteados (src/cavegen/tools/): as saídas são regeneradas
-/src/cavegen/tools/random_walk_points/npz/
 /src/cavegen/tools/random_walk_points/results/
 /src/cavegen/tools/random_walk_points/plots/
 
