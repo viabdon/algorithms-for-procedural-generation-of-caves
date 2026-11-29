@@ -460,6 +460,11 @@ de parede observada, em até 58 voxels de distância do nó.
 Para rodar o ensaio, acrescente `--recenter-axes` ao comando do lote
 de junções e use uma pasta de saída nova.
 
+### Center Line com Random Walk
+
+Uma alternativa em avaliação refaz o eixo da junção inteira por um
+random walk dentro da nuvem, usando o grafo só como mapa. Ela ainda não
+está ligada a este fluxo. [Linha central por random walk](auditoria/gan/proposta-linha-central-random-walk.md#para-integrar)
 ### Proposta de linha central por Random Walk
 
 Felipe registrou a proposta em 27/11/2026 na branch
