@@ -36,6 +36,14 @@ from cavegen.datastream.surface_io import save_surface_npz
 from cavegen.datastream.voxel_io import save_volume_npz
 
 
+def format_shell_command(command: list[str]) -> str:
+    """Format the command for PowerShell on Windows and POSIX shells elsewhere."""
+    if sys.platform == "win32":
+        quoted = ["'" + argument.replace("'", "''") + "'" for argument in command]
+        return "& " + " ".join(quoted)
+    return shlex.join(command)
+
+
 def run(
     ply_path: str | Path,
     bounds_path: str | Path,
@@ -266,7 +274,7 @@ def main(argv: list[str] | None = None) -> None:
         "started_at_utc": started_at, "elapsed_seconds": perf_counter() - start,
         "working_directory": str(Path.cwd()), "command_argv": command,
         "requested_argv": arguments,
-        "command_shell": shlex.join(command),
+        "command_shell": format_shell_command(command),
         "source": {"path": str(Path(args.source_path).resolve()),
                    "size_bytes": source_stat.st_size, "mtime_ns": source_stat.st_mtime_ns,
                    "identity_kind": "path_size_mtime_not_content_hash"},

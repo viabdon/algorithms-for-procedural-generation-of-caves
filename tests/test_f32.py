@@ -26,11 +26,12 @@ class F32ReaderTests(unittest.TestCase):
             path.write_bytes(records.tobytes())
             point_count = count_f32_points(path)
             mapped = open_f32_records(path)
+            self.assertEqual(mapped.shape, (3, 7))
+            self.assertEqual(mapped.mode, "r")
+            del mapped
             batches = list(iter_f32_xyz(path, batch_size=2))
 
         self.assertEqual(point_count, 3)
-        self.assertEqual(mapped.shape, (3, 7))
-        self.assertEqual(mapped.mode, "r")
         self.assertEqual([batch.shape for batch in batches], [(2, 3), (1, 3)])
         self.assertTrue(all(batch.dtype == np.float32 for batch in batches))
         np.testing.assert_array_equal(

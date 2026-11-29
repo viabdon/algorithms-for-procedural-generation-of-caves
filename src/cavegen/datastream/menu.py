@@ -7,7 +7,7 @@ import subprocess
 import sys
 from typing import TYPE_CHECKING
 
-from cavegen.datastream.run_reference_voxelization import main as voxelize
+from cavegen.datastream.run_reference_voxelization import format_shell_command, main as voxelize
 
 if TYPE_CHECKING:
     from cavegen.datastream.gallery_crop import GalleryCrop
@@ -27,7 +27,7 @@ def _path(value: str) -> Path:
 def _short_path(path: Path) -> str:
     path = path.absolute()
     cwd = Path.cwd()
-    return str(path.relative_to(cwd) if path.is_relative_to(cwd) else path)
+    return path.relative_to(cwd).as_posix() if path.is_relative_to(cwd) else str(path)
 
 
 def _integer(prompt: str, default: int, minimum: int = 1) -> int:
@@ -181,7 +181,7 @@ def _crop_menu() -> None:
             return
         try:
             if choice == "1":
-                root = _path(_ask("Pasta das nuvens", "/run/media/midnavi/Pablo/TCC/DATA/RAW/data"))
+                root = _path(_ask("Pasta das nuvens", "data/raw"))
                 if not root.is_dir():
                     raise FileNotFoundError(f"Pasta das nuvens indisponível: {root}")
                 for source in sorted(root.rglob("*")):
@@ -305,14 +305,15 @@ def main() -> None:
                 arguments, folder = _prepare()
                 command = [sys.executable, "-u", "-m",
                            "cavegen.datastream.run_reference_voxelization", *arguments]
-                print("\nComando equivalente:\n" + shlex.join(command))
+                command_shell = format_shell_command(command)
+                print("\nComando equivalente:\n" + command_shell)
                 mode = _choice("Execução (1 primeiro plano, 2 segundo plano, 0 cancelar)",
                                "1", ("0", "1", "2"))
                 if mode == "0":
                     continue
                 folder.mkdir(parents=True, exist_ok=True)
                 (folder / "surface.command.json").write_text(json.dumps({
-                    "command_argv": command, "command_shell": shlex.join(command),
+                    "command_argv": command, "command_shell": command_shell,
                     "working_directory": str(Path.cwd()), "execution_mode": mode,
                 }, indent=2) + "\n", encoding="utf-8")
                 if mode == "1":
@@ -320,15 +321,24 @@ def main() -> None:
                 else:
                     folder.mkdir(parents=True, exist_ok=True)
                     log_path = folder / "surface.log"
+                    detach = (
+                        {"creationflags": subprocess.DETACHED_PROCESS}
+                        if sys.platform == "win32" else {"start_new_session": True}
+                    )
                     with log_path.open("x", encoding="utf-8") as log:
                         process = subprocess.Popen(
                             command, stdin=subprocess.DEVNULL, stdout=log,
-                            stderr=subprocess.STDOUT, start_new_session=True,
+                            stderr=subprocess.STDOUT, **detach,
                         )
                     (folder / "surface.pid").write_text(str(process.pid) + "\n", encoding="utf-8")
                     print(f"Processo iniciado: PID {process.pid}")
-                    print("Acompanhar: tail -f " + shlex.quote(_short_path(log_path)))
-                    print("O processo continua após fechar o menu e o terminal (Linux).")
+                    log_location = _short_path(log_path)
+                    if sys.platform == "win32":
+                        quoted_log = log_location.replace("'", "''")
+                        print(f"Acompanhar: Get-Content -LiteralPath '{quoted_log}' -Wait")
+                    else:
+                        print("Acompanhar: tail -f " + shlex.quote(log_location))
+                    print("O processo continua após fechar o menu.")
             except (OSError, ValueError) as error:
                 print(f"Não foi possível concluir: {error}")
     except (EOFError, KeyboardInterrupt):

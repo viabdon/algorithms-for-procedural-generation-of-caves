@@ -178,10 +178,11 @@ def test_large_lateral_opening_is_reported_without_an_interior(gallery, tmp_path
     assert not any(row["published"] == "True" for row in read_rows(attempt / "bins.csv"))
 
     answers = iter(["2", "4", str(crop.destination), "0", "0"])
+    monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
     main()
     html = attempt / "vazamento.html"
-    assert str(html) in capsys.readouterr().out
+    assert html.relative_to(tmp_path).as_posix() in capsys.readouterr().out
     assert "Caminho de fuga" in html.read_text(encoding="utf-8")
 
 
@@ -332,8 +333,8 @@ def test_menu_previews_and_requires_explicit_confirmation(gallery, tmp_path, mon
     output = crop.destination / "fatias.html"
     volume = crop.destination / "volume.html"
     menu_output = capsys.readouterr().out
-    assert str(output) in menu_output
-    assert str(volume) in menu_output
+    assert output.as_posix() in menu_output
+    assert volume.as_posix() in menu_output
     call = output.read_text(encoding="utf-8").rsplit("Plotly.newPlot(", 1)[1]
     decoder = json.JSONDecoder()
     traces, _ = decoder.raw_decode(call.split(",", 1)[1].lstrip())
