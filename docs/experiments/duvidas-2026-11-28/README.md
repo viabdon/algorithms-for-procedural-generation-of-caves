@@ -8,7 +8,7 @@ artigo como resultado, vale revisar o script correspondente.
 | Script | Pergunta | Dúvida do diário |
 |---|---|---|
 | [`tubo_rw.py`](tubo_rw.py) | Um túnel mais grosso no RW procedural conecta o CA guiado? | Dia 9 |
-| [`comportamento_ca.py`](comportamento_ca.py) | Quais parâmetros definem a curva de células vivas? | Dia 5 e, em parte, Dia 2 |
+| [`comportamento_ca.py`](comportamento_ca.py) | Quais parâmetros definem a curva de células vivas? | Dia 5 (descartada em 29/11) e, em parte, Dia 2 |
 | [`grade_ga.py`](grade_ga.py), [`custo_ga.py`](custo_ga.py) | O GA acha melhor que o sorteio? Qual é o melhor ponto do espaço? | Dia 2 e pendências do GA |
 | [`campeoes_ga.py`](campeoes_ga.py) | Os campeões são decalque? Formam uma caverna conectada? | Dia 8 e pendências do GA |
 
@@ -174,7 +174,7 @@ peso e o alvo são o mesmo campo. A nota e a cobertura medem aderência a ele,
 não semelhança com o vazio de uma caverna real, nem generalização para uma
 caverna fora da busca.
 
-## 5. A mediatriz já está no cálculo do SDF
+## 5. O algoritmo do cálculo das distâncias
 
 Não é um experimento, é leitura de código. O `distance_transform_edt` do SciPy
 1.18.0 chama `euclidean_feature_transform`, e a fonte em C
@@ -183,10 +183,8 @@ cita o algoritmo de C. R. Maurer Jr., R. Qi e V. Raghavan, *A linear time
 algorithm for computing exact euclidean distance transforms of binary images in
 arbitrary dimensions*, IEEE TPAMI 25, 265–270, 2003. O algoritmo monta um
 diagrama de Voronoi parcial, uma dimensão por vez, e descarta os pontos
-candidatos que não podem ser o mais próximo de nenhuma célula da linha. As
-fronteiras de um diagrama de Voronoi são mediatrizes: a ideia do Dia 7 é a base
-do método que o projeto já usa desde o Dia 8. O artigo original ainda precisa
-ser lido antes de ser citado.
+candidatos que não podem ser o mais próximo de nenhuma célula da linha. O
+artigo original ainda precisa ser lido antes de ser citado.
 
 ## 6. SDF cru, log × 1 e log × 2 como peso
 
