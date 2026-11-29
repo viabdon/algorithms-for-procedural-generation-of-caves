@@ -1,12 +1,18 @@
 # Linha central percorrida por random walk
 
-**Estado em 27/11/2026 (Felipe):** a etapa 1 está implementada em
+**Integração de 29/11/2026.** A Datastream oferece o Random Walk na opção
+de planejamento dos recortes. O módulo de refinamento aplica o caminhante
+ao grafo guia antes de propor as tampas e entrega a linha resultante à
+voxelização e à triagem de junções. No lote pareado, a junção 003 fechou com
+o eixo refinado e a 023 fechou em ambas as condições.
+[Integração no menu](../../preparacao-volumes.md#propor-e-extrair-recortes-pela-linha-central) ·
+[Comparação no fold cárstico](../../relatorios/comparacao-linha-central-holdout-carste.md)
+
+**Ensaio inicial em 27/11/2026 (Felipe).** A etapa 1 foi implementada em
 [`centreline_walk.py`](../../../src/cavegen/datastream/centreline_walk.py)
 e foi testada em duas junções de Cascade de Môtiers
-([resultado](#resultado-do-primeiro-ensaio-27112026)). O código fica
-separado do fluxo atual e ainda não entra no planejador de recortes nem
-na busca de junções. Aguarda a revisão do Pablo antes do merge na
-branch `feat/neural-models`.
+([resultado](#resultado-do-primeiro-ensaio-27112026)). O ensaio inicial
+usou o caminhante isolado para medir as trajetórias de duas junções.
 
 Depois do resumo, [Para integrar](#para-integrar) reúne o que é preciso
 para encaixar o código no fluxo de recortes. Em seguida vêm a proposta
@@ -77,7 +83,7 @@ Só use as polilinhas quando todos os `status` forem `fim_da_rota`. Os
 outros valores (`longe_do_grafo`, `fora_da_nuvem`, `limite_de_passos`)
 indicam que o caminhante falhou naquela junção.
 
-### Onde encaixar (proposta, ainda não implementada nem testada)
+### Encaixe originalmente proposto na busca de junções
 
 O lugar natural é o
 [`solve_junction`](../../../src/cavegen/datastream/gallery_junctions.py),

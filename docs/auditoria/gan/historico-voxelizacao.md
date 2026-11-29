@@ -1023,3 +1023,14 @@ O fold cárstico foi usado no piloto em Colab com duas variantes e uma
 semente de treino por variante. Os resultados de geração, os controles
 e a avaliação estatística futura constam do [relatório do piloto](../../relatorios/gan-piloto-holdout-carste.md)
 e do [guia de avaliação](../../relatorios/guia-intuitivo-gan-piloto.md).
+
+### Refinamento da linha central no fold cárstico
+
+Em 29/11/2026, foram voxelizados 207 recortes por método nas seis cavernas
+do fold `holdout_carste`. O grafo de Racine fechou 52 recortes e o grafo
+refinado com Random Walk fechou 51. A triagem de 64³ aceitou 43 e 42,
+respectivamente. Em Cascade, o refinamento também recuperou a junção 003
+com três tampas medidas e preservou a 023. Os volumes de junção ficam
+fora da contagem de candidatos da GAN. O relatório compara os pares que
+mudaram de resultado e dá acesso às prévias.
+[Comparação completa](../../relatorios/comparacao-linha-central-holdout-carste.md)

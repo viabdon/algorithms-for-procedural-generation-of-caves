@@ -40,9 +40,22 @@ class Passage:
         return np.stack([np.interp(stations, self.stations, axis) for axis in self.xyz.T], axis=-1)
 
 
-def passages_from_graph(nodes: np.ndarray, edges: np.ndarray) -> list[Passage]:
-    """Walk from leaves or junctions through chains of degree-two nodes."""
-    neighbours = [set() for _ in nodes]
+def section_frame(path: Passage, station: float, size: float):
+    """Return the point, unit tangent and transverse axis at a passage station."""
+    point = path.at(station)
+    direction = path.at(station + size) - path.at(station - size)
+    norm = np.linalg.norm(direction)
+    if norm <= 1e-12:
+        return None
+    direction /= norm
+    axis = np.eye(3)[np.argmin(np.abs(direction))]
+    u = axis - (axis @ direction) * direction
+    return point, direction, u / np.linalg.norm(u)
+
+
+def passage_paths(node_count: int, edges: np.ndarray) -> list[tuple[list[int], tuple[bool, bool]]]:
+    """Return the ordered node indices of each chain between leaves or junctions."""
+    neighbours = [set() for _ in range(node_count)]
     unused = {tuple(sorted((int(a), int(b)))) for a, b in edges}
     for a, b in unused:
         neighbours[a].add(b)
@@ -60,11 +73,19 @@ def passages_from_graph(nodes: np.ndarray, edges: np.ndarray) -> list[Passage]:
                     break
                 next_node = next(iter(neighbours[next_node] - {path[-2]}))
             if len(path) > 1:
-                xyz = nodes[path]
-                stations = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(xyz, axis=0), axis=1))]
-                passages.append(Passage(xyz, stations, (len(adjacent) > 2, len(neighbours[path[-1]]) > 2)))
+                passages.append((path, (len(adjacent) > 2, len(neighbours[path[-1]]) > 2)))
     if unused or not passages:
         raise ValueError("O planejamento exige uma linha central em árvore, sem laços fechados.")
+    return passages
+
+
+def passages_from_graph(nodes: np.ndarray, edges: np.ndarray) -> list[Passage]:
+    """Walk from leaves or junctions through chains of degree-two nodes."""
+    passages = []
+    for path, junctions in passage_paths(len(nodes), edges):
+        xyz = nodes[path]
+        stations = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(xyz, axis=0), axis=1))]
+        passages.append(Passage(xyz, stations, junctions))
     return passages
 
 

@@ -6,18 +6,23 @@ revisão dos trechos antes de voxelizar e aplicar flood fill em CPU. O menu
 também oferece configuração manual e prévia Plotly independente a partir do
 PLY. Quando o levantamento não fornece grafo, o menu pode estimá-lo no
 mesmo plano pela sequência de contração laplaciana e árvore geradora mínima
-do ensaio exploratório do Elaphes. O piloto agora diagnostica fugas com duas
+do ensaio exploratório do Elaphes. A opção de Random Walk refina o grafo
+guia antes da estimativa dos cortes. A alocação de recortes por ramo vem
+do guia e as estações são mapeadas para o eixo refinado. O piloto
+diagnostica fugas com duas
 tampas móveis e valida remendos locais em uma máscara separada. Os primeiros
 resultados reais estão registrados na
 [evolução do piloto em Archamps](plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps).
 A reconstrução mais ampla por interpolação e a validação geométrica
 sistemática continuam em aberto.
 
-O *Karst Conduit Catalogue* (DOI `10.5194/essd-2025-194`, §§2.3, 2.7 e 3.3)
+O *Karst Conduit Catalogue* (§§2.3, 2.7 e 3.3)
 documenta limpeza, linhas centrais e identificação de ramos. O estudo
 *Speleogenesis geometry and topology of caves* (§3) descreve revisão manual da
 conectividade de levantamentos. O fechamento com tampas e a inferência de ar
 no piloto são adaptações experimentais do projeto.
+[Racine et al.](https://doi.org/10.5194/essd-17-4671-2025) ·
+[Comparação Racine e Random Walk](relatorios/comparacao-linha-central-holdout-carste.md)
 
 ## Busca de cortes com melhor cobertura
 

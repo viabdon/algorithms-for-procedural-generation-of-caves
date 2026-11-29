@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from cavegen.datastream.centreline import passages_from_graph
+from cavegen.datastream.centreline_refinement import refine_centreline
 from cavegen.datastream.centreline_walk import (
     WalkSettings, longest_outward, main_pair, walk_junction, walk_route,
 )
@@ -43,13 +44,18 @@ def _cave():
     return np.vstack((main, side))
 
 
-def _graph():
+def _guide():
     """Graph with the junction node pulled 0.78 m towards the branch, as the contraction does."""
     joint = [8.0, 0.5, 0.6]
     nodes = np.array([[1.0, 0, 0], [4.0, 0, 0], joint, [12.0, 0, 0], [15.0, 0, 0],
                       [8.0, 1.8, 2.4], [8.0, 3.0, 4.0]])
     edges = np.array([[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6]])
-    return passages_from_graph(nodes, edges), np.array(joint)
+    return nodes, edges, np.array(joint)
+
+
+def _graph():
+    nodes, edges, joint = _guide()
+    return passages_from_graph(nodes, edges), joint
 
 
 class CentrelineWalkTests(unittest.TestCase):
@@ -116,6 +122,23 @@ class CentrelineWalkTests(unittest.TestCase):
             WalkSettings(kernel_radius=2.0, kernel_max_radius=1.0)
         with self.assertRaises(ValueError):
             WalkSettings(max_turn=95)
+
+    def test_refinement_preserves_branch_ids_and_joins_all_branches_at_the_walk(self):
+        nodes, edges, joint = _guide()
+        xyz, links, station_maps, report = refine_centreline(
+            [self.points], nodes, edges, .16, WalkSettings(),
+        )
+        refined = passages_from_graph(xyz, links)
+        self.assertEqual(report["refined_branches"], [1, 2, 3])
+        self.assertEqual([line.junctions for line in refined], [line.junctions for line in self.passages])
+        self.assertEqual(len(links), len(xyz) - 1)
+        junctions = [line.xyz[0 if line.junctions[0] else -1] for line in refined]
+        np.testing.assert_array_equal(junctions[0], junctions[1])
+        np.testing.assert_array_equal(junctions[0], junctions[2])
+        self.assertLess(np.linalg.norm(junctions[0][1:]), np.linalg.norm(joint[1:]))
+        for original, adjusted, (before, after) in zip(self.passages, refined, station_maps):
+            np.testing.assert_allclose([before[-1], after[-1]],
+                                       [original.stations[-1], adjusted.stations[-1]])
 
 
 class GatherJunctionTests(unittest.TestCase):
