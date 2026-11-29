@@ -67,6 +67,14 @@ registram os limites e os experimentos preservados.
 
 ## Frente de Pablo — modelos neurais
 
+- [ ] Adicionar **Visualizar resultados da GAN** ao menu. Selecionar uma
+  execução exportada e uma semente, mostrar os metadados e as métricas
+  de `evaluation.json` e abrir a máscara `seed_N.npz` em Plotly.
+  Reutilizar o visualizador de volumes e manter a inspeção independente
+  do treino e da inferência.
+- [ ] Na outra máquina, executar o primeiro ensaio de montagem com
+  máscaras das GANs e registrar o plano e a conectividade da união.
+  [Procedimento de montagem](../src/cavegen/tools/README.md#montagem-de-galerias)
 - [x] Ampliar a busca de cortes de Archamps e aplicar as rotinas em
   outros levantamentos. Registrar os fechamentos, as intervenções por
   recorte e as falhas remanescentes. [Histórico](auditoria/gan/historico-voxelizacao.md)
