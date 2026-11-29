@@ -121,6 +121,11 @@ diário sem quebrar o padrão.
 | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) | Flood fill pra separar dentro e fora, e a mediatriz como atalho pra distância euclidiana | Geral (SDF) | Flood fill escolhido pra classificar interior/exterior no Elaphes depois de comparar com vizinhos de face e CA de preenchimento (trata os 26 voxels de buraco fechado sem mexer no lado de fora e sem parâmetros, mas depende da parede externa estar fechada) e a mediatriz como ideia pra cortar comparações no cálculo da distância euclidiana |
 | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) | CA guiado pelo SDF do Elaphes: segue o contorno sem copiar a caverna | Cellular Automata 3D | SDF do Elaphes calculado (inundação + EDT exata do scipy) e somado como peso à contagem de vizinhos do CA: o vazio fica confinado ao entorno da caverna e a sensibilidade controla a espessura (IoU máximo 0,49 em s = 13), seguindo o contorno sem copiar. Próximo passo: trocar o Elaphes pelo SDF de uma caverna de Random Walk |
 | [Dia 9](#dia-9--ca-guiado-pelo-sdf-de-um-random-walk-100-procedural) | CA guiado pelo SDF de um Random Walk 100% procedural | Random Walk 3D, Cellular Automata 3D | O fluxo em Python parte de waypoints já marcados, então um Random Walk modificado (`temp_rw/`), auxiliar do CA e sem substituir o do TCC base, sorteia pontos e os organiza por regras; o SDF dele enviesa o CA, que dá assimetria aos túneis e muda de textura com a seed. O túnel estreito (raio 1,5) deixa o peso fraco e a caverna se parte (4,6 pedaços contra 1,7 do Elaphes); próximo passo: engrossar o túnel |
+| [Dia 10](#dia-10--logaritmo-no-peso-o-lado-de-fora-deixa-de-ser-tão-violento) | Logaritmo no peso: o lado de fora deixa de ser tão violento | Cellular Automata 3D | O SDF cru pesava demais longe da caverna; `2 · sinal(d) · ln(1 + \|d\|)` mantém o externo negativo sem torná-lo quase impossível, e o `1 +` evita o infinito negativo na borda |
+| [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) | O algoritmo genético: do que mexia no peso ao que só ajusta o CA | Cellular Automata 3D | Algoritmo genético pra achar os parâmetros do CA guiado, pontuado num SDF deslocado 3 voxels; a primeira versão mexia no peso, a segunda só nos parâmetros, e a chance inicial passou a andar de 0,02 em 0,02. Com poucos parâmetros o sorteio chega perto; a aposta é que o algoritmo genético ainda pode melhorar |
+| [Dia 12](#dia-12--consertando-a-nota-o-alvo-uma-segunda-caverna-e-a-escala-2) | Consertando a nota: o alvo, uma segunda caverna e a escala 2 | Cellular Automata 3D | Alvo igual ao peso gerou cavernas estreitas; entraram o Indian Tunnel e a escala 2, e saiu a parada antecipada; o acréscimo no alvo segue em aberto |
+| [Dia 13](#dia-13--geodos-um-autômato-celular-100-procedural) | Geodos: um autômato celular 100% procedural | Cellular Automata 3D, Random Walk 3D | Os geodos do CA viram nós ligados por túneis retos e um segundo CA guiado pelo SDF deles monta a caverna, sem nenhuma caverna externa; em quatro rodadas, a preferida ainda se parte quando os túneis são longos |
+| [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) | Respondendo as dúvidas em aberto | Geral | Respostas às dúvidas dos Dias 1 a 9: o SDF como chave pra enviesar o CA, os dois caminhos até uma caverna e o que o Random Walk procedural não alcançou |
 
 ## Dúvidas em aberto
 
@@ -133,26 +138,23 @@ a resposta ficou registrada.
 
 | Dúvida | Levantada em |
 |---|---|
-| "Será que o algoritmo consegue alcançar a melhor eficiência?" | [Dia 1](#dia-1--primeiro-contato-com-o-cellular-automata-vizinhanças-e-sensibilidade) |
-| "Será que fazer testes com cálculos matemáticos mais sofisticados ajudaria a melhorar o resultado?" | [Dia 1](#dia-1--primeiro-contato-com-o-cellular-automata-vizinhanças-e-sensibilidade) |
-| "Como escolher os melhores resultados entre as ~1620 combinações de parâmetros sem visualizar todas manualmente?" | [Dia 2](#dia-2--visualizando-resultados-padrões-de-decaimento-e-a-explosão-combinatória-de-parâmetros) |
 | "Dá pra descobrir padrões de carregamento de seed dentro da parametrização do CA, agrupar esses padrões, e será que certos grupos dão resultados visuais melhores que outros?" | [Dia 2](#dia-2--visualizando-resultados-padrões-de-decaimento-e-a-explosão-combinatória-de-parâmetros) |
-| "Como transformar essas estruturas (o grande vazio contínuo ou os bolsões de ar isolados) em algo que realmente pareça uma caverna, com espaços conectados e navegáveis?" | [Dia 3](#dia-3--dois-extremos-estruturais-vazio-contínuo-e-bolsões-de-ar-isolados) |
-| "Usar Random Walk (ou L-System) como conector dos bolsões de ar do CA entrega resultados melhores do que rodar o Random Walk sozinho?" | [Dia 4](#dia-4--hipótese-usar-random-walk-ou-l-system-como-conector-dos-bolsões-de-ar-do-ca) |
-| "Que técnica dá pra usar pra identificar os bolsões de ar como nós dentro de uma matriz 3D?" | [Dia 4](#dia-4--hipótese-usar-random-walk-ou-l-system-como-conector-dos-bolsões-de-ar-do-ca) |
-| "Dá pra classificar os comportamentos de crescimento/decaimento de células vivas a partir de parâmetros específicos do autômato?" | [Dia 5](#dia-5--convolução-acelera-o-autômato-e-o-plot-de-trajetória-não-revela-um-padrão-claro) |
-| "Qual algoritmo otimiza o cálculo de distâncias em 3D?" | [Dia 6](#dia-6--pesquisando-sdf-da-superfície-para-a-matriz-voxelizada) |
-| "Em que casos o flood fill não funciona, e como corrigir quando ele vazar?" | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) |
 | "Quanto do vazio 'quase fechado' (26 → 48 → 64) é falha real e quanto é dobra da parede?" | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) |
-| "A mediatriz entra de fato como otimização no cálculo do SDF?" | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) |
-| "Um CA guiado pelo SDF de uma caverna de Random Walk chega tão perto de uma caverna real quanto o guiado pelo Elaphes?" | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) |
-| "Que sensibilidade (ou escala do peso) equilibra seguir o guia sem copiá-lo?" | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) |
-| "Um túnel mais grosso no Random Walk procedural deixa o CA guiado por ele conectado?" | [Dia 9](#dia-9--ca-guiado-pelo-sdf-de-um-random-walk-100-procedural) |
 
 ### Respondidas
 
 | Dúvida | Levantada em | Respondida em |
 |---|---|---|
+| "Será que o algoritmo consegue alcançar a melhor eficiência?" | Dia 1 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — sim: o SDF permite enviesar o CA |
+| "Como transformar essas estruturas (o grande vazio contínuo ou os bolsões de ar isolados) em algo que realmente pareça uma caverna, com espaços conectados e navegáveis?" | Dia 3 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — de dois jeitos, com SDF de cavernas reais e de forma 100% procedural com geodos |
+| "Usar Random Walk (ou L-System) como conector dos bolsões de ar do CA entrega resultados melhores do que rodar o Random Walk sozinho?" | Dia 4 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — o Random Walk funcionou como peso (guia) do CA; não houve comparação medida com ele sozinho |
+| "Qual algoritmo otimiza o cálculo de distâncias em 3D?" | Dia 6 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — o projeto usa a EDT exata do SciPy; os dois artigos de base propõem outras otimizações |
+| "Em que casos o flood fill não funciona, e como corrigir quando ele vazar?" | Dia 7 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — vaza quando a parede tem buracos; o Pablo localiza o vazamento por trechos e fecha os pontos |
+| "Um CA guiado pelo SDF de uma caverna de Random Walk chega tão perto de uma caverna real quanto o guiado pelo Elaphes?" | Dia 8 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — não com o Random Walk procedural; o que chegou perto foi o resultado 004 do CA com geodos |
+| "Que sensibilidade (ou escala do peso) equilibra seguir o guia sem copiá-lo?" | Dia 8 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — a escala 2 do logaritmo deu o equilíbrio, confirmado visualmente |
+| "Um túnel mais grosso no Random Walk procedural deixa o CA guiado por ele conectado?" | Dia 9 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — é o esperado, e um ensaio exploratório mostrou menos pedaços, sem garantir um só |
+| "Que técnica dá pra usar pra identificar os bolsões de ar como nós dentro de uma matriz 3D?" | Dia 4 | [Dia 13](#dia-13--geodos-um-autômato-celular-100-procedural) — cada componente conectado por faces é um geodo, e o nó é o voxel de maior SDF dele |
+| "Como escolher os melhores resultados entre as ~1620 combinações de parâmetros sem visualizar todas manualmente?" | Dia 2 | [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) — no CA guiado por SDF, com um algoritmo genético que pontua cada combinação e busca as melhores sem testar todas |
 | "Dá pra fazer outras plotagens auxiliares pra acompanhar o crescimento/decaimento das células vivas ao longo das iterações?" | Dia 2 | [Dia 5](#dia-5--convolução-acelera-o-autômato-e-o-plot-de-trajetória-não-revela-um-padrão-claro) — sim, implementado: gráfico de linha ao lado do 3D |
 | "Dá pra aplicar SDF direto numa matriz voxelizada em vez de numa malha?" | Dia 6 | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) — sim: inundação separa borda e interno, e a EDT exata do scipy dá a distância até a borda voxelizada |
 
@@ -251,9 +253,6 @@ melhores hiperparâmetros.
 ### Tipo C — Dúvidas em aberto
 
 > "Será que o algoritmo consegue alcançar a melhor eficiência?"
-
-> "Será que fazer testes com cálculos matemáticos mais sofisticados ajudaria a
-> melhorar o resultado?"
 
 ---
 
@@ -463,14 +462,7 @@ Com esse gráfico, consegui enfim visualizar os diferentes comportamentos de
 quantidade de células vivas que já tinha notado manualmente no Dia 2
 (decaimento simples, decaimento seguido de crescimento, decaimento suave) —
 mas não consegui achar um padrão que explique quando cada comportamento
-aparece. Talvez seja possível classificar esses comportamentos a partir de
-parâmetros específicos do autômato, mas não tenho certeza de que isso
-realmente seria vantajoso (ver Tipo C).
-
-### Tipo C — Dúvidas em aberto
-
-> "Dá pra classificar os comportamentos de crescimento/decaimento de células
-> vivas a partir de parâmetros específicos do autômato?"
+aparece.
 
 ---
 
@@ -626,8 +618,6 @@ registrado como opção de otimização pra quando o SDF estiver implementado.
 > "Quanto do vazio 'quase fechado' (26 → 48 → 64) é falha real e quanto é
 > dobra da parede?"
 
-> "A mediatriz entra de fato como otimização no cálculo do SDF?"
-
 ---
 
 ## Dia 8 — CA guiado pelo SDF do Elaphes: segue o contorno sem copiar a caverna
@@ -775,6 +765,385 @@ mais considerável.
 
 > "Um túnel mais grosso no Random Walk procedural deixa o CA guiado por ele
 > conectado?"
+
+---
+
+## Dia 10 — Logaritmo no peso: o lado de fora deixa de ser tão violento
+
+**Algoritmo:** Cellular Automata 3D (SDF como peso)
+**Commits relacionados:** `df6c753` (log no peso), `25e6a59` (validação da
+escala)
+
+### Tipo A — Narrativa
+
+Uma coisa que me preocupava no SDF cru como peso era o lado de fora, que fica
+extremamente negativo. Quanto mais longe da caverna está um lugar, mais forte
+é o peso que ele recebe. Ele fica pesado demais, muito difícil de uma célula
+nascer ali, e o autômato acaba perdendo um pouco de detalhe e da própria forma
+com que trata os espaços distantes.
+
+Por isso passei a comprimir o peso com um logaritmo, na escala 2. Os lugares
+distantes continuam com um peso grande, porque não é para a caverna existir
+ali, mas o peso deixa de ser extremamente violento com eles. Ele trata a
+distância de forma mais sutil e consegue dar mais detalhe ao que está próximo,
+já que vai trazendo as células de forma mais suave para perto do SDF da
+caverna.
+
+Comecei a usar a escala 2 porque foi um valor que me entregou bons resultados:
+não era bonzinho demais nem forte demais.
+
+**O tratamento do zero.** O logaritmo sozinho não serve pro SDF: quando chega
+perto de zero, que é justamente a borda, ele tende ao infinito negativo, e ele
+nem existe pra números negativos, que são todo o lado de fora. Conferindo no
+código (`comprimir_log`, em `src/cavegen/sdf/manipulacao.py`), o peso é
+calculado assim:
+
+`peso = escala · sinal(d) · ln(1 + |d|)`
+
+- `|d|`: o logaritmo recebe só a distância, sem o sinal, então nunca vê número
+  negativo;
+- `1 +`: na borda a conta vira `ln(1) = 0`, em vez de `ln(0)`. No código isso é
+  o `np.log1p` do NumPy, que calcula `ln(1 + x)`;
+- `sinal(d)`: o sinal volta no fim (`np.sign`, que devolve 0 para 0).
+
+Assim a borda continua valendo zero, o interno continua positivo, o externo
+continua negativo e a ordem dos voxels não muda. A escala precisa ser um número
+finito e maior que zero. A primeira versão deixava passar `NaN`, o que
+estragava o peso inteiro e esvaziava o resultado do CA sem nenhum erro; isso
+foi corrigido logo em seguida.
+
+No Elaphes 64³, os valores ficam assim:
+
+| distância até a borda (voxels) | peso cru | peso com log × 2 |
+|---|---|---|
+| +2 (interno mais fundo) | +2 | +2,20 |
+| 0 (borda) | 0 | 0 |
+| −1 | −1 | −1,39 |
+| −3 | −3 | −2,77 |
+| −10 | −10 | −4,80 |
+| −63,16 (o mais distante) | −63,16 | −8,32 |
+
+Até cerca de 2,5 voxels da borda o log × 2 pesa um pouco mais que o cru; daí
+pra frente, pesa cada vez menos. Com sensibilidade 13, no peso cru 216.495 dos
+262.144 voxels (83%) não podem nascer nem com os 27 vizinhos vivos. Com o
+log × 2 nenhum voxel é impossível: o mais distante precisa de 22 dos 27.
+
+Quando o log entrou, em 10 seeds no Elaphes com sensibilidade 13 e 3
+iterações, a escala 1 deixava célula nascer a até 48 voxels do guia, porque o
+peso mal passava de −4; com a escala 2 o alcance ficou em 4 voxels. O limite
+registrado foi que, com sensibilidade até 11, a escala 2 cria ilhas soltas (14
+componentes em s = 11, contra 1 com o SDF cru).
+
+### Tipo B — Perguntas & Respostas
+
+**P1:** Quando você escolheu a escala 2, como julgou que o resultado era bom
+(olhando os plots, medindo sobreposição ou componentes), e contra o que
+comparou? As ilhas soltas com sensibilidade até 11 pesaram nessa escolha?
+**R1:** A comparação que pesou foi com a escala 1. Com ela o peso fica fraco
+demais e prejudica também a parte interna da caverna. A escala 2 deixa o peso
+mais relevante dos dois lados, dentro e fora, então o interno não fica tão
+fraco quando os resultados são gerados. Por isso uso a escala 2: ela entrega
+resultados mais eficientes pra gerar caverna no final.
+
+---
+
+## Dia 11 — O algoritmo genético: do que mexia no peso ao que só ajusta o CA
+
+**Algoritmo:** Cellular Automata 3D (algoritmo genético)
+**Commits relacionados:** `38704ec` (primeira versão), `466227b` (escala do
+peso fora do algoritmo genético), `5b55c78` (passo da chance inicial)
+
+### Tipo A — Narrativa
+
+Comecei a implementar um algoritmo genético pra descobrir quais são os melhores
+parâmetros pro Cellular Automata rodar. A ideia é usar dois campos de SDF: um
+normal, que é o peso e faz o CA gerar a caverna, e outro de pontuação, pra
+saber o quão bem o resultado está se comportando em relação ao SDF principal.
+
+No SDF de pontuação coloquei um deslocamento da borda de 3 voxels pra fora. O
+comportamento que eu espero é que o CA fique dentro do SDF que pontua, mas não
+100% preso a ele: ele precisa poder sair um pouco pra fazer os detalhes e dar
+aquela camada mais natural na caverna. Só que acabei achando 3 um deslocamento
+grande demais, porque deixava o CA ir muito longe do SDF principal, e depois
+diminuí.
+
+Por um erro de comunicação, a primeira versão foi feita podendo mexer também no
+peso: a escala do logaritmo era um dos genes. Com isso o algoritmo genético
+acabava indicando pro CA pra onde ir, em vez de só determinar quais eram os
+melhores parâmetros dele. Ele aumentava muito o peso, até o positivo dominar, e
+acabava decorando a caverna (o decalque) em vez de testar coisas que de fato
+iam funcionar. Isso não era pra acontecer: a escala devia ser sempre a mesma, e
+ele não podia ter mexido nela. Foi só um erro, e corrigi tirando do algoritmo
+genético qualquer poder de mexer no peso, porque isso nem devia existir. Na
+segunda versão ele passou a fazer o que eu queria: testar só o CA, sem mexer no
+peso nem em mais nada, ver se cada teste chega mais perto da nota ou não e
+fazer o crossover genético pra achar a melhor solução sem precisar testar
+tudo.
+
+Também coloquei um passo de 0,02 na chance inicial. A matriz inicial (a seed) é
+definida por essa porcentagem, e quando a porcentagem muda muito pouco as
+matrizes saem quase iguais: de 0,5639 pra 0,564, por exemplo, mudam umas 26
+células numa matriz de 262 mil voxels. É uma quantidade ínfima, que quase não
+muda o resultado final, então não fazia sentido testar chances tão próximas.
+Pulando de 0,02 em 0,02, cada passo coloca ou tira uma quantidade grande de
+voxels (cerca de 5 mil), e dá pra ver resultados de fato diferentes.
+
+Sobre a nota, o algoritmo genético ia eliminando os candidatos ruins. As
+iterações nunca foram um parâmetro sorteado: o CA seguia as iterações em série,
+cada passo era pontuado, e a resposta de cada combinação de parâmetros era o
+melhor passo entre eles.
+
+Decidi também que ele devolvesse a lista dos 10 melhores, e não só o primeiro
+colocado. Assim dá pra testar outros valores que foram bons, porque pode
+aparecer um resultado interessante ali. E dá pra conferir se o algoritmo
+genético está mesmo cumprindo o propósito ou se está entregando um resultado
+que mostra que ele precisa ser modificado.
+
+Quanto a usar o algoritmo genético em vez do sorteio (a busca aleatória): ainda
+existe a possibilidade de a gente acabar usando mais parâmetros. Hoje são
+poucos, com poucas possibilidades, então o sorteio acaba encontrando uma boa
+solução, porque tem menos chance de dar muito errado. Mas ainda tem coisas que
+podem ser colocadas no algoritmo genético pra, talvez, chegar num resultado
+melhor.
+
+**Como funcionava nessa fase** (conferido no código de 12 a 19/11):
+
+- **Nota:** soma do SDF de pontuação nos voxels vazios dividida pela soma da
+  parte positiva dele; o máximo é 1. Vazio fora da região positiva desconta.
+- **Eliminação:** um passo recebia a nota mínima (`-inf`) quando o vazio ficava
+  abaixo de 0,5 ou acima de 5 vezes o número de voxels positivos do SDF de
+  pontuação. Entre os demais, quem eliminava os piores era a própria seleção,
+  que favorece as notas maiores.
+- **Iterações:** o CA rodava até 50 passos (40 a partir de 19/11), com parada
+  antecipada quando o vazio saía da faixa sem estar voltando ou quando quase
+  nada mudava. Valia o passo de maior média entre as seeds.
+- **Seeds de ajuste e reservadas:** cada candidato era avaliado nas seeds 1, 2 e
+  3. No fim, o campeão (e, a partir de 15/11, cada um da lista dos melhores)
+  rodava em 10 seeds reservadas (101 a 110), que a busca nunca tinha visto, com
+  o número de iterações já escolhido. É o teste de que o parâmetro não foi bom
+  só nas matrizes usadas na busca.
+- **O decalque em números:** com a escala como gene, as duas primeiras execuções
+  (o algoritmo genético e a busca por sorteio) foram pra sensibilidade 1, com
+  escala 7,25 e 9,19, e seeds diferentes davam quase a mesma caverna (IoU de
+  0,92 a 0,96).
+- **Primeira execução com a lista:** o 4º colocado, com nota 0,50 no ajuste,
+  foi eliminado em uma das seeds reservadas.
+- **Contra o sorteio:** já sem a escala nos genes, com 100 candidatos e uma
+  execução de cada, o algoritmo genético fez 0,637 e a busca aleatória 0,617
+  (0,656 e 0,639 nas seeds reservadas). É pouco pra dizer qual é melhor. Os
+  [ensaios exploratórios de 28/11](experiments/duvidas-2026-11-28/README.md#3-busca-exaustiva-ga-e-busca-aleatória),
+  com outro alvo, repetiram a comparação muitas vezes: com o mesmo número de
+  candidatos o sorteio empata ou ganha; com número parecido de execuções do CA,
+  o algoritmo genético leva uma vantagem pequena.
+
+---
+
+## Dia 12 — Consertando a nota: o alvo, uma segunda caverna e a escala 2
+
+**Algoritmo:** Cellular Automata 3D (algoritmo genético)
+**Commits relacionados:** `933f96d` (várias cavernas e alvo igual ao peso),
+`1334776` (fim do limite máximo de vazio), `369f8ac` (escala 2 e acréscimo no
+alvo)
+
+### Tipo A — Narrativa
+
+Quis testar como o algoritmo genético se comportava com o alvo sendo o próprio
+peso, sem o deslocamento. No fim ele acabou gerando cavernas muito estreitas,
+porque não podia sair muito do SDF, senão perdia muitos pontos. Não gostei
+dessa solução de tirar completamente o deslocamento, e deixei ele como uma
+coisa opcional pra gente testar.
+
+Também coloquei o Indian Tunnel na avaliação. Ele é outra caverna, e usando
+várias dá pra avaliar o algoritmo em contextos diferentes e ver se ele consegue
+alcançar bons resultados neles. Futuramente quero colocar outras cavernas
+também, pra ele ser testado nelas.
+
+Tirei a parada antecipada. Não lembro exatamente o motivo, mas existia um
+motivo plausível pra isso.
+
+Sobre a escala, eu tinha esquecido de colocar a escala 2: estava só o logaritmo
+normal, que não era o que eu queria. A escala 2 pesa mais que o logaritmo
+sozinho, mas continua bem mais sutil que o SDF cru, e com ela consigo
+resultados mais originais.
+
+**O que está registrado sobre essa revisão** (decisões de 22/11):
+
+- **Parada antecipada:** saiu porque o algoritmo genético é rápido e tem poucos
+  parâmetros, então economizar tempo não importava, e os candidatos ruins já são
+  eliminados pela nota ao longo das gerações. A parada por convergência também
+  saiu: ela repetia a nota do passo em que parava, mesmo com algumas células
+  ainda mudando, e sem ela o código ficou mais simples. O CA passou a rodar
+  sempre as 40 iterações.
+- **Alvo igual ao peso:** a região positiva no Elaphes caiu de 5.201 pra 292
+  voxels. A nota punia o vazio colado na forma tanto quanto premiava o interno,
+  e preferia um caminho apertado e quebrado a um contínuo um pouco mais largo.
+- **Várias cavernas:** o mesmo candidato roda em todas, e vale a média. Como
+  são as mesmas cavernas na busca e na conferência, isso mede robustez entre
+  elas, não generalização pra uma caverna nunca vista. As seeds de ajuste
+  passaram de 3 pra 5.
+- **Limite máximo de vazio:** saiu porque a própria nota já pune o excesso, e o
+  limite eliminava a maioria dos candidatos sem dar direção à busca. Num teste
+  curto, só 5 de 31 candidatos tinham nota com ele, contra 23 de 29 sem ele. O
+  limite mínimo ficou.
+- **Escala 2:** medido antes da troca, nas duas cavernas, a melhor nota média
+  foi −0,07 com o logaritmo sozinho e +0,55 com a escala 2.
+- **Acréscimo no alvo:** um valor fixo passou a ser somado ao alvo, depois do
+  logaritmo, pra borda valer pontos; o peso não leva essa soma. Primeiro foi 1,
+  depois 1,5, que também deixa levemente positiva a primeira camada de fora. O
+  valor continua em aberto. Notas de acréscimos diferentes não são comparáveis
+  entre si.
+
+### Tipo B — Perguntas & Respostas
+
+**P1:** Como você julgou que o acréscimo de 1,5 era melhor que o de 1, já que
+as notas dos dois não são comparáveis? O que viu nas cavernas geradas?
+**R1:** Foi vendo as próprias cavernas: com 1,5 elas saíram melhores, então
+decidi por ele. É um valor extremamente arbitrário, sem uma justificativa
+matemática que eu consiga provar. O critério foi a visualização mesmo.
+
+---
+
+## Dia 13 — Geodos: um autômato celular 100% procedural
+
+**Algoritmo:** Cellular Automata 3D (com as regras de rede do Random Walk
+procedural)
+**Commits relacionados:** `0b266cd` (ferramenta `ca_geodes`), `a334a2a` (SDF
+desacoplado do Random Walk procedural)
+
+### Tipo A — Narrativa
+
+O objetivo principal era ter um autômato celular 100% procedural, sem depender
+de nenhuma caverna externa pra enviesar ele. Criei então essa ferramenta, que,
+como o Random Walk procedural, tenta seguir os padrões e chegar numa caverna sem
+interferência humana.
+
+**Como funciona.** Com certas combinações de sensibilidade e iterações, o CA
+gera geodos: regiões de vazio desconectadas entre si. Uso cada geodo como um nó
+da rede de veios, no lugar dos pontos sorteados. Como um geodo é um aglomerado
+de voxels e não um ponto, ele vira um nó só, no centro (o voxel de maior SDF).
+Os nós são ligados pelas mesmas regras do Random Walk procedural, com um veio
+central que desce e os veios soltos ligados a ele, só que cada ligação é um
+túnel reto, que afina do geodo maior pro menor. Depois calculo o SDF de geodos e
+túneis e rodo o CA de novo, guiado por ele. Não entra caverna real em nenhuma
+etapa.
+
+**O que gerei.** Foram quatro rodadas, e fui avaliando as figuras de cada uma. O
+primeiro CA usou sensibilidade 10, 12 iterações e borda zeros em todas.
+
+| rodada | o que mudou | o que achei |
+|---|---|---|
+| 1 (001 a 005) | túneis de raio 4 só no peso, 40 iterações; proporção inicial de 0,22 a 0,25 | 001 a 003 viraram um bloco, sem corredores; o 004 ficou muito bom, com alguns fragmentos soltos; o 005 deu um resultado bacana, mas inesperado |
+| 2 (prévias) | túneis da largura do geodo, escavados na matriz inicial do segundo CA | caminhos bons de verdade, mas túneis finos demais: pontas grossas ligadas por linhas finas |
+| 3 (006 a 011) | proporção 0,22, raio 2,5, túneis escavados, 12 iterações nos dois CAs | relativamente bons, alguns caminhos bons e outros com formatos meio estranhos |
+| 4 (012 a 019) | parâmetros do 004 em outras seeds | ótimos, muito parecidos com as cavernas pequenas que o projeto tem usado, menos 016 a 018, que saíram em duas cavernas separadas |
+
+**O que entendi.** A proporção inicial é o que mais pesa: com 0,25 são uns 110
+geodos, os túneis se sobrepõem e a caverna vira um bloco com cerca de 60% de
+vazio. Com 0,22 são uns 23. Na rodada 3 a rede se liga inteira em todas as
+seeds, com cerca de 4% a 6% de vazio, e os pedaços soltos são os geodos que
+ficaram fora da rede. Na rodada 4, 016 a 018 se partiram porque, com o túnel só
+no peso, o vazio entra pelas duas pontas e 40 iterações não bastam pros túneis
+longos se encontrarem no meio. Com 160 iterações o CA estabiliza e as metades se
+ligam, mas a caverna cresce pra 9% a 12% de vazio. Ou seja, o 004 foi em parte
+sorte.
+
+Ainda está em aberto qual regra fica como padrão: hoje é a da rodada 3, que
+sempre liga a rede, mas gostei mais da rodada 4. Os testes, as medições e as
+figuras de cada rodada estão no README da ferramenta
+(`src/cavegen/tools/ca_geodes/`).
+
+### Tipo B — Perguntas & Respostas
+
+**P1:** Por que ligar os geodos com túneis retos, em vez de usar a caminhada do
+Random Walk como no gerador procedural?
+**R1:** Com túneis retos dá pra ver qual é o melhor potencial que consigo
+extrair somente do CA, sem a ajuda de nenhum outro algoritmo de geração de
+caverna. Posso usar algumas ferramentas de apoio, mas não os algoritmos
+geradores, e ver como ele se comporta. Assim como o Random Walk cria a própria
+caverna, estou criando a nossa própria caverna só com o CA.
+
+---
+
+## Dia 14 — Respondendo as dúvidas em aberto
+
+**Algoritmo:** Geral
+**Commits relacionados:** nenhum; revisão das dúvidas dos dias anteriores
+
+### Tipo A — Narrativa
+
+Voltei nas dúvidas que tinham ficado em aberto.
+
+**Dá pra alcançar melhor eficiência?** (Dia 1) Sim, dá pra alcançar uma
+eficiência melhor, porque com o SDF a gente consegue enviesar o CA.
+
+**Dá pra descobrir padrões de seed e agrupar eles?** (Dia 2) Em princípio sim:
+com o algoritmo genético a gente carrega seeds parecidas, com a mesma quantidade
+de gerações, e ele deu bons resultados. Essa dúvida continua em aberto.
+
+**Como transformar o grande vazio ou os bolsões isolados em algo que pareça uma
+caverna?** (Dia 3) Fizemos duas coisas, e as duas mostram que dá. Uma é a geração
+100% procedural, com os geodos. A outra é baseada em cavernas reais, com o SDF.
+O SDF foi a chave pra conseguir fazer cavernas.
+
+**Random Walk como conector dá resultado?** (Dia 4) Conseguimos usar o Random
+Walk junto com o CA: fizemos alguns exemplos usando ele como peso, e funcionou
+muito bem. Gerou cavernas que funcionaram, inclusive a partir de cavernas usadas
+no TCC em que o nosso se baseia.
+
+**Que algoritmo otimiza o cálculo das distâncias?** (Dia 6) O flood fill ajuda
+antes da distância, separando o dentro do fora. Para a distância em si, há dois
+artigos de base na ferramenta do SDF, com técnicas de otimização (resumo abaixo).
+
+**Quando o flood fill não funciona?** (Dia 7) Quando a parede da caverna tem
+buracos: a água entra num lugar que devia ser interior e estraga o resultado.
+Não cheguei a implementar uma correção, mas o Pablo implementou: um algoritmo
+que secciona pedaços pequenos da caverna pra ver em que ponto o flood fill está
+vazando e fecha esses pontos, com correções bem localizadas, até deixar tudo
+fechado.
+
+**O CA guiado por um Random Walk chega perto de uma caverna real?** (Dia 8)
+Testei, e a caverna do Random Walk procedural, passada pelo CA com SDF, não ficou
+parecida com o Elaphes, por exemplo. Onde cheguei perto de algo parecido foi no
+resultado 004 do CA procedural com geodos. Quando o Random Walk se baseia em
+cavernas reais e gera o SDF, o CA consegue chegar, mas não era isso que este
+teste buscava: o ponto era o Random Walk procedural gerar uma caverna um pouco
+parecida com as que a gente já viu, e isso não conseguimos.
+
+**Que escala equilibra seguir o guia sem copiar?** (Dia 8) O logaritmo vezes 2
+deu ótimos resultados: não deixa os pontos negativos violentos demais nem brandos
+demais, então alcançou um equilíbrio. Confirmamos isso visualmente.
+
+**Um túnel mais grosso no Random Walk procedural conecta o CA?** (Dia 9) Não
+cheguei a testar, mas espero um resultado parecido com o do CA com geodos, em que
+um túnel um pouco mais grosso ficou bacana. É um resultado esperado pelo
+comportamento do SDF: com túnel mais grosso os caminhos saem mais conectados.
+Alguns túneis do Random Walk procedural, depois do SDF e do CA, ficaram
+desconexos, e um tubo mais grosso resolveria um pouco esse problema.
+
+**O que está registrado**
+
+- **Random Walk e CA:** nesses exemplos o Random Walk entrou como peso, guiando o
+  CA, e não como conector entre bolsões já gerados. Não há comparação medida com
+  o Random Walk sozinho; no Dia 9 fica a observação de que o CA dá assimetria aos
+  túneis.
+- **Distâncias:** o projeto usa o `distance_transform_edt` do SciPy, exato, que
+  resolve uma dimensão por vez (algoritmo de Maurer e outros, 2003). Os artigos
+  em `src/cavegen/tools/sdf/articles/` não foram implementados:
+  - Fuseiller e outros, *Enhancing distance transform computation by leveraging
+    the discrete nature of images* (2022): parte do método que calcula o envelope
+    inferior de parábolas, uma dimensão por vez, e troca parábolas vizinhas de
+    mesma altura por segmentos de reta, o que evita cálculos de interseção. O
+    resultado continua exato, com ganho médio de cerca de 20% sobre o método em
+    que se baseia. Vale para várias dimensões, mas foi medido em imagens 2D.
+  - Schouten e van den Broek, *Fast Exact Euclidean Distance (FEED)* (2014): em
+    vez de cada ponto procurar a borda mais próxima, cada ponto de borda
+    distribui a sua distância. Só os pontos de borda fazem isso, cada um numa
+    área reduzida, e as estratégias podem ser ajustadas ao tipo de imagem. O
+    artigo trata de 2D.
+- **Túnel mais grosso:** um ensaio exploratório de 28/11 testou, com 10 redes e
+  10 seeds. Em s = 13, o raio 3 deu em média 1,3 pedaço (72% das execuções num só);
+  com raio 1,5, foram 6,4 pedaços em s = 12, a melhor sensibilidade dele
+  ([registro](experiments/duvidas-2026-11-28/README.md#1-túnel-mais-grosso-no-random-walk-procedural)).
 
 ---
 

@@ -1,6 +1,6 @@
 # Random Walk com pontos sorteados (experimento)
 
-Experimento de um Random Walk que monta a caverna sem pontos marcados à mão. É uma ferramenta auxiliar do CA (gera redes que viram peso) e não entra na comparação do TCC: nada em `src/` depende dela, só os testes em `tests/test_random_walk_points.py`. Ela reaproveita só a caminhada (`caminhar`) e a voxelização (`voxelizar`) do RW do pacote e o SDF de `cavegen/tools/sdf/`.
+Experimento de um Random Walk que monta a caverna sem pontos marcados à mão. É uma ferramenta auxiliar do CA (gera redes que viram peso) e não entra na comparação do TCC: em `src/` só a [`ca_geodes`](../ca_geodes/README.md) depende dela (reaproveita as regras do veio central e da ligação dos soltos), além dos testes em `tests/test_random_walk_points.py`. Ela reaproveita só a caminhada (`caminhar`) e a voxelização (`voxelizar`) do RW do pacote. Desde 28/11/2026 ela grava só o volume: o SDF sai da ferramenta [`sdf/`](../sdf/README.md), que lê o resultado direto (ver [Como rodar](#como-rodar)).
 
 ## Motivação
 
@@ -52,11 +52,14 @@ O plot mostra, na mesma figura, a progressão dos veios:
 ```bash
 uv run python -m cavegen.tools.random_walk_points.menu                # gerar e plotar
 uv run python -m cavegen.tools.random_walk_points.plot 1 progressao   # plotar direto um resultado
-uv run python -m cavegen.tools.random_walk_points.peso 1 2            # peso do CA a partir do resultado 1, com log x2
+uv run python -m cavegen.tools.sdf.sdf src/cavegen/tools/random_walk_points/results/result_001.npz --log 2   # SDF do resultado 1, com log x2
+uv run python -m cavegen.generators.cellular_automata.pesos src/cavegen/tools/sdf/npz/random_walk_points_result_001_sdf_log2.npz   # vira peso do CA
 uv run python -m unittest tests/test_random_walk_points.py -v # conferir as regras
 ```
 
-Os resultados vão para `results/`, os SDF para `npz/` e as figuras para `plots/`, todos fora do Git. O `peso.py` grava o peso na pasta de pesos do CA.
+Os resultados vão para `results/` e as figuras para `plots/`, os dois fora do Git. O SDF vai para a pasta `npz/` da ferramenta `sdf/`, e o peso para a pasta de pesos do CA. O peso não leva outra escala de log, porque o campo já vem comprimido.
+
+Até 28/11/2026, um `peso.py` aqui fazia as duas coisas num comando só. Ele saiu para a ferramenta gerar só o volume, e o caminho novo dá o mesmo peso: o `sdf.py` classifica o volume pela mesma erosão que o `peso.py` usava, e o `peso_005` do CA sai idêntico, com diferença máxima 0,0.
 
 | Arquivo | O que faz |
 |---|---|
@@ -64,7 +67,6 @@ Os resultados vão para `results/`, os SDF para `npz/` e as figuras para `plots/
 | `results.py` | Grava e lê `result_000.npz` |
 | `plot.py` | A figura da progressão, com controle deslizante, e a grade escavada |
 | `menu.py` | Menu de terminal, como o do CA |
-| `peso.py` | Transforma um resultado em peso do CA, para testes |
 | `tests/test_random_walk_points.py` | Testes das regras, na suíte do projeto |
 
 ## Decisões de implementação

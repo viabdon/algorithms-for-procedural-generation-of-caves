@@ -15,8 +15,9 @@ comparados.
 | pasta | o que faz | quem usa |
 |---|---|---|
 | [`flood_fill/`](flood_fill/README.md) | inundação: separa borda, interno e buracos fechados de uma grade, com plot | `sdf/`, `indian_tunnel_temp/` |
-| [`sdf/`](sdf/README.md) | SDF de uma grade de superfície, com o sinal vindo do `flood_fill/`, manipulável (limiar e log) e com plot | `random_walk_points/`, `indian_tunnel_temp/`, o peso padrão do CA |
-| [`random_walk_points/`](random_walk_points/README.md) | Random Walk com pontos sorteados, cuja rede vira peso do CA | o CA, pelos pesos |
+| [`sdf/`](sdf/README.md) | SDF de uma grade de superfície ou do volume de um resultado (`matrix`), com o sinal vindo do `flood_fill/`, manipulável (limiar e log) e com plot | `ca_geodes/`, `indian_tunnel_temp/`, o peso padrão do CA, os resultados da `random_walk_points/` |
+| [`random_walk_points/`](random_walk_points/README.md) | Random Walk com pontos sorteados; grava só o volume, que vira peso do CA passando pelo `sdf/` | o CA, pelos pesos; `ca_geodes/`, pelas regras da rede |
+| [`ca_geodes/`](ca_geodes/README.md) | caverna a partir dos geodos do CA, ligados por túneis retos e aglomerados por um segundo CA guiado pelo SDF | experimento, ninguém depende dela |
 
 ## Reutilização no projeto
 
@@ -50,6 +51,7 @@ Como módulo do pacote (`-m`):
 uv run python -m cavegen.tools.flood_fill.inundacao
 uv run python -m cavegen.tools.sdf.sdf
 uv run python -m cavegen.tools.random_walk_points.menu
+uv run python -m cavegen.tools.ca_geodes.menu
 ```
 
 Os testes ficam em `tests/` (por exemplo `tests/test_random_walk_points.py`) e
