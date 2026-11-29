@@ -51,7 +51,7 @@ def comprimir_log(sdf: np.ndarray, escala: float) -> np.ndarray:
         (d = -63,16) vale -4,16 em vez de -63,16, só 6 vezes o d = -1 (-0,69).
         sdf: campo com sinal, em voxels.
         escala: multiplicador do logaritmo, finito e maior que 0. A ferramenta
-                aceita qualquer escala; o GA do CA usa sempre 1, fixa por decisão
+                aceita qualquer escala; o GA do CA usa sempre 2, fixa por decisão
                 metodológica (ver o README do GA).
     """
     # NaN passaria por um "escala <= 0" e zeraria o volume do CA sem nenhum erro.
