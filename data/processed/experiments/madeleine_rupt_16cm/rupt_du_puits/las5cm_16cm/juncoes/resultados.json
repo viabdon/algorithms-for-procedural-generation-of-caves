@@ -1,0 +1,41 @@
+{
+  "recortes": [
+    {
+      "config": "../recortes/ramo_001_002/crop.json",
+      "falha_anterior": "escape_path_without_supported_voxels",
+      "juncoes": [],
+      "resultado": "sem_juncao_proxima"
+    },
+    {
+      "config": "../recortes/ramo_001_003/crop.json",
+      "falha_anterior": "escape_path_without_supported_voxels",
+      "juncoes": [],
+      "resultado": "sem_juncao_proxima"
+    },
+    {
+      "config": "../recortes/ramo_001_004/crop.json",
+      "falha_anterior": "escape_path_without_supported_voxels",
+      "juncoes": [],
+      "resultado": "sem_juncao_proxima"
+    },
+    {
+      "config": "../recortes/ramo_001_005/crop.json",
+      "falha_anterior": "escape_path_without_supported_voxels",
+      "juncoes": [],
+      "resultado": "sem_juncao_proxima"
+    },
+    {
+      "config": "../recortes/ramo_001_006/crop.json",
+      "falha_anterior": "escape_path_without_supported_voxels",
+      "juncoes": [],
+      "resultado": "sem_juncao_proxima"
+    },
+    {
+      "config": "../recortes/ramo_001_007/crop.json",
+      "falha_anterior": "escape_path_without_supported_voxels",
+      "juncoes": [],
+      "resultado": "sem_juncao_proxima"
+    }
+  ],
+  "juncoes": {}
+}
