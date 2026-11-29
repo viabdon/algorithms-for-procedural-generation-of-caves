@@ -57,7 +57,10 @@ def test_racine_plan_builds_shared_caps_and_preview_is_a_separate_menu_action(tm
     split = tmp_path / "docs/auditoria/gan/splits.json"
     split.parent.mkdir(parents=True)
     split.write_text(json.dumps({"folds": [{"id": "try", "groups": {"pilot": "train"}}]}))
-    answers = iter(["2", "5", str(config), "", str(output), "0", "0"])
+    spec = json.loads(config.read_text())
+    guide = tmp_path / spec.pop("centreline")
+    config.write_text(json.dumps(spec))
+    answers = iter(["2", "5", str(config), "2", f'"{guide}"', str(output), "0", "0"])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
     main()
     assert "Propostos 2 de 2" in capsys.readouterr().out
@@ -70,6 +73,8 @@ def test_racine_plan_builds_shared_caps_and_preview_is_a_separate_menu_action(tm
     assert first.config["shape_zyx"] == [64, 64, 64]
     assert first.config["proposal"]["status"] == "pending_review"
     assert manifest["centreline_extraction"] is None
+    assert manifest["centreline_mode"] == "existing"
+    assert Path(manifest["parameters"]["centreline"]) == guide
     assert read_ply_header(first.source).vertex_count == manifest["crops"][0]["retained_points"]
     assert not list(output.rglob("*.html"))
     assert not first.destination.exists()
@@ -108,7 +113,10 @@ def test_racine_plan_builds_shared_caps_and_preview_is_a_separate_menu_action(tm
     assert process_crop(first)["air_voxels"] > 0
 
 
-def test_menu_estimates_missing_centreline_and_namespaces_both_outputs(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(("option", "mode"), [("1", "racine"), ("3", "random_walk")])
+def test_menu_estimates_missing_centreline_and_namespaces_both_outputs(
+    tmp_path, monkeypatch, capsys, option, mode,
+):
     pytest.importorskip("robust_laplacian")
     monkeypatch.chdir(tmp_path)
     points = straight_cloud(24)
@@ -123,7 +131,7 @@ def test_menu_estimates_missing_centreline_and_namespaces_both_outputs(tmp_path,
         "fold": "test-fold", "units": "m", "count": 2, "voxel_size": .25, "batch_size": 1300,
     }))
 
-    answers = iter(["2", "5", str(config), "", "", "0", "0"])
+    answers = iter(["2", "5", str(config), option, "", "0", "0"])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
     main()
     assert "Propostos 2 de 2" in capsys.readouterr().out
@@ -134,7 +142,12 @@ def test_menu_estimates_missing_centreline_and_namespaces_both_outputs(tmp_path,
     assert np.ptp(nodes[:, 0]) > 15
     assert np.linalg.norm(nodes[:, 1:], axis=1).max() < .6
     assert manifest["centreline_extraction"]["points_read"] == len(points)
+    assert manifest["centreline_mode"] == mode
     assert manifest["centreline_extraction"]["status"] == "pending_review"
+    if mode == "random_walk":
+        assert (namespace / manifest["centreline_guide"]).is_file()
+        assert manifest["centreline"] != manifest["centreline_guide"]
+        assert manifest["centreline_refinement"]["refined_branches"] == [1]
     for record in manifest["crops"]:
         crop = prepare_crop(namespace / record["crop_id"] / "crop.json")
         assert crop.destination == (
@@ -143,6 +156,23 @@ def test_menu_estimates_missing_centreline_and_namespaces_both_outputs(tmp_path,
         )
         assert record["retained_points"] > 0
         assert "linha_central_estimada" in record["review_reasons"]
+
+
+def test_random_walk_keeps_allocation_and_refines_supplied_graph(tmp_path):
+    config, _ = setup_plan(tmp_path, straight_cloud(12), [[0, .35, 0], [6, .35, 0], [12, .35, 0]])
+    original = propose_crops(config, tmp_path / "original")
+    target = tmp_path / "walk"
+
+    result = propose_crops(config, target, centreline_mode="random_walk")
+
+    assert original["source_origin_xyz"] == result["source_origin_xyz"]
+    assert original["centreline"] == result["centreline_guide"]
+    assert result["centreline_extraction"] is None
+    assert result["centreline_refinement"]["refined_branches"] == [1]
+    assert [row["crop_id"] for row in original["crops"]] == [row["crop_id"] for row in result["crops"]]
+    assert all(row["retained_points"] > 0 for row in result["crops"])
+    nodes, _ = read_graph(target / result["centreline"])
+    assert np.median(abs(nodes[:, 1])) < .35
 
 
 def test_u_shape_uses_station_to_keep_the_opposite_arm_out(tmp_path):

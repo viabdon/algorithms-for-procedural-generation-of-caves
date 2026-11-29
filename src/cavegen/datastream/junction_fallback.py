@@ -170,10 +170,13 @@ def attempt_failed_crops(cases, output=None, progress=print, *, recenter_axes=Fa
                     file = files[point]
                     if file.is_file():
                         points = np.memmap(file, mode="r", dtype="<f8").reshape(-1, 3)
-                        record, volume = solve_junction(
-                            points, lines, index, np.asarray(point), incident[point], context.voxel_size,
-                            recenter_axes=recenter_axes,
-                        )
+                        try:
+                            record, volume = solve_junction(
+                                points, lines, index, np.asarray(point), incident[point], context.voxel_size,
+                                recenter_axes=recenter_axes,
+                            )
+                        finally:
+                            del points  # Release the mapping before TemporaryDirectory cleanup on Windows.
                     else:
                         record, volume = {"resultado": "sem_pontos"}, None
                     record.update(no_xyz=(np.asarray(context.origin) + point).tolist(),

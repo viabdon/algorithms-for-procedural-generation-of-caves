@@ -6,8 +6,7 @@ import numpy as np
 from scipy.ndimage import binary_fill_holes, distance_transform_edt, label
 from scipy.spatial import cKDTree
 
-from cavegen.datastream.centreline import Passage
-from cavegen.datastream.crop_planner import _section_frame
+from cavegen.datastream.centreline import Passage, section_frame
 
 SECTION_RADIUS = 32
 MAX_SHIFT = 8
@@ -35,7 +34,7 @@ def _crossings(vertices, wall, size):
 
 
 def _section_centres(line, station, points, tree, size):
-    frame = _section_frame(line, station, size)
+    frame = section_frame(line, station, size)
     if frame is None:
         return None, []
     point, normal, u = frame

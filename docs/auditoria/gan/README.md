@@ -5,7 +5,8 @@ o estado atual das referências para a GAN. O histórico reúne as
 rodadas e indica onde conferir a evidência por recorte.
 [Relatório de voxelização](relatorio-voxelizacao.md) ·
 [Histórico das rodadas](historico-voxelizacao.md) ·
-[Linha central por random walk](proposta-linha-central-random-walk.md)
+[Linha central por random walk](proposta-linha-central-random-walk.md) ·
+[Lote pareado Racine e Random Walk](../../relatorios/comparacao-linha-central-holdout-carste.md)
 
 ## Manifesto ativo de galerias a 16 cm
 

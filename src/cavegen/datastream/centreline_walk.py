@@ -45,7 +45,8 @@ class WalkSettings:
     max_graph_distance: float = 2.0
 
     def __post_init__(self):
-        for key in ("step", "kernel_radius", "guide_lookahead", "branch_radius", "branch_probe",
+        for key in ("step", "kernel_radius", "kernel_max_radius", "kernel_growth",
+                    "guide_lookahead", "branch_radius", "branch_probe",
                     "max_steps_factor", "max_graph_distance"):
             value = getattr(self, key)
             if type(value) not in (int, float) or not np.isfinite(value) or value <= 0:

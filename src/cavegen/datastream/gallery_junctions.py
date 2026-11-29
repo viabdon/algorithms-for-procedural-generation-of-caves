@@ -14,9 +14,9 @@ from scipy.spatial import cKDTree
 
 from cavegen.core.surface_filling import INTERIOR, classify_surface_by_flood_fill
 from cavegen.core.volume import Volume3D
-from cavegen.datastream.centreline import CentrelineIndex, passages_from_graph, read_graph
+from cavegen.datastream.centreline import CentrelineIndex, passages_from_graph, read_graph, section_frame
 from cavegen.datastream.centreline_recentering import recenter_passage
-from cavegen.datastream.crop_planner import _Boundary, _fit_contour, _section, _section_frame, _set_boundary
+from cavegen.datastream.crop_planner import _Boundary, _fit_contour, _section, _set_boundary
 from cavegen.datastream.gallery_crop import Section, parse_section
 from cavegen.datastream.gallery_leaks import _enclosed_seeds, _escape_path, seed_component, touches_boundary
 from cavegen.datastream.gallery_reports import (
@@ -85,7 +85,7 @@ def _branch_stations(length, size):
 def _candidate(branch, tip, distance, line, points, along, wall_keys, size, tolerance):
     length = line.stations[-1]
     station = distance if tip == 0 else length - distance
-    frame = _section_frame(line, station, size)
+    frame = section_frame(line, station, size)
     if frame is None:
         return None, "tangente"
     point, direction, u = frame

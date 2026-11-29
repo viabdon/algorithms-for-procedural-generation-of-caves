@@ -5,6 +5,8 @@
   "units": "m",
   "source": "",
   "centreline": "",
+  "centreline_mode": null,
+  "centreline_walk": {},
   "centreline_extraction": {
     "sample_spacing": 0.4,
     "node_spacing": 0.5,

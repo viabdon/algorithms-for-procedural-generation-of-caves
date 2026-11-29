@@ -212,13 +212,32 @@ def _crop_menu() -> None:
                     continue
                 path = _path(plan)
                 spec = read_plan_config(path)
-                line = _ask("Arquivo de linha central (Enter usa o JSON ou calcula se vazio)")
+                print("1. Calcular do zero por contração laplaciana (Racine et al.)")
+                print("2. Usar uma linha central existente")
+                print("3. Refinar uma linha central de Racine com Random Walk")
+                print("0. Voltar")
+                modes = {"1": "racine", "2": "existing", "3": "random_walk"}
+                default = next((key for key, value in modes.items() if value == spec.get("centreline_mode")),
+                               "2" if spec["centreline"] else "1")
+                selected = _choice("Linha central", default, ("0", *modes))
+                if selected == "0":
+                    continue
+                mode = modes[selected]
+                line = None
+                if mode == "existing":
+                    hint = "Enter usa o JSON" if spec["centreline"] else "Enter para cancelar"
+                    value = _ask(f"Arquivo NPZ ou *_nodes_from_LBC.txt ({hint})")
+                    if not value and not spec["centreline"]:
+                        continue
+                    line = _path(value) if value else None
                 target = _path(_ask("Pasta nova para o plano", str(default_plan_destination(spec))))
-                if not line and not spec["centreline"]:
+                if mode == "racine" or (mode == "random_walk" and not spec["centreline"]):
                     print("A linha central será estimada em CPU. O resultado ficará em revisão.")
+                if mode == "random_walk":
+                    print("O Random Walk vai refinar o grafo guia antes do planejamento.")
                 manifest = propose_crops(
-                    path, target, centreline=_path(line) if line else None,
-                    progress=lambda phase, count: print(f"{phase}: {count:,} pontos lidos", flush=True),
+                    path, target, centreline=line, centreline_mode=mode,
+                    progress=lambda phase, count: print(f"{phase}: {count:,}", flush=True),
                 )
                 flagged = sum(bool(crop["review_reasons"]) for crop in manifest["crops"])
                 print(f"Propostos {manifest['proposed']} de {manifest['requested']}. Com alertas: {flagged}.")

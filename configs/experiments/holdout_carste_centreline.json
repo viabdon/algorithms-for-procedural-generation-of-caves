@@ -1,0 +1,63 @@
+{
+  "splits": "docs/auditoria/gan/holdout_carste/splits.json",
+  "fold": "holdout_carste",
+  "voxel_size": 0.16,
+  "section_search_radius_voxels": 8,
+  "repair_radius_voxels": 4,
+  "batch_size": 131072,
+  "surveys": [
+    {
+      "cave": "archamps",
+      "survey": "PostEtroiture",
+      "count": 6,
+      "source": "data/raw/Archamps/PostEtroiture/pointclouds/Archamps_PostEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "data/raw/Archamps/PostEtroiture/centreline/Archamps_PostEtroiture_nodes_from_LBC.txt"
+    },
+    {
+      "cave": "archamps",
+      "survey": "PreEtroiture",
+      "count": 21,
+      "passages": [1, 2, 4],
+      "source": "data/raw/Archamps/PreEtroiture/pointclouds/Archamps_PreEtroiture_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "data/raw/Archamps/PreEtroiture/centreline/Archamps_PreEtroiture_nodes_from_LBC.txt"
+    },
+    {
+      "cave": "cascadedemotiers",
+      "survey": "MainGallery",
+      "count": 63,
+      "source": "data/raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "data/raw/CascadeDeMotiers/MainGallery/centreline/CascadeDeMotiers_MainGallery_nodes_from_LBC.txt"
+    },
+    {
+      "cave": "markovspodmol",
+      "survey": "MainGallery",
+      "count": 65,
+      "source": "data/raw/MarkovSpodmol/MainGallery/pointclouds/MarkovSpodmol_MainGallery_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "data/raw/MarkovSpodmol/MainGallery/centreline/MarkovSpodmol_MainGallery_nodes_from_LBC.txt"
+    },
+    {
+      "cave": "madeleine",
+      "survey": "Filleul",
+      "count": 19,
+      "passages": [1, 2, 3, 4, 5],
+      "source": "data/processed/experiments/madeleine_rupt_16cm/fontes/GrotteDeLaMadeleine/Filleul/pointclouds/GrotteDeLaMadeleine_Filleul_sampled_5cm_PCV_normals_classified.las",
+      "centreline": "data/processed/experiments/madeleine_rupt_16cm/fontes/GrotteDeLaMadeleine/Filleul/centreline/GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt"
+    },
+    {
+      "cave": "rupt_du_puits",
+      "survey": "Cascades",
+      "count": 7,
+      "passages": [1],
+      "source": "data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/pointclouds/RuptDuPuits_Cascades_sampled_5cm_PCV_normals_classified.las",
+      "centreline": "data/processed/experiments/madeleine_rupt_16cm/fontes/RuptDuPuits/Cascades/centreline/RuptDuPuits_Cascades_nodes_from_LBC.txt"
+    },
+    {
+      "cave": "vallorbe",
+      "survey": "GalerieSemiActive",
+      "count": 26,
+      "passages": [1, 2, 4, 6, 7, 11],
+      "source": "data/processed/experiments/vallorbe_16cm/fontes/Vallorbe/GalerieSemiActive/pointclouds/Vallorbe_GalerieSemiActive_sampled_5cm_PCV_normals_classified_georef.las",
+      "centreline": "data/processed/experiments/vallorbe_16cm/fontes/Vallorbe/GalerieSemiActive/centreline/Vallorbe_GalerieSemiActive_nodes_from_LBC.txt"
+    }
+  ]
+}

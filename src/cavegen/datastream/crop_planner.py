@@ -12,13 +12,20 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-from cavegen.datastream.centreline import CentrelineIndex, Passage, passages_from_graph, read_graph
+from cavegen.datastream.centreline import (
+    CentrelineIndex, Passage, passages_from_graph, read_graph, section_frame,
+)
 from cavegen.datastream.centreline_extraction import generate_centreline, source_anchor
+from cavegen.datastream.centreline_refinement import refine_centreline
+from cavegen.datastream.centreline_walk import WalkSettings
 from cavegen.datastream.crop_preview import ply_header
 from cavegen.datastream.gallery_crop import CROP_FORMATS
 from cavegen.datastream.point_cloud import iter_point_cloud_xyz
 from cavegen.datastream.progress import report_point_progress
 from cavegen.tools.centreline import ExtractionSettings
+
+
+CENTRELINE_MODES = ("racine", "existing", "random_walk")
 
 
 class _Sample:
@@ -156,18 +163,6 @@ def _fit_contour(uv: np.ndarray, size: float, connected: bool) -> tuple[np.ndarr
     return max(radii_by_component, key=lambda radii: np.count_nonzero(np.isfinite(radii))), False
 
 
-def _section_frame(path: Passage, station: float, size: float):
-    point = path.at(station)
-    direction = path.at(station + size) - path.at(station - size)
-    norm = np.linalg.norm(direction)
-    if norm <= 1e-12:
-        return None
-    direction /= norm
-    axis = np.eye(3)[np.argmin(np.abs(direction))]
-    u = axis - (axis @ direction) * direction
-    return point, direction, u / np.linalg.norm(u)
-
-
 def _set_boundary(boundary, station, frame, radii, complete):
     boundary.station = station
     boundary.point, boundary.direction, boundary.u = frame
@@ -188,7 +183,7 @@ def _fit_boundary(boundary: _Boundary, path: Passage, size: float) -> None:
     shifts = (0.0,) if boundary.fixed else (0.0, -size, size)
     for shift in shifts:
         station = np.clip(boundary.nominal + shift, size / 2, path.stations[-1] - size / 2)
-        frame = _section_frame(path, station, size)
+        frame = section_frame(path, station, size)
         if frame is None:
             continue
         point, direction, u = frame
@@ -217,7 +212,7 @@ def _section_probes(groups, passages, size, steps):
                 station = boundary.station + offset * size
                 if offset and not lower <= station <= upper:
                     continue
-                frame = _section_frame(path, station, size)
+                frame = section_frame(path, station, size)
                 if frame is not None:
                     probes.append(_SectionProbe(station, *frame))
             yield owner, cut, probes
@@ -381,6 +376,11 @@ def read_plan_config(config: Path) -> dict:
     if line is not None and not isinstance(line, str):
         raise ValueError("centreline deve ser um caminho ou ficar em branco.")
     spec["centreline"] = line.strip() if line else ""
+    mode = spec.get("centreline_mode")
+    if mode is not None and mode not in CENTRELINE_MODES:
+        raise ValueError("centreline_mode deve ser racine, existing ou random_walk.")
+    if not isinstance(spec.get("centreline_walk", {}), dict):
+        raise ValueError("centreline_walk deve ser um objeto de parâmetros do Random Walk.")
     for key, default, minimum in (("count", 6, 1), ("batch_size", 65536, 1), ("padding_voxels", 2, 2)):
         value = spec.setdefault(key, default)
         if type(value) is not int or value < minimum:
@@ -460,9 +460,10 @@ def propose_crops(
     output: Path | None = None,
     *,
     centreline: Path | None = None,
+    centreline_mode: str | None = None,
     progress: Callable[[str, int], None] | None = None,
 ) -> dict:
-    """Extract candidate PLYs, estimating and saving a centreline when absent."""
+    """Extract candidate PLYs from an estimated, supplied or refined centreline."""
     spec = read_plan_config(config)
     size = float(spec["voxel_size"])
     if output is None:
@@ -471,6 +472,16 @@ def propose_crops(
     graph = centreline
     if graph is None and spec["centreline"]:
         graph = config.parent / Path(spec["centreline"]).expanduser()
+    mode = centreline_mode or spec.get("centreline_mode") or ("existing" if graph else "racine")
+    if mode not in CENTRELINE_MODES:
+        raise ValueError("centreline_mode deve ser racine, existing ou random_walk.")
+    if mode == "racine":
+        graph = None
+    if mode == "existing" and graph is None:
+        raise ValueError("Informe o caminho da linha central existente.")
+    if centreline is not None and graph is not None:
+        spec["centreline"] = str(graph.expanduser().resolve())
+    spec["centreline_mode"] = mode
     if not source.is_file() or source.suffix.lower() not in CROP_FORMATS:
         raise ValueError(f"Fonte XYZ, LAS, PLY ou F32 inválida: {source}")
     if output.exists():
@@ -481,11 +492,12 @@ def propose_crops(
     with TemporaryDirectory(dir=output.parent) as staging:
         staged = Path(staging)
         extraction = None
+        refinement = None
         if graph is None:
             settings = ExtractionSettings(**spec.get("centreline_extraction", {}))
             anchor = source_anchor(source)
             batches = _source_batches(source, anchor, spec["batch_size"], progress, "linha_central")
-            graph = staged / "centreline.npz"
+            graph = staged / ("centreline_racine.npz" if mode == "random_walk" else "centreline.npz")
             extraction = generate_centreline(batches, anchor, graph, settings)
         else:
             graph = graph.expanduser().resolve()
@@ -495,13 +507,29 @@ def propose_crops(
         limits, allocation = _allocate(passages, spec["count"], size, spec.get("passages"))
         if not allocation.any():
             raise ValueError("Nenhuma passagem comporta oito voxels de comprimento com essa escala.")
+        planned = _plan_boundaries(spec, passages, limits, allocation, size)
+        guide_path = graph.name if extraction is not None else str(graph)
+        if mode == "random_walk":
+            settings = WalkSettings(**{"step": size, **spec.get("centreline_walk", {})})
+            batches = _source_batches(source, origin, spec["batch_size"], progress, "amostrar_paredes")
+            refined, refined_edges, station_maps, refinement = refine_centreline(
+                batches, nodes - origin, edges, size, settings, progress=progress,
+            )
+            graph = staged / "centreline_random_walk.npz"
+            refined_xyz = refined + origin
+            np.savez_compressed(graph, nodes_xyz=refined_xyz, edges=refined_edges)
+            passages = passages_from_graph(refined_xyz - origin, refined_edges)
+            for owner, boundaries in planned.items():
+                guide, walked = station_maps[owner]
+                for boundary in boundaries:
+                    boundary.nominal = float(np.interp(boundary.nominal, guide, walked))
         spacing = size / 2
         search_steps = spec.get("section_search_radius_voxels", 0)
         search_margin = (search_steps + 1) * size if search_steps else 0.0
         index = CentrelineIndex(passages, spacing)
         rng = np.random.default_rng(17)
         groups = {}
-        for owner, boundaries in _plan_boundaries(spec, passages, limits, allocation, size).items():
+        for owner, boundaries in planned.items():
             windows = []
             for j, (start, end) in enumerate(zip(boundaries, boundaries[1:]), 1):
                 windows.append(_Window(int(owner), start, end, staged / f"ramo_{owner + 1:03d}_{j:03d}"))
@@ -602,6 +630,8 @@ def propose_crops(
             for window in windows:
                 if extraction is not None:
                     window.reasons.append("linha_central_estimada")
+                if refinement is not None and owner + 1 in refinement["refined_branches"]:
+                    window.reasons.append("linha_central_refinada")
                 if window.folder.exists():
                     with (window.folder / "cloud.ply").open("r+b") as stream:
                         stream.write(ply_header(window.count))
@@ -624,11 +654,15 @@ def propose_crops(
                 records.append(record)
         manifest = {
             "source": str(source),
-            "centreline": graph.name if extraction is not None else str(graph),
+            "centreline": graph.name if graph.parent == staged else str(graph),
+            "centreline_mode": mode,
             "centreline_extraction": extraction,
             "source_origin_xyz": origin.tolist(),
             "parameters": spec, "requested": spec["count"], "proposed": len(records), "crops": records,
         }
+        if refinement is not None:
+            manifest["centreline_guide"] = guide_path
+            manifest["centreline_refinement"] = refinement
         if section_reviews is not None:
             manifest["section_reviews"] = section_reviews
         (staged / "plan.json").write_text(

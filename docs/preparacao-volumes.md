@@ -55,20 +55,26 @@ se alguma abertura correspondia à continuação de uma passagem.
 
 1. Copie o [modelo de planejamento](../configs/crops/plan.template.json) e
    informe a nuvem, o número desejado em `count` e o lado físico do voxel
-   em `voxel_size`. Para usar a linha de Racine, indique o arquivo
-   `*_nodes_from_LBC.txt` com o `*_links_from_LBC.txt` correspondente na
-   mesma pasta. O NPZ experimental do Elaphes também é aceito, com os campos
-   `nodes_xyz` e `edges`. O grafo deve estar no mesmo sistema da nuvem.
-   Os caminhos no JSON são absolutos ou relativos ao próprio JSON.
-2. Use a opção **5**. O menu aceita um caminho de linha central para esta
-   execução. Se o campo e a resposta estiverem vazios, estima a linha em
-   CPU e salva `centreline.npz` no plano. Para esse modo, instale o extra
-   com `uv sync --locked --extra centreline`. Com grafo pronto, o planejador
-   percorre a nuvem duas vezes para estimar seções e extrair pontos. A
-   geração da linha central acrescenta uma leitura em lotes. Com
-   `section_search_radius_voxels` maior que zero, há uma leitura
-   adicional para comparar a nuvem original com o filtro por ramo e
-   testar outras estações. O modelo de plano usa oito voxels.
+   em `voxel_size`. Os caminhos no JSON são absolutos ou relativos ao
+   próprio JSON.
+2. Use a opção **5** e escolha como obter a linha central.
+
+   | Opção | Entrada e saída |
+   | --- | --- |
+   | **1. Calcular do zero** | Executa a implementação local de contração laplaciana e árvore geradora mínima inspirada no fluxo de Racine et al. Instale o extra com `uv sync --locked --extra centreline`. O plano salva `centreline.npz`. |
+   | **2. Usar uma linha existente** | Informe um NPZ com `nodes_xyz` e `edges` ou um `*_nodes_from_LBC.txt` com o `*_links_from_LBC.txt` na mesma pasta. Enter aceita o caminho indicado no JSON. O grafo precisa estar nas coordenadas da nuvem. |
+   | **3. Refinar com Random Walk** | Usa o caminho `centreline` do JSON como guia. Com esse campo vazio, calcula o guia em CPU e salva `centreline_racine.npz`. A linha usada nos recortes fica em `centreline_random_walk.npz`. O plano registra o guia, os parâmetros e quais ramos foram refinados. |
+
+   Em um script, selecione a opção com `centreline_mode` no JSON ou no
+   argumento de `propose_crops`. Os valores são `racine`, `existing` e
+   `random_walk`. Sem o campo, o padrão usa o grafo quando informado e
+   calcula do zero quando não há caminho. Em modo Random Walk, os cortes
+   fixados por `section_overrides` são informados nas estações do guia.
+
+   O planejador lê a nuvem para estimar seções e outra vez para extrair
+   pontos. Criar o guia, amostrar a parede para o Random Walk e testar outras
+   estações com `section_search_radius_voxels` acrescentam uma leitura
+   cada. O modelo usa oito voxels para a revisão de estações.
    [Revisão de contornos](planejamento-recortes-voxelizacao.md#revisão-de-contornos-no-planejador)
 3. Quando quiser visualizar, use a opção **6** e informe a pasta do plano,
    seu `plan.json` ou o `cloud.ply` de um dos recortes. Escolha **1** para
