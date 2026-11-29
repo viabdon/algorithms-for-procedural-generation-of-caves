@@ -122,6 +122,7 @@ diário sem quebrar o padrão.
 | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) | CA guiado pelo SDF do Elaphes: segue o contorno sem copiar a caverna | Cellular Automata 3D | SDF do Elaphes calculado (inundação + EDT exata do scipy) e somado como peso à contagem de vizinhos do CA: o vazio fica confinado ao entorno da caverna e a sensibilidade controla a espessura (IoU máximo 0,49 em s = 13), seguindo o contorno sem copiar. Próximo passo: trocar o Elaphes pelo SDF de uma caverna de Random Walk |
 | [Dia 9](#dia-9--ca-guiado-pelo-sdf-de-um-random-walk-100-procedural) | CA guiado pelo SDF de um Random Walk 100% procedural | Random Walk 3D, Cellular Automata 3D | O fluxo em Python parte de waypoints já marcados, então um Random Walk modificado (`temp_rw/`), auxiliar do CA e sem substituir o do TCC base, sorteia pontos e os organiza por regras; o SDF dele enviesa o CA, que dá assimetria aos túneis e muda de textura com a seed. O túnel estreito (raio 1,5) deixa o peso fraco e a caverna se parte (4,6 pedaços contra 1,7 do Elaphes); próximo passo: engrossar o túnel |
 | [Dia 10](#dia-10--logaritmo-no-peso-o-lado-de-fora-deixa-de-ser-tão-violento) | Logaritmo no peso: o lado de fora deixa de ser tão violento | Cellular Automata 3D | O SDF cru pesava demais longe da caverna; `2 · sinal(d) · ln(1 + \|d\|)` mantém o externo negativo sem torná-lo quase impossível, e o `1 +` evita o infinito negativo na borda |
+| [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) | O algoritmo genético: do que mexia no peso ao que só ajusta o CA | Cellular Automata 3D | Algoritmo genético pra achar os parâmetros do CA guiado, pontuado num SDF deslocado 3 voxels; a primeira versão mexia no peso, a segunda só nos parâmetros, e a chance inicial passou a andar de 0,02 em 0,02. Com poucos parâmetros o sorteio chega perto; a aposta é que o algoritmo genético ainda pode melhorar |
 
 ## Dúvidas em aberto
 
@@ -136,7 +137,6 @@ a resposta ficou registrada.
 |---|---|
 | "Será que o algoritmo consegue alcançar a melhor eficiência?" | [Dia 1](#dia-1--primeiro-contato-com-o-cellular-automata-vizinhanças-e-sensibilidade) |
 | "Será que fazer testes com cálculos matemáticos mais sofisticados ajudaria a melhorar o resultado?" | [Dia 1](#dia-1--primeiro-contato-com-o-cellular-automata-vizinhanças-e-sensibilidade) |
-| "Como escolher os melhores resultados entre as ~1620 combinações de parâmetros sem visualizar todas manualmente?" | [Dia 2](#dia-2--visualizando-resultados-padrões-de-decaimento-e-a-explosão-combinatória-de-parâmetros) |
 | "Dá pra descobrir padrões de carregamento de seed dentro da parametrização do CA, agrupar esses padrões, e será que certos grupos dão resultados visuais melhores que outros?" | [Dia 2](#dia-2--visualizando-resultados-padrões-de-decaimento-e-a-explosão-combinatória-de-parâmetros) |
 | "Como transformar essas estruturas (o grande vazio contínuo ou os bolsões de ar isolados) em algo que realmente pareça uma caverna, com espaços conectados e navegáveis?" | [Dia 3](#dia-3--dois-extremos-estruturais-vazio-contínuo-e-bolsões-de-ar-isolados) |
 | "Usar Random Walk (ou L-System) como conector dos bolsões de ar do CA entrega resultados melhores do que rodar o Random Walk sozinho?" | [Dia 4](#dia-4--hipótese-usar-random-walk-ou-l-system-como-conector-dos-bolsões-de-ar-do-ca) |
@@ -154,6 +154,7 @@ a resposta ficou registrada.
 
 | Dúvida | Levantada em | Respondida em |
 |---|---|---|
+| "Como escolher os melhores resultados entre as ~1620 combinações de parâmetros sem visualizar todas manualmente?" | Dia 2 | [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) — no CA guiado por SDF, com um algoritmo genético que pontua cada combinação e busca as melhores sem testar todas |
 | "Dá pra fazer outras plotagens auxiliares pra acompanhar o crescimento/decaimento das células vivas ao longo das iterações?" | Dia 2 | [Dia 5](#dia-5--convolução-acelera-o-autômato-e-o-plot-de-trajetória-não-revela-um-padrão-claro) — sim, implementado: gráfico de linha ao lado do 3D |
 | "Dá pra aplicar SDF direto numa matriz voxelizada em vez de numa malha?" | Dia 6 | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) — sim: inundação separa borda e interno, e a EDT exata do scipy dá a distância até a borda voxelizada |
 
@@ -855,6 +856,95 @@ demais e prejudica também a parte interna da caverna. A escala 2 deixa o peso
 mais relevante dos dois lados, dentro e fora, então o interno não fica tão
 fraco quando os resultados são gerados. Por isso uso a escala 2: ela entrega
 resultados mais eficientes pra gerar caverna no final.
+
+---
+
+## Dia 11 — O algoritmo genético: do que mexia no peso ao que só ajusta o CA
+
+**Algoritmo:** Cellular Automata 3D (algoritmo genético)
+**Commits relacionados:** `38704ec` (primeira versão), `466227b` (escala do
+peso fora do algoritmo genético), `5b55c78` (passo da chance inicial)
+
+### Tipo A — Narrativa
+
+Comecei a implementar um algoritmo genético pra descobrir quais são os melhores
+parâmetros pro Cellular Automata rodar. A ideia é usar dois campos de SDF: um
+normal, que é o peso e faz o CA gerar a caverna, e outro de pontuação, pra
+saber o quão bem o resultado está se comportando em relação ao SDF principal.
+
+No SDF de pontuação coloquei um deslocamento da borda de 3 voxels pra fora. O
+comportamento que eu espero é que o CA fique dentro do SDF que pontua, mas não
+100% preso a ele: ele precisa poder sair um pouco pra fazer os detalhes e dar
+aquela camada mais natural na caverna. Só que acabei achando 3 um deslocamento
+grande demais, porque deixava o CA ir muito longe do SDF principal, e depois
+diminuí.
+
+Por um erro de comunicação, a primeira versão foi feita podendo mexer também no
+peso: a escala do logaritmo era um dos genes. Com isso o algoritmo genético
+acabava indicando pro CA pra onde ir, em vez de só determinar quais eram os
+melhores parâmetros dele. Ele aumentava muito o peso, até o positivo dominar, e
+acabava decorando a caverna (o decalque) em vez de testar coisas que de fato
+iam funcionar. Por isso tirei do algoritmo genético qualquer poder de mexer no
+peso. Na segunda versão ele passou a fazer o que eu queria: testar só o CA, sem
+mexer no peso nem em mais nada, ver se cada teste chega mais perto da nota ou
+não e fazer o crossover genético pra achar a melhor solução sem precisar testar
+tudo.
+
+Também coloquei um passo de 0,02 na chance inicial. A matriz inicial (a seed) é
+definida por essa porcentagem, e quando a porcentagem muda muito pouco as
+matrizes saem quase iguais: de 0,5639 pra 0,564, por exemplo, mudam umas 26
+células numa matriz de 262 mil voxels. É uma quantidade ínfima, que quase não
+muda o resultado final, então não fazia sentido testar chances tão próximas.
+Pulando de 0,02 em 0,02, cada passo coloca ou tira uma quantidade grande de
+voxels (cerca de 5 mil), e dá pra ver resultados de fato diferentes.
+
+Sobre a nota, o algoritmo genético ia eliminando os candidatos ruins. As
+iterações nunca foram um parâmetro sorteado: o CA seguia as iterações em série,
+cada passo era pontuado, e a resposta de cada combinação de parâmetros era o
+melhor passo entre eles.
+
+Decidi também que ele devolvesse a lista dos 10 melhores, e não só o primeiro
+colocado. Assim dá pra testar outros valores que foram bons, porque pode
+aparecer um resultado interessante ali. E dá pra conferir se o algoritmo
+genético está mesmo cumprindo o propósito ou se está entregando um resultado
+que mostra que ele precisa ser modificado.
+
+Quanto a usar o algoritmo genético em vez do sorteio (a busca aleatória): ainda
+existe a possibilidade de a gente acabar usando mais parâmetros. Hoje são
+poucos, com poucas possibilidades, então o sorteio acaba encontrando uma boa
+solução, porque tem menos chance de dar muito errado. Mas ainda tem coisas que
+podem ser colocadas no algoritmo genético pra, talvez, chegar num resultado
+melhor.
+
+**Como funcionava nessa fase** (conferido no código de 12 a 19/11):
+
+- **Nota:** soma do SDF de pontuação nos voxels vazios dividida pela soma da
+  parte positiva dele; o máximo é 1. Vazio fora da região positiva desconta.
+- **Eliminação:** um passo recebia a nota mínima (`-inf`) quando o vazio ficava
+  abaixo de 0,5 ou acima de 5 vezes o número de voxels positivos do SDF de
+  pontuação. Entre os demais, quem eliminava os piores era a própria seleção,
+  que favorece as notas maiores.
+- **Iterações:** o CA rodava até 50 passos (40 a partir de 19/11), com parada
+  antecipada quando o vazio saía da faixa sem estar voltando ou quando quase
+  nada mudava. Valia o passo de maior média entre as seeds.
+- **Seeds de ajuste e reservadas:** cada candidato era avaliado nas seeds 1, 2 e
+  3. No fim, o campeão (e, a partir de 15/11, cada um da lista dos melhores)
+  rodava em 10 seeds reservadas (101 a 110), que a busca nunca tinha visto, com
+  o número de iterações já escolhido. É o teste de que o parâmetro não foi bom
+  só nas matrizes usadas na busca.
+- **O decalque em números:** com a escala como gene, as duas primeiras execuções
+  (o algoritmo genético e a busca por sorteio) foram pra sensibilidade 1, com
+  escala 7,25 e 9,19, e seeds diferentes davam quase a mesma caverna (IoU de
+  0,92 a 0,96).
+- **Primeira execução com a lista:** o 4º colocado, com nota 0,50 no ajuste,
+  foi eliminado em uma das seeds reservadas.
+- **Contra o sorteio:** já sem a escala nos genes, com 100 candidatos e uma
+  execução de cada, o algoritmo genético fez 0,637 e a busca aleatória 0,617
+  (0,656 e 0,639 nas seeds reservadas). É pouco pra dizer qual é melhor. Os
+  [ensaios exploratórios de 28/11](experiments/duvidas-2026-11-28/README.md#3-busca-exaustiva-ga-e-busca-aleatória),
+  com outro alvo, repetiram a comparação muitas vezes: com o mesmo número de
+  candidatos o sorteio empata ou ganha; com número parecido de execuções do CA,
+  o algoritmo genético leva uma vantagem pequena.
 
 ---
 
