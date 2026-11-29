@@ -103,9 +103,41 @@ cavegen-tcc/
 └── src/cavegen/          # Pacote Python principal
 ```
 
+## Caminhos longos no Windows
+
+Ao clonar ou testar no Windows, habilite caminhos longos. As pastas de
+resultados dos experimentos podem ultrapassar o limite tradicional de 260
+caracteres, especialmente quando o repositório fica em uma pasta profunda.
+Prefira uma pasta curta, como `C:\src\cavegen`. No Git for Windows, habilite
+o suporte já no clone, trocando `URL_DO_REPOSITORIO` pela URL do projeto.
+
+```powershell
+git clone -c core.longpaths=true URL_DO_REPOSITORIO C:\src\cavegen
+```
+
+Se você já clonou ou copiou o repositório, execute na raiz.
+
+```powershell
+git config --local core.longpaths true
+```
+
+Para testes e ferramentas Python que acessam essas pastas, confira também se
+`LongPathsEnabled` está com valor `1` no Windows.
+
+```powershell
+Get-ItemPropertyValue 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled
+```
+
+Se o valor for `0` ou estiver ausente, siga a instrução da Microsoft para
+habilitar a opção antes de rodar os testes. [Caminhos longos no Windows](https://learn.microsoft.com/pt-br/windows/win32/fileio/maximum-file-path-limitation) · [Git for Windows](https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html)
+
 ## Instalação local mínima com uv
 
 O projeto usa `pyproject.toml` como fonte principal das dependências. O `uv` cria o ambiente virtual, instala o pacote em modo editável e sincroniza as dependências declaradas no projeto.
+
+Se o repositório veio de outra máquina, guarde o `.venv` copiado em outra
+pasta e recrie o ambiente local com `uv sync --locked`. Os
+executáveis do ambiente virtual dependem da instalação e do sistema de origem.
 
 ```bash
 uv sync
@@ -153,6 +185,9 @@ cada conjunto. O processamento deve continuar incremental, preservar
 `float32` e não carregar a point cloud completa por padrão.
 
 ## Validação para contribuições e forks
+
+No Windows, confira a configuração de [caminhos longos](#caminhos-longos-no-windows)
+antes de rodar os testes.
 
 Execute os testes de Python e dos recortes com pytest.
 

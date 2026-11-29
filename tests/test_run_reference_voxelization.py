@@ -129,7 +129,7 @@ class ReferenceVoxelizationRunnerTests(unittest.TestCase):
                 np.testing.assert_array_equal(volume.data, ~shell)
                 receipt = json.loads(output.with_suffix(".run.json").read_text())
                 self.assertEqual(receipt["status"], "completed")
-                self.assertEqual(receipt["source"]["path"], str(source))
+                self.assertEqual(receipt["source"]["path"], str(source.resolve()))
                 self.assertEqual(receipt["requested_argv"], args)
                 self.assertIn("--bounds", receipt["command_argv"])
                 self.assertEqual(len(receipt["bounds_sha256"]), 64)
