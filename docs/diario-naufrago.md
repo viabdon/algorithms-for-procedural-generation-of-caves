@@ -121,6 +121,7 @@ diário sem quebrar o padrão.
 | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) | Flood fill pra separar dentro e fora, e a mediatriz como atalho pra distância euclidiana | Geral (SDF) | Flood fill escolhido pra classificar interior/exterior no Elaphes depois de comparar com vizinhos de face e CA de preenchimento (trata os 26 voxels de buraco fechado sem mexer no lado de fora e sem parâmetros, mas depende da parede externa estar fechada) e a mediatriz como ideia pra cortar comparações no cálculo da distância euclidiana |
 | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) | CA guiado pelo SDF do Elaphes: segue o contorno sem copiar a caverna | Cellular Automata 3D | SDF do Elaphes calculado (inundação + EDT exata do scipy) e somado como peso à contagem de vizinhos do CA: o vazio fica confinado ao entorno da caverna e a sensibilidade controla a espessura (IoU máximo 0,49 em s = 13), seguindo o contorno sem copiar. Próximo passo: trocar o Elaphes pelo SDF de uma caverna de Random Walk |
 | [Dia 9](#dia-9--ca-guiado-pelo-sdf-de-um-random-walk-100-procedural) | CA guiado pelo SDF de um Random Walk 100% procedural | Random Walk 3D, Cellular Automata 3D | O fluxo em Python parte de waypoints já marcados, então um Random Walk modificado (`temp_rw/`), auxiliar do CA e sem substituir o do TCC base, sorteia pontos e os organiza por regras; o SDF dele enviesa o CA, que dá assimetria aos túneis e muda de textura com a seed. O túnel estreito (raio 1,5) deixa o peso fraco e a caverna se parte (4,6 pedaços contra 1,7 do Elaphes); próximo passo: engrossar o túnel |
+| [Dia 10](#dia-10--logaritmo-no-peso-o-lado-de-fora-deixa-de-ser-tão-violento) | Logaritmo no peso: o lado de fora deixa de ser tão violento | Cellular Automata 3D | O SDF cru pesava demais longe da caverna; `2 · sinal(d) · ln(1 + \|d\|)` mantém o externo negativo sem torná-lo quase impossível, e o `1 +` evita o infinito negativo na borda |
 
 ## Dúvidas em aberto
 
@@ -775,6 +776,85 @@ mais considerável.
 
 > "Um túnel mais grosso no Random Walk procedural deixa o CA guiado por ele
 > conectado?"
+
+---
+
+## Dia 10 — Logaritmo no peso: o lado de fora deixa de ser tão violento
+
+**Algoritmo:** Cellular Automata 3D (SDF como peso)
+**Commits relacionados:** `df6c753` (log no peso), `25e6a59` (validação da
+escala)
+
+### Tipo A — Narrativa
+
+Uma coisa que me preocupava no SDF cru como peso era o lado de fora, que fica
+extremamente negativo. Quanto mais longe da caverna está um lugar, mais forte
+é o peso que ele recebe. Ele fica pesado demais, muito difícil de uma célula
+nascer ali, e o autômato acaba perdendo um pouco de detalhe e da própria forma
+com que trata os espaços distantes.
+
+Por isso passei a comprimir o peso com um logaritmo, na escala 2. Os lugares
+distantes continuam com um peso grande, porque não é para a caverna existir
+ali, mas o peso deixa de ser extremamente violento com eles. Ele trata a
+distância de forma mais sutil e consegue dar mais detalhe ao que está próximo,
+já que vai trazendo as células de forma mais suave para perto do SDF da
+caverna.
+
+Comecei a usar a escala 2 porque foi um valor que me entregou bons resultados:
+não era bonzinho demais nem forte demais.
+
+**O tratamento do zero.** O logaritmo sozinho não serve pro SDF: quando chega
+perto de zero, que é justamente a borda, ele tende ao infinito negativo, e ele
+nem existe pra números negativos, que são todo o lado de fora. Conferindo no
+código (`comprimir_log`, em `src/cavegen/sdf/manipulacao.py`), o peso é
+calculado assim:
+
+`peso = escala · sinal(d) · ln(1 + |d|)`
+
+- `|d|`: o logaritmo recebe só a distância, sem o sinal, então nunca vê número
+  negativo;
+- `1 +`: na borda a conta vira `ln(1) = 0`, em vez de `ln(0)`. No código isso é
+  o `np.log1p` do NumPy, que calcula `ln(1 + x)`;
+- `sinal(d)`: o sinal volta no fim (`np.sign`, que devolve 0 para 0).
+
+Assim a borda continua valendo zero, o interno continua positivo, o externo
+continua negativo e a ordem dos voxels não muda. A escala precisa ser um número
+finito e maior que zero. A primeira versão deixava passar `NaN`, o que
+estragava o peso inteiro e esvaziava o resultado do CA sem nenhum erro; isso
+foi corrigido logo em seguida.
+
+No Elaphes 64³, os valores ficam assim:
+
+| distância até a borda (voxels) | peso cru | peso com log × 2 |
+|---|---|---|
+| +2 (interno mais fundo) | +2 | +2,20 |
+| 0 (borda) | 0 | 0 |
+| −1 | −1 | −1,39 |
+| −3 | −3 | −2,77 |
+| −10 | −10 | −4,80 |
+| −63,16 (o mais distante) | −63,16 | −8,32 |
+
+Até cerca de 2,5 voxels da borda o log × 2 pesa um pouco mais que o cru; daí
+pra frente, pesa cada vez menos. Com sensibilidade 13, no peso cru 216.495 dos
+262.144 voxels (83%) não podem nascer nem com os 27 vizinhos vivos. Com o
+log × 2 nenhum voxel é impossível: o mais distante precisa de 22 dos 27.
+
+Quando o log entrou, em 10 seeds no Elaphes com sensibilidade 13 e 3
+iterações, a escala 1 deixava célula nascer a até 48 voxels do guia, porque o
+peso mal passava de −4; com a escala 2 o alcance ficou em 4 voxels. O limite
+registrado foi que, com sensibilidade até 11, a escala 2 cria ilhas soltas (14
+componentes em s = 11, contra 1 com o SDF cru).
+
+### Tipo B — Perguntas & Respostas
+
+**P1:** Quando você escolheu a escala 2, como julgou que o resultado era bom
+(olhando os plots, medindo sobreposição ou componentes), e contra o que
+comparou? As ilhas soltas com sensibilidade até 11 pesaram nessa escolha?
+**R1:** A comparação que pesou foi com a escala 1. Com ela o peso fica fraco
+demais e prejudica também a parte interna da caverna. A escala 2 deixa o peso
+mais relevante dos dois lados, dentro e fora, então o interno não fica tão
+fraco quando os resultados são gerados. Por isso uso a escala 2: ela entrega
+resultados mais eficientes pra gerar caverna no final.
 
 ---
 
