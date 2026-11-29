@@ -1,0 +1,104 @@
+# Mapa de evidências para o artigo
+
+**Levantado em 28/11/2026.** Documento interno de apoio à escrita: o que cada
+parte do artigo já pode afirmar, de onde vem, e o que falta. Não é texto da
+monografia. Os números citados continuam valendo só nas condições das fontes.
+
+Situação de cada item: **pronto** (implementado, com teste ou registro),
+**exploratório** (medido, falta revisão ou protocolo), **falta**.
+
+## Antes de escrever: duas decisões que mudam o texto
+
+1. **O que o trabalho compara.** O título é "Uma Comparação Holística" e a
+   descrição do projeto fala em custo, complexidade de implementação e
+   similaridade volumétrica com cavernas reais. Desde 18/10/2026 a IoU contra o
+   scan saiu do escopo, e a avaliação atual é custo, estrutura, controle e
+   diversidade ([ajustes metodológicos](methodology-adjustments.md)). A frente
+   neural mede proximidade por distribuições estruturais contra recortes reais
+   de galerias (`docs/relatorios/gan-piloto-holdout-carste.md`, na branch
+   `feat/neural-models`). Falta decidir se essa régua vale também para RW e CA,
+   o que devolveria ao artigo uma comparação com dados reais.
+2. **Qual Random Walk e qual CA entram na comparação.** RW por waypoints do
+   projeto base (a forma vem de pontos marcados sobre cavernas reais) ou RW
+   procedural (ferramenta auxiliar, não validada). CA básico, CA guiado por
+   SDF, ou os dois, declarando que o guiado recebe a forma de entrada.
+
+## Seções
+
+### Problema e proposta
+
+| O que dá para afirmar | Situação | Fonte |
+|---|---|---|
+| O trabalho parte do TCC 3D-Cave-Generation e compara o RW dele com algoritmos ainda não implementados lá | pronto | [Random Walk](random-walk.md), diário, Dia 9 |
+| Pipeline offline em Python, volume booleano ZYX, mesma régua de recursos para todos | pronto no contrato; falta rodar ponta a ponta | [arquitetura](architecture.md) |
+| Trabalhos relacionados | **falta** | levantamento bibliográfico; `docs/auditoria/gan/papers.json` (branch neural) |
+
+### Metodologia
+
+| Tema | Situação | Fonte |
+|---|---|---|
+| Por que a referência real não serve para IoU volumétrica (scan observa parede) | pronto | [ajustes, seção 1](methodology-adjustments.md#1-limites-da-referência-real) |
+| Métricas estruturais `structural-v1`, casos degenerados | pronto | [métricas](metricas-estruturais.md) |
+| Vetorização do CA como condição de comparação justa (400–580x, equivalência bit a bit) | pronto | [ajustes, seção 5](methodology-adjustments.md#5-vetorização-da-contagem-de-vizinhos-no-autômato-celular) |
+| Protocolo: seeds, repetições, hardware, esquema do CSV | **falta** | [tarefas](tarefas-felipe-sdf-ca.md) |
+| Complexidade de implementação | **falta**: só existe a contagem de linhas lógicas (`metrics/implementation_complexity.py`), sem critério de quais arquivos contam e sem resultado registrado | |
+
+### Algoritmos
+
+| Algoritmo | Situação | Fonte |
+|---|---|---|
+| RW ponderado por waypoints | pronto, fiel ao C# com oráculo de teste | [Random Walk](random-walk.md) |
+| CA 3D (27 células, 4 bordas, peso opcional) | pronto | `generators/cellular_automata/`, diário, Dias 1–5 |
+| SDF por inundação e EDT exata, usado como peso | pronto como campo experimental | diário, Dias 6–8; [`tools/sdf`](../src/cavegen/tools/sdf/README.md) |
+| RW procedural como guia do CA | exploratório | [`tools/random_walk_points`](../src/cavegen/tools/random_walk_points/README.md), Dia 9 |
+| GA do CA guiado | pronto; alvo com acréscimo em aberto | [README do GA](../src/cavegen/generators/cellular_automata/genetico/README.md) |
+| GAN (ocupação e SDF) | piloto de uma semente de treino | branch `feat/neural-models` (Pablo) |
+| PCGRL, PCGARL | **falta** | [roadmap](roadmap.md) |
+| Linha central por RW guiado pelo grafo (apoio aos recortes) | exploratório, 2 junções | branch `r-walk-center-line` |
+
+### Resultados que já contam uma história
+
+| Achado | Número | Situação |
+|---|---|---|
+| CA vetorizado | 2,67 s → 0,0064 s por passo em 64³ | pronto |
+| O CA sem guia tende a extremos: vazio único ou bolsões isolados | 83% das 588 combinações terminam cheias ou vazias | exploratório ([ensaios, 2](experiments/duvidas-2026-11-28/README.md#2-comportamento-das-células-vivas)) |
+| A classe da curva de vivas depende dos parâmetros, não da seed | 98,6% iguais em 3 seeds | exploratório |
+| SDF como peso confina o CA à forma guia | IoU máximo 0,49 (Elaphes), 0,41 (Knotlow), diagnóstico | exploratório |
+| Decalque: dar a escala do peso ao GA transforma o CA num limiar sobre o SDF | IoU entre seeds 0,92–0,96 | pronto como registro (`ga_001`, `ga_002`) |
+| Com peso fixo, há CA guiado conectado, que cobre a forma e varia com a seed | (0,46; 11): 1 componente, cobre 91–94%, IoU 0,63–0,70, estável até o passo 40 | exploratório ([ensaios, 4](experiments/duvidas-2026-11-28/README.md#4-os-campeões-formam-caverna)) |
+| Com dois genes, o GA não supera o sorteio com o mesmo número de pedidos; a grade completa tem 620 pontos | 400 pedidos: ótimo achado em 23% (GA) e 45% (sorteio) | exploratório ([ensaios, 3](experiments/duvidas-2026-11-28/README.md#3-busca-exaustiva-ga-e-busca-aleatória)) |
+| Túnel mais grosso no RW conecta o CA guiado | 6,4 → 1,3 componentes (raio 1,5/s 12 → raio 3/s 13) | exploratório ([ensaios, 1](experiments/duvidas-2026-11-28/README.md#1-túnel-mais-grosso-no-random-walk-procedural)) |
+| GAN de ocupação e SDF em recortes cársticos | escore 1,776 e 2,101; repetir o treino dá 1,488 | piloto (Pablo) |
+| **Comparação entre RW, CA e IA: tempo, memória, estrutura, diversidade** | | **falta: é o resultado central** |
+
+### Limitações a declarar
+
+- A forma do RW por waypoints vem de cavernas reais marcadas à mão.
+- No CA guiado, peso e alvo vêm da mesma caverna; a nota mede aderência.
+- Os campos do Elaphes e do Indian Tunnel vêm da parede, não do ar.
+- Voxels sem unidade física nos geradores clássicos; a GAN usa 16 cm.
+- Tempos de máquinas diferentes (CPU local, GPU do Colab) não se comparam
+  diretamente.
+
+## Caminho crítico
+
+1. **Integrar o CA ao benchmark.** `run_generation_benchmark.py` ainda importa
+   `generate_cellular_automata`, que não existe, e o menu geral e as
+   configurações usam os parâmetros do CA antigo. Em 28/11 a suíte rodou 453
+   testes: 4 falhas, 4 erros e 2 ignorados. Dois erros são essa integração. Os outros: `test_f32`
+   (`PermissionError` do Windows), `test_plot_volumes` (leitura em `cp1252`) e
+   as 4 falhas de `test_run_reference_voxelization` (caminho temporário curto
+   `FELIPE~1` comparado com o longo).
+2. Fixar a configuração final de RW e CA em `64³` (parâmetros, seeds,
+   repetições, hardware).
+3. Rodar a comparação nas métricas comuns. O relatório do piloto da GAN pede RW
+   e CA com as mesmas máscaras `64³`, 16 cm, seis vizinhos e métricas, para a
+   versão parcial de 29/11.
+4. Definir e medir a complexidade de implementação.
+
+## Registro pendente no diário
+
+O diário para no Dia 9 (12/11). Temas sem entrada, para o Felipe narrar: o GA do
+CA e o decalque (12–15/11); a revisão do alvo, várias cavernas e log × 2
+(19–22/11); os ajustes da bancada e dos plots (13–26/11); a linha central por
+random walk nas junções (27–28/11).
