@@ -48,6 +48,11 @@ __pycache__/
 /src/cavegen/tools/random_walk_points/results/
 /src/cavegen/tools/random_walk_points/plots/
 
+# CA com geodos (src/cavegen/tools/): as saídas são regeneradas
+/src/cavegen/tools/ca_geodes/seeds/
+/src/cavegen/tools/ca_geodes/results/
+/src/cavegen/tools/ca_geodes/plots/
+
 # Keep directory placeholders
 !.gitkeep
 
