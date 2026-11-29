@@ -25,13 +25,23 @@ na revisão de 15/11 documentam a configuração histórica.
 O manifesto tem status `gallery_proxy_pending_review`. Os fechamentos
 passaram pela reclassificação pelo exterior e pela triagem geométrica
 numérica. A fidelidade às paredes medidas, sobretudo onde houve
-intervenção sintética, ainda depende de revisão. A primeira execução
-servirá para registrar a evolução do piloto. Use Markov para selecionar
-o checkpoint e preserve as cavernas de teste para a avaliação do
-checkpoint congelado. Para comparar visualmente passos sucessivos,
+intervenção sintética, ainda depende de revisão. Use Markov para selecionar
+o checkpoint e avalie os pesos congelados nas cavernas de teste.
+Para comparar visualmente passos sucessivos,
 gere as mesmas sementes latentes com o mesmo limiar em cada passo e
 registre a configuração, o manifesto e o hardware de cada execução.
 [Reparos e seleção das referências](auditoria/gan/historico-voxelizacao.md#vallorbe-e-novo-fold-cárstico)
+
+Em 27/11, ocupação e SDF concluíram os 5.000 passos com a semente de
+treino 17. Markov selecionou os passos 4.500 e 2.250, respectivamente.
+Das 259 saídas por variante, 103 de ocupação e 83 de SDF apresentaram
+um único componente de ar. As duas ficaram abaixo da fração de ar de
+todos os recortes de Rupt du Puits e Vallorbe. A próxima rodada repete
+as duas variantes com as sementes de treino 29 e 43, preservando os
+critérios para comparação. O escore no teste foi 1,488 para o controle
+de cópia, 1,776 para ocupação e 2,101 para SDF. A conectividade explica a
+maior parte da vantagem do controle. [Avaliação dos NPZs](relatorios/gan-piloto-holdout-carste.md) ·
+[Decomposição do escore e plano estatístico](relatorios/guia-intuitivo-gan-piloto.md)
 
 Com os NPZ locais e PyTorch no ambiente, verifique o carregamento antes
 de iniciar um treino de ocupação:
@@ -46,6 +56,16 @@ PYTHONPATH=src python -m cavegen.training.train_gan \
 Os caminhos do novo manifesto são relativos a `data/processed`. O CLI
 usa `configs/gan/occupancy64.json` por padrão e exige `--train` para
 atualizar os pesos.
+
+Cada recorte vira uma amostra `1×64×64×64` e o gerador entrega um
+trecho por semente. O preflight verifica se as partições usam a mesma
+escala física e os checkpoints de galeria preservam essa escala.
+Para obter um volume maior, informe o layout dos trechos gerados à
+ferramenta de montagem. Ela aceita uma união conectada por faces e
+preserva o ar dos trechos. A topologia global é dada pelo layout;
+a GAN do piloto aprende a distribuição geométrica dos recortes.
+[Montagem de galerias](../src/cavegen/tools/README.md#montagem-de-galerias) ·
+[Preparação do pacote Colab](../notebooks/colab/README.md)
 
 ## Revisão executável de 15/11/2026 — GAN de referências voxelizadas
 
@@ -179,7 +199,8 @@ só escolhe uma amostra de ruído, não uma nova nuvem de referência. O loader
 não acrescenta seeds ou rotações aos grupos independentes.
 
 - Seeds de treino propostas: **17, 29, 43**, em execuções/pastas separadas.
-  São repetições futuras, ainda não executadas.
+  No fold cárstico, a semente 17 foi executada nas duas representações.
+  As repetições 29 e 43 estão planejadas.
 - Validação de checkpoint: **1.000.000 a 1.000.015**, fixas desde o início.
 - Teste inicial: **0 a 255**, mais **65.535, 4.294.967.295 e 2⁶³−1**: 259
   amostras por checkpoint/fold/seed de treino, sem escolher só boas saídas.
@@ -354,7 +375,7 @@ confiança entre cavernas. Com quatro fontes, os resultados serão descritivos.
 | `generators/gan_3d.py` | Inferência de checkpoint para `Volume3D`, com seed, hash, backend e proveniência |
 | `training/gan_evaluation.py` e `evaluate_gan.py` | Métricas, controles, avaliação em seeds arbitrárias e exportação de campo/NPZ |
 | `training/prepare_colab.py` | ZIP privado com código, configurações e voxels pequenos, manifesto verificável |
-| [Notebook Colab](../notebooks/colab/01_gan_reference_volumes.ipynb) | Instalação mínima, upload, Drive opcional, inspeção, preflight e execução explícita |
+| [Template Colab](../notebooks/colab/template_01_gan_reference_volumes.ipynb) | Instalação mínima, upload, Drive opcional, inspeção, preflight e execução explícita |
 
 Checkpoints `latest.pt` e `best.pt` contêm redes, Adam, passo, configuração,
 estado RNG torch CPU/CUDA, melhor score, tempo acumulado, hash do código,
@@ -372,8 +393,12 @@ checkpoint completo, potencialmente repetindo trabalho desde a validação
 anterior. Logs `losses.jsonl`, `validation.jsonl` e `resume_sessions.jsonl`
 preservam os eventos. Pastas de experimento/avaliação existentes não são
 sobrescritas silenciosamente. A queda abrupta de VM só preserva arquivos já
-gravados; usar Drive para persistência. O notebook não executa treino nem
-avaliação automaticamente (`RUN_TRAINING=False`, `RUN_EVALUATION=False`).
+gravados. O template mantém treino e avaliação desativados
+(`RUN_TRAINING=False`, `RUN_EVALUATION=False`).
+
+Os comandos abaixo pertencem à auditoria histórica de grades globais.
+Para o piloto cárstico, use os passos da seção inicial e os notebooks
+específicos de cada variante. [Instruções do Colab](../notebooks/colab/README.md)
 
 ```powershell
 $env:PYTHONPATH='src'
@@ -381,16 +406,15 @@ $env:PYTHONPATH='src'
 .\.venv-gan\Scripts\python.exe -m cavegen.training.reference_data
 .\.venv-gan\Scripts\python.exe -m cavegen.training.plot_reference_audit
 .\.venv-gan\Scripts\python.exe -m cavegen.training.prepare_colab
-# Preflight: deve rejeitar os interiores atuais.
+# Preflight das grades globais auditadas.
 .\.venv-gan\Scripts\python.exe -m cavegen.training.train_gan
 ```
 
 No Colab, enviar `data/processed/gan_colab_bundle.zip` pela célula do notebook.
 Os dados são ignorados pelo Git, por isso clonar só o repositório não recupera
 os NPZ. O pacote dispensa as nuvens de vários GB e dependências clássicas
-pesadas. Abrir o notebook com GPU não inicia otimização. Após futura correção
-dos dados, o notebook já contém o caminho completo de treino, retomada,
-seleção e teste. Ver [instruções do Colab](../notebooks/colab/README.md).
+pesadas. O template oferece treino, retomada, seleção e teste sob controle
+das flags de execução.
 
 ### 8. Verificação e pendências
 
