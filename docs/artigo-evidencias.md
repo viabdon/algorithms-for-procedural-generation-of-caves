@@ -54,7 +54,7 @@ Situação de cada item: **pronto** (implementado, com teste ou registro),
 | GA do CA guiado | pronto; alvo com acréscimo em aberto | [README do GA](../src/cavegen/generators/cellular_automata/genetico/README.md) |
 | GAN (ocupação e SDF) | piloto de uma semente de treino | branch `feat/neural-models` (Pablo) |
 | PCGRL, PCGARL | **falta** | [roadmap](roadmap.md) |
-| Linha central por RW guiado pelo grafo (apoio aos recortes) | exploratório, 2 junções | branch `r-walk-center-line` |
+| Linha central por RW guiado pelo grafo, solução do Felipe para os recortes | exploratório, 2 junções; a necessidade e o uso serão documentados pelo Pablo | branch `r-walk-center-line` |
 
 ### Resultados que já contam uma história
 
@@ -100,7 +100,8 @@ Situação de cada item: **pronto** (implementado, com teste ou registro),
 
 ## Registro pendente no diário
 
-O diário para no Dia 9 (12/11). Temas sem entrada, para o Felipe narrar: o GA do
-CA e o decalque (12–15/11); a revisão do alvo, várias cavernas e log × 2
-(19–22/11); os ajustes da bancada e dos plots (13–26/11); a linha central por
-random walk nas junções (27–28/11).
+O diário vai até o Dia 12 (log no peso, GA do CA e revisão da nota,
+registrados em 28/11). Temas sem entrada, para o Felipe narrar se quiser: os
+geodos como nós da rede (28/11) e os ajustes da bancada e dos plots
+(13–26/11). A linha central por random walk fica com a documentação do Pablo
+(decisão do Felipe, 28/11).
