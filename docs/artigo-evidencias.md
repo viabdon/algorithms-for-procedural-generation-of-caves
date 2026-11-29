@@ -64,7 +64,7 @@ Situação de cada item: **pronto** (implementado, com teste ou registro),
 | O CA sem guia tende a extremos: vazio único ou bolsões isolados | 83% das 588 combinações terminam cheias ou vazias | exploratório ([ensaios, 2](experiments/duvidas-2026-11-28/README.md#2-comportamento-das-células-vivas)) |
 | A classe da curva de vivas depende dos parâmetros, não da seed | 98,6% iguais em 3 seeds | exploratório |
 | SDF como peso confina o CA à forma guia | IoU máximo 0,49 (Elaphes), 0,41 (Knotlow), diagnóstico | exploratório |
-| Decalque: dar a escala do peso ao GA transforma o CA num limiar sobre o SDF | IoU entre seeds 0,92–0,96 | pronto como registro (`ga_001`, `ga_002`) |
+| Decalque: dar a escala do peso ao GA transforma o CA num limiar sobre o SDF. A escala como gene foi erro de comunicação, não uma variante planejada | IoU entre seeds 0,92–0,96 | pronto como registro (`ga_001`, `ga_002`) |
 | Com peso fixo, há CA guiado conectado, que cobre a forma e varia com a seed | (0,46; 11): 1 componente, cobre 91–94%, IoU 0,63–0,70, estável até o passo 40 | exploratório ([ensaios, 4](experiments/duvidas-2026-11-28/README.md#4-os-campeões-formam-caverna)) |
 | Com dois genes, o GA não supera o sorteio com o mesmo número de pedidos; a grade completa tem 620 pontos | 400 pedidos: ótimo achado em 23% (GA) e 45% (sorteio) | exploratório ([ensaios, 3](experiments/duvidas-2026-11-28/README.md#3-busca-exaustiva-ga-e-busca-aleatória)) |
 | Túnel mais grosso no RW conecta o CA guiado | 6,4 → 1,3 componentes (raio 1,5/s 12 → raio 3/s 13) | exploratório ([ensaios, 1](experiments/duvidas-2026-11-28/README.md#1-túnel-mais-grosso-no-random-walk-procedural)) |
