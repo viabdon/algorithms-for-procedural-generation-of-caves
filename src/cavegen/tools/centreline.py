@@ -32,7 +32,8 @@ class ExtractionSettings:
                 raise ValueError(f"centreline_extraction.{key} deve ser um inteiro ≥ {minimum}.")
 
 
-def _first_per_cell(xyz: np.ndarray, spacing: float) -> np.ndarray:
+def first_point_per_cell(xyz: np.ndarray, spacing: float) -> np.ndarray:
+    """Keep the first input point from each occupied cell on a fixed grid."""
     _, first = np.unique(np.floor(xyz / spacing), axis=0, return_index=True)
     return xyz[np.sort(first)]
 
@@ -51,10 +52,10 @@ def _sample(batches: Iterable[np.ndarray], settings: ExtractionSettings):
         if anchor is None:
             anchor = batch[0].copy()
         total += len(batch)
-        sample = _first_per_cell(np.concatenate((sample, batch - anchor)), spacing)
+        sample = first_point_per_cell(np.concatenate((sample, batch - anchor)), spacing)
         while len(sample) > settings.max_samples:
             spacing *= 2
-            sample = _first_per_cell(sample, spacing)
+            sample = first_point_per_cell(sample, spacing)
     if len(sample) < 32:
         raise ValueError("A linha central requer pelo menos 32 representantes; reduza sample_spacing.")
     distances, _ = cKDTree(sample).query(sample, k=21)

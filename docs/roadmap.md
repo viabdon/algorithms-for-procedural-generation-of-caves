@@ -1,9 +1,12 @@
 # Roadmap do TCC
 
-**Atualizado em 06/11/2026.** A `feat/neural-models` incorporou a `main` até
-`a7dd1e7`. Felipe se aproxima do fim dos clássicos e passa à coleta de métricas
-e consolidação da tabela comparativa; Pablo inicia GAN, PCGRL e PCGARL em
-paralelo. As tarefas neurais estão detalhadas no [plano neural](plano-redes-neurais.md).
+**Atualizado em 28/11/2026.** O piloto da GAN a 16 cm usa o fold
+`holdout_carste`, com 29 recortes de treino, oito de validação e 15 de
+teste. Ocupação e SDF concluíram a rodada da semente 17 em Colab. O
+próximo marco é repetir com as sementes de treino 29 e 43 e avaliar
+quase cópias e cobertura de formas. A avaliação de Indian Tunnel fica
+separada. [Linha do tempo](relatorios/linha-do-tempo-do-tcc.md) ·
+[Plano de avaliação](relatorios/guia-intuitivo-gan-piloto.md#plano-de-avaliação)
 
 A decisão de retorno ao pipeline de volumes gerados permanece vigente: não há
 interior real validado do Elaphes, logo SDF real e IoU volumétrica contra o
@@ -32,8 +35,14 @@ registram os limites e os experimentos preservados.
   testes do menu e dos registros são os afetados. Felipe conduz a correção.
 - [ ] Substituir a referência obsoleta do peso 002 do CA ao SDF removido com
   `random_walk_temp/`, se essa extensão voltar ao escopo.
-- [ ] Gerar e avaliar GAN, PCGRL e PCGARL: os dois primeiros só têm interfaces
-  e rotinas de treino placeholder; o terceiro ainda não foi implementado.
+- [x] Preparar a infraestrutura GAN: auditoria, folds por caverna, variantes
+  ocupação/SDF, treino/checkpoints, inferência, avaliação e notebook Colab.
+- [x] Substituir, no piloto da GAN, as grades globais por recortes de
+  galerias com escala física de 16 cm. O manifesto ativo registra os 52
+  candidatos aprovados na triagem. [Auditoria](auditoria/gan/README.md#manifesto-ativo-de-galerias-a-16-cm)
+- [x] Treinar e avaliar ocupação e SDF no piloto cárstico com a semente
+  de treino 17 e 259 saídas por variante. [Resultados do piloto](relatorios/gan-piloto-holdout-carste.md)
+- [ ] Preparar o primeiro ensaio de PCGRL. PCGARL aguarda definição.
 
 ## Frente de Felipe — clássicos, métricas e tabela
 
@@ -55,17 +64,42 @@ registram os limites e os experimentos preservados.
   distintas como se medissem o mesmo ambiente.
 - [ ] Se houver ajuste evolutivo, definir espaços, aptidão, orçamento e sementes
   reservadas; comparar com busca simples e relatar custo de busca separado.
+- [ ] Implementar e avaliar a proposta de linha central por Random Walk de
+  Felipe. Começar com um recorte em falha e depois comparar o eixo atual
+  com o candidato no lote de junções. O trabalho consta como proposta na
+  branch `r-walk-center-line`. [Plano da comparação](planejamento-recortes-voxelizacao.md#proposta-de-linha-central-por-random-walk)
 
 ## Frente de Pablo — modelos neurais
 
+- [ ] Adicionar **Visualizar resultados da GAN** ao menu. Selecionar uma
+  execução exportada e uma semente, mostrar os metadados e as métricas
+  de `evaluation.json` e abrir a máscara `seed_N.npz` em Plotly.
+  Reutilizar o visualizador de volumes e manter a inspeção independente
+  do treino e da inferência.
+- [ ] Na outra máquina, executar o primeiro ensaio de montagem com
+  máscaras das GANs e registrar o plano e a conectividade da união.
+  [Procedimento de montagem](../src/cavegen/tools/README.md#montagem-de-galerias)
+- [x] Ampliar a busca de cortes de Archamps e aplicar as rotinas em
+  outros levantamentos. Registrar os fechamentos, as intervenções por
+  recorte e as falhas remanescentes. [Histórico](auditoria/gan/historico-voxelizacao.md)
+- [x] Executar o preflight de `holdout_carste` e registrar os checkpoints
+  das duas variantes, escolhidos em Markov Spodmol. [Auditoria da semente 17](auditoria/gan/holdout_carste/piloto-semente-17.json)
+- [ ] Repetir ocupação e SDF com sementes 29 e 43 e executar os
+  diagnósticos de quase cópias, diversidade e cobertura. Reservar novas
+  cavernas para avaliar generalização.
 - [ ] Definir estado, ações, transições, recompensa, término e orçamento do
   PCGRL; validar ambiente pequeno e política aleatória antes do treinamento.
-- [ ] Auditar dados de GAN, origem, independência e divisão por fonte, limites
-  de memória, resolução e pós-processamento antes de interpretar resultados.
+- [x] Auditar os dados atuais de GAN e definir folds por caverna, registrando
+  origem, hashes, resolução e limitações. Isso não aprovou os interiores.
+- [x] Implementar o piloto com origem local, seleção em lotes, tampas e
+  diagnóstico por janelas. Registrar reparos em máscara própria e distinguir
+  um fechamento verificado de um recorte que continua vazando.
+- [ ] Revisar a geometria das tampas auxiliares e medir a VRAM do
+  primeiro passo completo no ambiente usado pelo piloto.
 - [ ] Confirmar o significado de PCGARL e definir gerador, adversário, objetivo,
   avaliação de alcançabilidade e custo antes de implementá-lo.
-- [ ] Produzir volumes sob o contrato comum, registrar checkpoints e avaliar
-  amostras reservadas com a mesma interface estrutural e condições explícitas.
+- [ ] Comparar os clássicos e as GANs sob o contrato comum, explicitando
+  condições, procedência das guias, sementes e hardware.
 - [ ] Acordar com Felipe como registrar seeds de treino/geração, dataset,
   checkpoint, backend e métricas, sem preencher metadados desconhecidos com zero.
 
