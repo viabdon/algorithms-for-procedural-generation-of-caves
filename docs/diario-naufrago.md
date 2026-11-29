@@ -125,6 +125,7 @@ diário sem quebrar o padrão.
 | [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) | O algoritmo genético: do que mexia no peso ao que só ajusta o CA | Cellular Automata 3D | Algoritmo genético pra achar os parâmetros do CA guiado, pontuado num SDF deslocado 3 voxels; a primeira versão mexia no peso, a segunda só nos parâmetros, e a chance inicial passou a andar de 0,02 em 0,02. Com poucos parâmetros o sorteio chega perto; a aposta é que o algoritmo genético ainda pode melhorar |
 | [Dia 12](#dia-12--consertando-a-nota-o-alvo-uma-segunda-caverna-e-a-escala-2) | Consertando a nota: o alvo, uma segunda caverna e a escala 2 | Cellular Automata 3D | Alvo igual ao peso gerou cavernas estreitas; entraram o Indian Tunnel e a escala 2, e saiu a parada antecipada; o acréscimo no alvo segue em aberto |
 | [Dia 13](#dia-13--geodos-um-autômato-celular-100-procedural) | Geodos: um autômato celular 100% procedural | Cellular Automata 3D, Random Walk 3D | Os geodos do CA viram nós ligados por túneis retos e um segundo CA guiado pelo SDF deles monta a caverna, sem nenhuma caverna externa; em quatro rodadas, a preferida ainda se parte quando os túneis são longos |
+| [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) | Respondendo as dúvidas em aberto | Geral | Respostas às dúvidas dos Dias 1 a 9: o SDF como chave pra enviesar o CA, os dois caminhos até uma caverna e o que o Random Walk procedural não alcançou |
 
 ## Dúvidas em aberto
 
@@ -137,24 +138,21 @@ a resposta ficou registrada.
 
 | Dúvida | Levantada em |
 |---|---|
-| "Será que o algoritmo consegue alcançar a melhor eficiência?" | [Dia 1](#dia-1--primeiro-contato-com-o-cellular-automata-vizinhanças-e-sensibilidade) |
-| "Será que fazer testes com cálculos matemáticos mais sofisticados ajudaria a melhorar o resultado?" | [Dia 1](#dia-1--primeiro-contato-com-o-cellular-automata-vizinhanças-e-sensibilidade) |
 | "Dá pra descobrir padrões de carregamento de seed dentro da parametrização do CA, agrupar esses padrões, e será que certos grupos dão resultados visuais melhores que outros?" | [Dia 2](#dia-2--visualizando-resultados-padrões-de-decaimento-e-a-explosão-combinatória-de-parâmetros) |
-| "Como transformar essas estruturas (o grande vazio contínuo ou os bolsões de ar isolados) em algo que realmente pareça uma caverna, com espaços conectados e navegáveis?" | [Dia 3](#dia-3--dois-extremos-estruturais-vazio-contínuo-e-bolsões-de-ar-isolados) |
-| "Usar Random Walk (ou L-System) como conector dos bolsões de ar do CA entrega resultados melhores do que rodar o Random Walk sozinho?" | [Dia 4](#dia-4--hipótese-usar-random-walk-ou-l-system-como-conector-dos-bolsões-de-ar-do-ca) |
-| "Dá pra classificar os comportamentos de crescimento/decaimento de células vivas a partir de parâmetros específicos do autômato?" | [Dia 5](#dia-5--convolução-acelera-o-autômato-e-o-plot-de-trajetória-não-revela-um-padrão-claro) |
-| "Qual algoritmo otimiza o cálculo de distâncias em 3D?" | [Dia 6](#dia-6--pesquisando-sdf-da-superfície-para-a-matriz-voxelizada) |
-| "Em que casos o flood fill não funciona, e como corrigir quando ele vazar?" | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) |
 | "Quanto do vazio 'quase fechado' (26 → 48 → 64) é falha real e quanto é dobra da parede?" | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) |
-| "A mediatriz entra de fato como otimização no cálculo do SDF?" | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) |
-| "Um CA guiado pelo SDF de uma caverna de Random Walk chega tão perto de uma caverna real quanto o guiado pelo Elaphes?" | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) |
-| "Que sensibilidade (ou escala do peso) equilibra seguir o guia sem copiá-lo?" | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) |
-| "Um túnel mais grosso no Random Walk procedural deixa o CA guiado por ele conectado?" | [Dia 9](#dia-9--ca-guiado-pelo-sdf-de-um-random-walk-100-procedural) |
 
 ### Respondidas
 
 | Dúvida | Levantada em | Respondida em |
 |---|---|---|
+| "Será que o algoritmo consegue alcançar a melhor eficiência?" | Dia 1 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — sim: o SDF permite enviesar o CA |
+| "Como transformar essas estruturas (o grande vazio contínuo ou os bolsões de ar isolados) em algo que realmente pareça uma caverna, com espaços conectados e navegáveis?" | Dia 3 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — de dois jeitos, com SDF de cavernas reais e de forma 100% procedural com geodos |
+| "Usar Random Walk (ou L-System) como conector dos bolsões de ar do CA entrega resultados melhores do que rodar o Random Walk sozinho?" | Dia 4 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — o Random Walk funcionou como peso (guia) do CA; não houve comparação medida com ele sozinho |
+| "Qual algoritmo otimiza o cálculo de distâncias em 3D?" | Dia 6 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — o projeto usa a EDT exata do SciPy; os dois artigos de base propõem outras otimizações |
+| "Em que casos o flood fill não funciona, e como corrigir quando ele vazar?" | Dia 7 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — vaza quando a parede tem buracos; o Pablo localiza o vazamento por trechos e fecha os pontos |
+| "Um CA guiado pelo SDF de uma caverna de Random Walk chega tão perto de uma caverna real quanto o guiado pelo Elaphes?" | Dia 8 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — não com o Random Walk procedural; o que chegou perto foi o resultado 004 do CA com geodos |
+| "Que sensibilidade (ou escala do peso) equilibra seguir o guia sem copiá-lo?" | Dia 8 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — a escala 2 do logaritmo deu o equilíbrio, confirmado visualmente |
+| "Um túnel mais grosso no Random Walk procedural deixa o CA guiado por ele conectado?" | Dia 9 | [Dia 14](#dia-14--respondendo-as-dúvidas-em-aberto) — é o esperado, e um ensaio exploratório mostrou menos pedaços, sem garantir um só |
 | "Que técnica dá pra usar pra identificar os bolsões de ar como nós dentro de uma matriz 3D?" | Dia 4 | [Dia 13](#dia-13--geodos-um-autômato-celular-100-procedural) — cada componente conectado por faces é um geodo, e o nó é o voxel de maior SDF dele |
 | "Como escolher os melhores resultados entre as ~1620 combinações de parâmetros sem visualizar todas manualmente?" | Dia 2 | [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) — no CA guiado por SDF, com um algoritmo genético que pontua cada combinação e busca as melhores sem testar todas |
 | "Dá pra fazer outras plotagens auxiliares pra acompanhar o crescimento/decaimento das células vivas ao longo das iterações?" | Dia 2 | [Dia 5](#dia-5--convolução-acelera-o-autômato-e-o-plot-de-trajetória-não-revela-um-padrão-claro) — sim, implementado: gráfico de linha ao lado do 3D |
@@ -255,9 +253,6 @@ melhores hiperparâmetros.
 ### Tipo C — Dúvidas em aberto
 
 > "Será que o algoritmo consegue alcançar a melhor eficiência?"
-
-> "Será que fazer testes com cálculos matemáticos mais sofisticados ajudaria a
-> melhorar o resultado?"
 
 ---
 
@@ -467,14 +462,7 @@ Com esse gráfico, consegui enfim visualizar os diferentes comportamentos de
 quantidade de células vivas que já tinha notado manualmente no Dia 2
 (decaimento simples, decaimento seguido de crescimento, decaimento suave) —
 mas não consegui achar um padrão que explique quando cada comportamento
-aparece. Talvez seja possível classificar esses comportamentos a partir de
-parâmetros específicos do autômato, mas não tenho certeza de que isso
-realmente seria vantajoso (ver Tipo C).
-
-### Tipo C — Dúvidas em aberto
-
-> "Dá pra classificar os comportamentos de crescimento/decaimento de células
-> vivas a partir de parâmetros específicos do autômato?"
+aparece.
 
 ---
 
@@ -629,8 +617,6 @@ registrado como opção de otimização pra quando o SDF estiver implementado.
 
 > "Quanto do vazio 'quase fechado' (26 → 48 → 64) é falha real e quanto é
 > dobra da parede?"
-
-> "A mediatriz entra de fato como otimização no cálculo do SDF?"
 
 ---
 
@@ -1075,6 +1061,89 @@ extrair somente do CA, sem a ajuda de nenhum outro algoritmo de geração de
 caverna. Posso usar algumas ferramentas de apoio, mas não os algoritmos
 geradores, e ver como ele se comporta. Assim como o Random Walk cria a própria
 caverna, estou criando a nossa própria caverna só com o CA.
+
+---
+
+## Dia 14 — Respondendo as dúvidas em aberto
+
+**Algoritmo:** Geral
+**Commits relacionados:** nenhum; revisão das dúvidas dos dias anteriores
+
+### Tipo A — Narrativa
+
+Voltei nas dúvidas que tinham ficado em aberto.
+
+**Dá pra alcançar melhor eficiência?** (Dia 1) Sim, dá pra alcançar uma
+eficiência melhor, porque com o SDF a gente consegue enviesar o CA.
+
+**Dá pra descobrir padrões de seed e agrupar eles?** (Dia 2) Em princípio sim:
+com o algoritmo genético a gente carrega seeds parecidas, com a mesma quantidade
+de gerações, e ele deu bons resultados. Essa dúvida continua em aberto.
+
+**Como transformar o grande vazio ou os bolsões isolados em algo que pareça uma
+caverna?** (Dia 3) Fizemos duas coisas, e as duas mostram que dá. Uma é a geração
+100% procedural, com os geodos. A outra é baseada em cavernas reais, com o SDF.
+O SDF foi a chave pra conseguir fazer cavernas.
+
+**Random Walk como conector dá resultado?** (Dia 4) Conseguimos usar o Random
+Walk junto com o CA: fizemos alguns exemplos usando ele como peso, e funcionou
+muito bem. Gerou cavernas que funcionaram, inclusive a partir de cavernas usadas
+no TCC em que o nosso se baseia.
+
+**Que algoritmo otimiza o cálculo das distâncias?** (Dia 6) O flood fill ajuda
+antes da distância, separando o dentro do fora. Para a distância em si, há dois
+artigos de base na ferramenta do SDF, com técnicas de otimização (resumo abaixo).
+
+**Quando o flood fill não funciona?** (Dia 7) Quando a parede da caverna tem
+buracos: a água entra num lugar que devia ser interior e estraga o resultado.
+Não cheguei a implementar uma correção, mas o Pablo implementou: um algoritmo
+que secciona pedaços pequenos da caverna pra ver em que ponto o flood fill está
+vazando e fecha esses pontos, com correções bem localizadas, até deixar tudo
+fechado.
+
+**O CA guiado por um Random Walk chega perto de uma caverna real?** (Dia 8)
+Testei, e a caverna do Random Walk procedural, passada pelo CA com SDF, não ficou
+parecida com o Elaphes, por exemplo. Onde cheguei perto de algo parecido foi no
+resultado 004 do CA procedural com geodos. Quando o Random Walk se baseia em
+cavernas reais e gera o SDF, o CA consegue chegar, mas não era isso que este
+teste buscava: o ponto era o Random Walk procedural gerar uma caverna um pouco
+parecida com as que a gente já viu, e isso não conseguimos.
+
+**Que escala equilibra seguir o guia sem copiar?** (Dia 8) O logaritmo vezes 2
+deu ótimos resultados: não deixa os pontos negativos violentos demais nem brandos
+demais, então alcançou um equilíbrio. Confirmamos isso visualmente.
+
+**Um túnel mais grosso no Random Walk procedural conecta o CA?** (Dia 9) Não
+cheguei a testar, mas espero um resultado parecido com o do CA com geodos, em que
+um túnel um pouco mais grosso ficou bacana. É um resultado esperado pelo
+comportamento do SDF: com túnel mais grosso os caminhos saem mais conectados.
+Alguns túneis do Random Walk procedural, depois do SDF e do CA, ficaram
+desconexos, e um tubo mais grosso resolveria um pouco esse problema.
+
+**O que está registrado**
+
+- **Random Walk e CA:** nesses exemplos o Random Walk entrou como peso, guiando o
+  CA, e não como conector entre bolsões já gerados. Não há comparação medida com
+  o Random Walk sozinho; no Dia 9 fica a observação de que o CA dá assimetria aos
+  túneis.
+- **Distâncias:** o projeto usa o `distance_transform_edt` do SciPy, exato, que
+  resolve uma dimensão por vez (algoritmo de Maurer e outros, 2003). Os artigos
+  em `src/cavegen/tools/sdf/articles/` não foram implementados:
+  - Fuseiller e outros, *Enhancing distance transform computation by leveraging
+    the discrete nature of images* (2022): parte do método que calcula o envelope
+    inferior de parábolas, uma dimensão por vez, e troca parábolas vizinhas de
+    mesma altura por segmentos de reta, o que evita cálculos de interseção. O
+    resultado continua exato, com ganho médio de cerca de 20% sobre o método em
+    que se baseia. Vale para várias dimensões, mas foi medido em imagens 2D.
+  - Schouten e van den Broek, *Fast Exact Euclidean Distance (FEED)* (2014): em
+    vez de cada ponto procurar a borda mais próxima, cada ponto de borda
+    distribui a sua distância. Só os pontos de borda fazem isso, cada um numa
+    área reduzida, e as estratégias podem ser ajustadas ao tipo de imagem. O
+    artigo trata de 2D.
+- **Túnel mais grosso:** um ensaio exploratório de 28/11 testou, com 10 redes e
+  10 seeds. Em s = 13, o raio 3 deu em média 1,3 pedaço (72% das execuções num só);
+  com raio 1,5, foram 6,4 pedaços em s = 12, a melhor sensibilidade dele
+  ([registro](experiments/duvidas-2026-11-28/README.md#1-túnel-mais-grosso-no-random-walk-procedural)).
 
 ---
 
