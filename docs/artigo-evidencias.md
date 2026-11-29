@@ -51,6 +51,7 @@ Situação de cada item: **pronto** (implementado, com teste ou registro),
 | CA 3D (27 células, 4 bordas, peso opcional) | pronto | `generators/cellular_automata/`, diário, Dias 1–5 |
 | SDF por inundação e EDT exata, usado como peso | pronto como campo experimental | diário, Dias 6–8; [`tools/sdf`](../src/cavegen/tools/sdf/README.md) |
 | RW procedural como guia do CA | exploratório | [`tools/random_walk_points`](../src/cavegen/tools/random_walk_points/README.md), Dia 9 |
+| CA com geodos, 100% procedural, sem caverna externa. Túneis retos para medir o potencial do CA sem outro gerador; as regras que escolhem as ligações vêm do RW procedural | exploratório, fora da comparação; avaliação visual; regra padrão em aberto | [`tools/ca_geodes`](../src/cavegen/tools/ca_geodes/README.md), diário, Dia 13 |
 | GA do CA guiado | pronto; alvo com acréscimo em aberto | [README do GA](../src/cavegen/generators/cellular_automata/genetico/README.md) |
 | GAN (ocupação e SDF) | piloto de uma semente de treino | branch `feat/neural-models` (Pablo) |
 | PCGRL, PCGARL | **falta** | [roadmap](roadmap.md) |
@@ -100,8 +101,8 @@ Situação de cada item: **pronto** (implementado, com teste ou registro),
 
 ## Registro pendente no diário
 
-O diário vai até o Dia 12 (log no peso, GA do CA e revisão da nota,
-registrados em 28/11). Temas sem entrada, para o Felipe narrar se quiser: os
-geodos como nós da rede (28/11) e os ajustes da bancada e dos plots
-(13–26/11). A linha central por random walk fica com a documentação do Pablo
-(decisão do Felipe, 28/11).
+O diário vai até o Dia 13 (log no peso, GA do CA, revisão da nota e geodos,
+registrados em 28 e 29/11). Temas sem entrada, para o Felipe narrar se quiser:
+o veio central pesando a distância (12/11), o teste do peso só negativo (13/11)
+e os ajustes da bancada e dos plots (13–26/11). A linha central por random walk
+fica com a documentação do Pablo (decisão do Felipe, 28/11).
