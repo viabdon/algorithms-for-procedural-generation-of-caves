@@ -885,10 +885,12 @@ peso: a escala do logaritmo era um dos genes. Com isso o algoritmo genético
 acabava indicando pro CA pra onde ir, em vez de só determinar quais eram os
 melhores parâmetros dele. Ele aumentava muito o peso, até o positivo dominar, e
 acabava decorando a caverna (o decalque) em vez de testar coisas que de fato
-iam funcionar. Por isso tirei do algoritmo genético qualquer poder de mexer no
-peso. Na segunda versão ele passou a fazer o que eu queria: testar só o CA, sem
-mexer no peso nem em mais nada, ver se cada teste chega mais perto da nota ou
-não e fazer o crossover genético pra achar a melhor solução sem precisar testar
+iam funcionar. Isso não era pra acontecer: a escala devia ser sempre a mesma, e
+ele não podia ter mexido nela. Foi só um erro, e corrigi tirando do algoritmo
+genético qualquer poder de mexer no peso, porque isso nem devia existir. Na
+segunda versão ele passou a fazer o que eu queria: testar só o CA, sem mexer no
+peso nem em mais nada, ver se cada teste chega mais perto da nota ou não e
+fazer o crossover genético pra achar a melhor solução sem precisar testar
 tudo.
 
 Também coloquei um passo de 0,02 na chance inicial. A matriz inicial (a seed) é
