@@ -123,6 +123,7 @@ diário sem quebrar o padrão.
 | [Dia 9](#dia-9--ca-guiado-pelo-sdf-de-um-random-walk-100-procedural) | CA guiado pelo SDF de um Random Walk 100% procedural | Random Walk 3D, Cellular Automata 3D | O fluxo em Python parte de waypoints já marcados, então um Random Walk modificado (`temp_rw/`), auxiliar do CA e sem substituir o do TCC base, sorteia pontos e os organiza por regras; o SDF dele enviesa o CA, que dá assimetria aos túneis e muda de textura com a seed. O túnel estreito (raio 1,5) deixa o peso fraco e a caverna se parte (4,6 pedaços contra 1,7 do Elaphes); próximo passo: engrossar o túnel |
 | [Dia 10](#dia-10--logaritmo-no-peso-o-lado-de-fora-deixa-de-ser-tão-violento) | Logaritmo no peso: o lado de fora deixa de ser tão violento | Cellular Automata 3D | O SDF cru pesava demais longe da caverna; `2 · sinal(d) · ln(1 + \|d\|)` mantém o externo negativo sem torná-lo quase impossível, e o `1 +` evita o infinito negativo na borda |
 | [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) | O algoritmo genético: do que mexia no peso ao que só ajusta o CA | Cellular Automata 3D | Algoritmo genético pra achar os parâmetros do CA guiado, pontuado num SDF deslocado 3 voxels; a primeira versão mexia no peso, a segunda só nos parâmetros, e a chance inicial passou a andar de 0,02 em 0,02. Com poucos parâmetros o sorteio chega perto; a aposta é que o algoritmo genético ainda pode melhorar |
+| [Dia 12](#dia-12--consertando-a-nota-o-alvo-uma-segunda-caverna-e-a-escala-2) | Consertando a nota: o alvo, uma segunda caverna e a escala 2 | Cellular Automata 3D | Alvo igual ao peso gerou cavernas estreitas; entraram o Indian Tunnel e a escala 2, e saiu a parada antecipada; o acréscimo no alvo segue em aberto |
 
 ## Dúvidas em aberto
 
@@ -945,6 +946,71 @@ melhor.
   com outro alvo, repetiram a comparação muitas vezes: com o mesmo número de
   candidatos o sorteio empata ou ganha; com número parecido de execuções do CA,
   o algoritmo genético leva uma vantagem pequena.
+
+---
+
+## Dia 12 — Consertando a nota: o alvo, uma segunda caverna e a escala 2
+
+**Algoritmo:** Cellular Automata 3D (algoritmo genético)
+**Commits relacionados:** `933f96d` (várias cavernas e alvo igual ao peso),
+`1334776` (fim do limite máximo de vazio), `369f8ac` (escala 2 e acréscimo no
+alvo)
+
+### Tipo A — Narrativa
+
+Quis testar como o algoritmo genético se comportava com o alvo sendo o próprio
+peso, sem o deslocamento. No fim ele acabou gerando cavernas muito estreitas,
+porque não podia sair muito do SDF, senão perdia muitos pontos. Não gostei
+dessa solução de tirar completamente o deslocamento, e deixei ele como uma
+coisa opcional pra gente testar.
+
+Também coloquei o Indian Tunnel na avaliação. Ele é outra caverna, e usando
+várias dá pra avaliar o algoritmo em contextos diferentes e ver se ele consegue
+alcançar bons resultados neles. Futuramente quero colocar outras cavernas
+também, pra ele ser testado nelas.
+
+Tirei a parada antecipada. Não lembro exatamente o motivo, mas existia um
+motivo plausível pra isso.
+
+Sobre a escala, eu tinha esquecido de colocar a escala 2: estava só o logaritmo
+normal, que não era o que eu queria. A escala 2 pesa mais que o logaritmo
+sozinho, mas continua bem mais sutil que o SDF cru, e com ela consigo
+resultados mais originais.
+
+**O que está registrado sobre essa revisão** (decisões de 22/11):
+
+- **Parada antecipada:** saiu porque o algoritmo genético é rápido e tem poucos
+  parâmetros, então economizar tempo não importava, e os candidatos ruins já são
+  eliminados pela nota ao longo das gerações. A parada por convergência também
+  saiu: ela repetia a nota do passo em que parava, mesmo com algumas células
+  ainda mudando, e sem ela o código ficou mais simples. O CA passou a rodar
+  sempre as 40 iterações.
+- **Alvo igual ao peso:** a região positiva no Elaphes caiu de 5.201 pra 292
+  voxels. A nota punia o vazio colado na forma tanto quanto premiava o interno,
+  e preferia um caminho apertado e quebrado a um contínuo um pouco mais largo.
+- **Várias cavernas:** o mesmo candidato roda em todas, e vale a média. Como
+  são as mesmas cavernas na busca e na conferência, isso mede robustez entre
+  elas, não generalização pra uma caverna nunca vista. As seeds de ajuste
+  passaram de 3 pra 5.
+- **Limite máximo de vazio:** saiu porque a própria nota já pune o excesso, e o
+  limite eliminava a maioria dos candidatos sem dar direção à busca. Num teste
+  curto, só 5 de 31 candidatos tinham nota com ele, contra 23 de 29 sem ele. O
+  limite mínimo ficou.
+- **Escala 2:** medido antes da troca, nas duas cavernas, a melhor nota média
+  foi −0,07 com o logaritmo sozinho e +0,55 com a escala 2.
+- **Acréscimo no alvo:** um valor fixo passou a ser somado ao alvo, depois do
+  logaritmo, pra borda valer pontos; o peso não leva essa soma. Primeiro foi 1,
+  depois 1,5, que também deixa levemente positiva a primeira camada de fora. O
+  valor continua em aberto. Notas de acréscimos diferentes não são comparáveis
+  entre si.
+
+### Tipo B — Perguntas & Respostas
+
+**P1:** Como você julgou que o acréscimo de 1,5 era melhor que o de 1, já que
+as notas dos dois não são comparáveis? O que viu nas cavernas geradas?
+**R1:** Foi vendo as próprias cavernas: com 1,5 elas saíram melhores, então
+decidi por ele. É um valor extremamente arbitrário, sem uma justificativa
+matemática que eu consiga provar. O critério foi a visualização mesmo.
 
 ---
 
