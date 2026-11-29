@@ -644,6 +644,17 @@ com `--recenter-axes` e salvou `resultados.json`,
 `comparacao_com_piloto.json` e a reprodução pelos NPZs em
 `data/processed/experiments/juncoes_auto/recentramento_pendentes_16cm/`.
 
+#### Proposta posterior de eixo guiado
+
+Em 27/11/2026, Felipe registrou um estimador de linha central por
+Random Walk guiado em três commits de documentação na branch
+`r-walk-center-line` (`bd9b61f`, `1fdbbc0` e `b68c189`). O diagnóstico
+do ramo 19 de Cascade e a falta de duas âncoras em 56 dos 183 ramos
+examinados motivaram a alternativa. As 62 avaliações acima são a linha
+de base para comparar o eixo proposto e seu efeito nas tampas no mesmo
+lote. As notas da branch descrevem o ensaio futuro. Os fechamentos
+registrados aqui são os do eixo anterior. [Protocolo da comparação](../../planejamento-recortes-voxelizacao.md#proposta-de-linha-central-por-random-walk)
+
 #### Meta de recortes para o piloto da GAN
 
 A meta para o fold `holdout_indian_tunnel` é reunir 50 recortes
@@ -1007,3 +1018,8 @@ partir de `data/processed`. O `ramo_002_001` de Indian
 Tunnel fica reservado em `avaliacao_externa_indian_tunnel.json`
 para uma avaliação separada no domínio de tubo de lava.
 [Inventário completo e comando de verificação do novo fold](../../relatorios/inventario-gan-holdout-carste.md)
+
+O fold cárstico foi usado no piloto em Colab com duas variantes e uma
+semente de treino por variante. Os resultados de geração, os controles
+e a avaliação estatística futura constam do [relatório do piloto](../../relatorios/gan-piloto-holdout-carste.md)
+e do [guia de avaliação](../../relatorios/guia-intuitivo-gan-piloto.md).
