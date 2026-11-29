@@ -124,6 +124,7 @@ diário sem quebrar o padrão.
 | [Dia 10](#dia-10--logaritmo-no-peso-o-lado-de-fora-deixa-de-ser-tão-violento) | Logaritmo no peso: o lado de fora deixa de ser tão violento | Cellular Automata 3D | O SDF cru pesava demais longe da caverna; `2 · sinal(d) · ln(1 + \|d\|)` mantém o externo negativo sem torná-lo quase impossível, e o `1 +` evita o infinito negativo na borda |
 | [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) | O algoritmo genético: do que mexia no peso ao que só ajusta o CA | Cellular Automata 3D | Algoritmo genético pra achar os parâmetros do CA guiado, pontuado num SDF deslocado 3 voxels; a primeira versão mexia no peso, a segunda só nos parâmetros, e a chance inicial passou a andar de 0,02 em 0,02. Com poucos parâmetros o sorteio chega perto; a aposta é que o algoritmo genético ainda pode melhorar |
 | [Dia 12](#dia-12--consertando-a-nota-o-alvo-uma-segunda-caverna-e-a-escala-2) | Consertando a nota: o alvo, uma segunda caverna e a escala 2 | Cellular Automata 3D | Alvo igual ao peso gerou cavernas estreitas; entraram o Indian Tunnel e a escala 2, e saiu a parada antecipada; o acréscimo no alvo segue em aberto |
+| [Dia 13](#dia-13--geodos-um-autômato-celular-100-procedural) | Geodos: um autômato celular 100% procedural | Cellular Automata 3D, Random Walk 3D | Os geodos do CA viram nós ligados por túneis retos e um segundo CA guiado pelo SDF deles monta a caverna, sem nenhuma caverna externa; em quatro rodadas, a preferida ainda se parte quando os túneis são longos |
 
 ## Dúvidas em aberto
 
@@ -141,7 +142,6 @@ a resposta ficou registrada.
 | "Dá pra descobrir padrões de carregamento de seed dentro da parametrização do CA, agrupar esses padrões, e será que certos grupos dão resultados visuais melhores que outros?" | [Dia 2](#dia-2--visualizando-resultados-padrões-de-decaimento-e-a-explosão-combinatória-de-parâmetros) |
 | "Como transformar essas estruturas (o grande vazio contínuo ou os bolsões de ar isolados) em algo que realmente pareça uma caverna, com espaços conectados e navegáveis?" | [Dia 3](#dia-3--dois-extremos-estruturais-vazio-contínuo-e-bolsões-de-ar-isolados) |
 | "Usar Random Walk (ou L-System) como conector dos bolsões de ar do CA entrega resultados melhores do que rodar o Random Walk sozinho?" | [Dia 4](#dia-4--hipótese-usar-random-walk-ou-l-system-como-conector-dos-bolsões-de-ar-do-ca) |
-| "Que técnica dá pra usar pra identificar os bolsões de ar como nós dentro de uma matriz 3D?" | [Dia 4](#dia-4--hipótese-usar-random-walk-ou-l-system-como-conector-dos-bolsões-de-ar-do-ca) |
 | "Dá pra classificar os comportamentos de crescimento/decaimento de células vivas a partir de parâmetros específicos do autômato?" | [Dia 5](#dia-5--convolução-acelera-o-autômato-e-o-plot-de-trajetória-não-revela-um-padrão-claro) |
 | "Qual algoritmo otimiza o cálculo de distâncias em 3D?" | [Dia 6](#dia-6--pesquisando-sdf-da-superfície-para-a-matriz-voxelizada) |
 | "Em que casos o flood fill não funciona, e como corrigir quando ele vazar?" | [Dia 7](#dia-7--flood-fill-pra-separar-dentro-e-fora-e-a-mediatriz-como-atalho-pra-distância-euclidiana) |
@@ -155,6 +155,7 @@ a resposta ficou registrada.
 
 | Dúvida | Levantada em | Respondida em |
 |---|---|---|
+| "Que técnica dá pra usar pra identificar os bolsões de ar como nós dentro de uma matriz 3D?" | Dia 4 | [Dia 13](#dia-13--geodos-um-autômato-celular-100-procedural) — cada componente conectado por faces é um geodo, e o nó é o voxel de maior SDF dele |
 | "Como escolher os melhores resultados entre as ~1620 combinações de parâmetros sem visualizar todas manualmente?" | Dia 2 | [Dia 11](#dia-11--o-algoritmo-genético-do-que-mexia-no-peso-ao-que-só-ajusta-o-ca) — no CA guiado por SDF, com um algoritmo genético que pontua cada combinação e busca as melhores sem testar todas |
 | "Dá pra fazer outras plotagens auxiliares pra acompanhar o crescimento/decaimento das células vivas ao longo das iterações?" | Dia 2 | [Dia 5](#dia-5--convolução-acelera-o-autômato-e-o-plot-de-trajetória-não-revela-um-padrão-claro) — sim, implementado: gráfico de linha ao lado do 3D |
 | "Dá pra aplicar SDF direto numa matriz voxelizada em vez de numa malha?" | Dia 6 | [Dia 8](#dia-8--ca-guiado-pelo-sdf-do-elaphes-segue-o-contorno-sem-copiar-a-caverna) — sim: inundação separa borda e interno, e a EDT exata do scipy dá a distância até a borda voxelizada |
@@ -1013,6 +1014,67 @@ as notas dos dois não são comparáveis? O que viu nas cavernas geradas?
 **R1:** Foi vendo as próprias cavernas: com 1,5 elas saíram melhores, então
 decidi por ele. É um valor extremamente arbitrário, sem uma justificativa
 matemática que eu consiga provar. O critério foi a visualização mesmo.
+
+---
+
+## Dia 13 — Geodos: um autômato celular 100% procedural
+
+**Algoritmo:** Cellular Automata 3D (com as regras de rede do Random Walk
+procedural)
+**Commits relacionados:** `0b266cd` (ferramenta `ca_geodes`), `a334a2a` (SDF
+desacoplado do Random Walk procedural)
+
+### Tipo A — Narrativa
+
+O objetivo principal era ter um autômato celular 100% procedural, sem depender
+de nenhuma caverna externa pra enviesar ele. Criei então essa ferramenta, que,
+como o Random Walk procedural, tenta seguir os padrões e chegar numa caverna sem
+interferência humana.
+
+**Como funciona.** Com certas combinações de sensibilidade e iterações, o CA
+gera geodos: regiões de vazio desconectadas entre si. Uso cada geodo como um nó
+da rede de veios, no lugar dos pontos sorteados. Como um geodo é um aglomerado
+de voxels e não um ponto, ele vira um nó só, no centro (o voxel de maior SDF).
+Os nós são ligados pelas mesmas regras do Random Walk procedural, com um veio
+central que desce e os veios soltos ligados a ele, só que cada ligação é um
+túnel reto, que afina do geodo maior pro menor. Depois calculo o SDF de geodos e
+túneis e rodo o CA de novo, guiado por ele. Não entra caverna real em nenhuma
+etapa.
+
+**O que gerei.** Foram quatro rodadas, e fui avaliando as figuras de cada uma. O
+primeiro CA usou sensibilidade 10, 12 iterações e borda zeros em todas.
+
+| rodada | o que mudou | o que achei |
+|---|---|---|
+| 1 (001 a 005) | túneis de raio 4 só no peso, 40 iterações; proporção inicial de 0,22 a 0,25 | 001 a 003 viraram um bloco, sem corredores; o 004 ficou muito bom, com alguns fragmentos soltos; o 005 deu um resultado bacana, mas inesperado |
+| 2 (prévias) | túneis da largura do geodo, escavados na matriz inicial do segundo CA | caminhos bons de verdade, mas túneis finos demais: pontas grossas ligadas por linhas finas |
+| 3 (006 a 011) | proporção 0,22, raio 2,5, túneis escavados, 12 iterações nos dois CAs | relativamente bons, alguns caminhos bons e outros com formatos meio estranhos |
+| 4 (012 a 019) | parâmetros do 004 em outras seeds | ótimos, muito parecidos com as cavernas pequenas que o projeto tem usado, menos 016 a 018, que saíram em duas cavernas separadas |
+
+**O que entendi.** A proporção inicial é o que mais pesa: com 0,25 são uns 110
+geodos, os túneis se sobrepõem e a caverna vira um bloco com cerca de 60% de
+vazio. Com 0,22 são uns 23. Na rodada 3 a rede se liga inteira em todas as
+seeds, com cerca de 4% a 6% de vazio, e os pedaços soltos são os geodos que
+ficaram fora da rede. Na rodada 4, 016 a 018 se partiram porque, com o túnel só
+no peso, o vazio entra pelas duas pontas e 40 iterações não bastam pros túneis
+longos se encontrarem no meio. Com 160 iterações o CA estabiliza e as metades se
+ligam, mas a caverna cresce pra 9% a 12% de vazio. Ou seja, o 004 foi em parte
+sorte.
+
+Ainda está em aberto qual regra fica como padrão: hoje é a da rodada 3, que
+sempre liga a rede, mas gostei mais da rodada 4. Os testes, as medições e as
+figuras de cada rodada estão no README da ferramenta
+(`src/cavegen/tools/ca_geodes/`).
+
+### Tipo B — Perguntas & Respostas
+
+**P1:** Por que ligar os geodos com túneis retos, em vez de usar a caminhada do
+Random Walk como no gerador procedural?
+**R1:** Com túneis retos dá pra ver qual é o melhor potencial que consigo
+extrair somente do CA, sem a ajuda de nenhum outro algoritmo de geração de
+caverna. Posso usar algumas ferramentas de apoio, mas não os algoritmos
+geradores, e ver como ele se comporta. Assim como o Random Walk cria a própria
+caverna, estou criando a nossa própria caverna só com o CA.
 
 ---
 
