@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from cavegen.generators.cellular_automata.pesos import (
+    importar_sdf,
     load_peso_info,
     load_peso_matrix,
 )
@@ -31,7 +32,6 @@ from cavegen.tools.random_walk_points.generator import (
     separar_componentes,
     target_mais_proximo,
 )
-from cavegen.tools.random_walk_points.peso import calcular_sdf, gerar_peso
 from cavegen.tools.random_walk_points.plot import ETAPAS, figura_progressao
 from cavegen.tools.random_walk_points.results import (
     load_result,
@@ -39,6 +39,7 @@ from cavegen.tools.random_walk_points.results import (
     result_path,
     run_and_save,
 )
+from cavegen.tools.sdf.sdf import gravar_campo, sdf_da_classificacao, sdf_da_superficie
 
 SEEDS = range(25)
 
@@ -219,12 +220,16 @@ class RedeTests(unittest.TestCase):
         self.assertEqual(rede.soltos, [])
 
 class PesoTests(unittest.TestCase):
+    """
+        A ferramenta grava só o volume; o peso do CA sai do sdf.py e do pesos do CA.
+        Antes era o peso.py daqui, que calculava o SDF da classificação gravada.
+    """
     def test_sdf_segue_o_contrato_de_sinal(self):
         vazio = np.zeros((11, 11, 11), dtype=bool)
         vazio[2:9, 2:9, 2:9] = True
         classificacao = classificar(vazio)
 
-        sdf = calcular_sdf(classificacao)
+        sdf, _, _ = sdf_da_superficie(vazio)
 
         np.testing.assert_array_equal(sdf == 0, classificacao == 1)
         np.testing.assert_array_equal(sdf > 0, classificacao == 2)
@@ -233,20 +238,22 @@ class PesoTests(unittest.TestCase):
         self.assertEqual(sdf[5, 5, 5], 3)
         self.assertAlmostEqual(float(sdf[0, 0, 0]), -np.sqrt(12), places=5)
 
-    def test_peso_sai_do_resultado_com_o_log_pedido(self):
+    def test_peso_pelo_sdf_py_e_o_mesmo_do_caminho_antigo(self):
         with tempfile.TemporaryDirectory() as pasta:
             pasta = Path(pasta)
-            run_and_save(3, directory=pasta)
-            destino = gerar_peso(1, 2.0, pasta, pasta / "npz", pasta / "pesos")
-            dados = load_result(1, pasta)
+            resultados = pasta / "random_walk_points" / "results"
+            destino = run_and_save(3, directory=resultados)
+            campo = gravar_campo(destino, escala_log=2.0, pasta=pasta / "npz")
+            importar_sdf(campo, pasta / "pesos")
+            dados = load_result(1, resultados)
             info = load_peso_info(1, pasta / "pesos")
             matriz = load_peso_matrix(1, pasta / "pesos")
 
-        self.assertEqual(destino.name, "peso_001.npz")
-        self.assertEqual(info["escala_log"], 2.0)
+        self.assertEqual(campo.name, "random_walk_points_result_001_sdf_log2.npz")
         self.assertEqual(info["shape"], (64, 64, 64))
-        sdf = calcular_sdf(dados["classificacao"])
-        np.testing.assert_array_equal(matriz, comprimir_log(sdf, 2.0))
+        # O caminho antigo: SDF da classificação gravada, comprimido com log x2.
+        antigo, _, _ = sdf_da_classificacao(dados["classificacao"])
+        np.testing.assert_array_equal(matriz, comprimir_log(antigo, 2.0))
 
 class GravacaoEFiguraTests(unittest.TestCase):
     def test_resultado_gravado_volta_igual(self):

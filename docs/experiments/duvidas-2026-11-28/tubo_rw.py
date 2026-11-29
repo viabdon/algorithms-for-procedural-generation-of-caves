@@ -10,7 +10,7 @@ from cavegen.generators.cellular_automata.pesos import load_peso_matrix
 from cavegen.generators.cellular_automata.seeds import generate_seed_matrix
 from cavegen.sdf.manipulacao import comprimir_log
 from cavegen.tools.random_walk_points.generator import escavar_rede, gerar_rede
-from cavegen.tools.random_walk_points.peso import calcular_sdf
+from cavegen.tools.sdf.sdf import sdf_da_classificacao
 from cavegen.generators.random_walk.voxelizacao import classificar
 
 RAIOS = (1.5, 2.0, 2.5, 3.0)
@@ -40,7 +40,8 @@ for rede_seed in REDES:
     for raio in RAIOS:
         vazio_guia, _ = escavar_rede(rede, 64, raio)
         guia = np.asarray(vazio_guia, dtype=bool)
-        sdf = calcular_sdf(classificar(guia))
+        # Era calcular_sdf, do peso.py da random_walk_points, que saiu em 28/11/2026.
+        sdf, _, _ = sdf_da_classificacao(classificar(guia))
         peso = comprimir_log(sdf.astype(np.float32), 2.0)
         _, k_guia = ndimage.label(guia)
         info[raio].append((int(guia.sum()), k_guia, float(peso.max())))
