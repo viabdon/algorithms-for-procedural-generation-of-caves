@@ -187,3 +187,30 @@ candidatos que não podem ser o mais próximo de nenhuma célula da linha. As
 fronteiras de um diagrama de Voronoi são mediatrizes: a ideia do Dia 7 é a base
 do método que o projeto já usa desde o Dia 8. O artigo original ainda precisa
 ser lido antes de ser citado.
+
+## 6. SDF cru, log × 1 e log × 2 como peso
+
+**Método.** [`escala_log.py`](escala_log.py): Elaphes (`peso_001`, o SDF cru,
+fora do Git), seeds 1 a 10, `p = 0,5`, borda `zeros`, 3 iterações. IoU e
+cobertura contra os voxels com SDF ≥ 0 da grade de parede. "Alcance" é a maior
+distância à borda da parede em que sobrou um voxel vazio.
+
+| s | Peso | Vazios | Componentes | Cobre | IoU | Alcance |
+|---|---|---|---|---|---|---|
+| 11 | cru | 4.454 | 1,2 | 0,99 | 0,24 | 5,0 |
+| 11 | log × 1 | 57.785 | 123,2 | 0,99 | 0,02 | 57,5 |
+| 11 | log × 2 | 5.472 | 16,8 | 0,99 | 0,19 | 15,9 |
+| 12 | cru | 2.689 | 1,3 | 0,94 | 0,37 | 4,1 |
+| 12 | log × 1 | 16.515 | 183,0 | 0,93 | 0,06 | 53,9 |
+| 12 | log × 2 | 2.375 | 6,4 | 0,89 | 0,39 | 8,9 |
+| 13 | cru | 1.356 | 2,6 | 0,72 | 0,47 | 3,1 |
+| 13 | log × 1 | 3.618 | 62,6 | 0,69 | 0,19 | 48,1 |
+| 13 | log × 2 | 980 | 4,7 | 0,63 | 0,49 | 4,3 |
+
+**Leitura.** A escala 2 é claramente melhor que a 1. Contra o SDF cru, estas
+medidas não mostram vantagem clara: a IoU é parecida em s = 12 e 13 e o log × 2
+se parte em mais componentes. Se o ganho do log × 2 sobre o cru for de detalhe
+ou textura, falta uma medida ou uma comparação visual que o mostre.
+
+**Limites.** Uma caverna, uma chance inicial e três sensibilidades; a IoU é
+diagnóstica, contra a grade de parede.
