@@ -8,9 +8,9 @@ Os dois relatórios saem do npz, e a tabela dos dois sai de uma função só
 (tabela_dos_melhores). Esta etapa também imprime o resumo da execução no
 terminal, então dá para rever uma execução antiga sem escrever código:
 
-    uv run python -m cavegen.generators.cellular_automata.genetico.resultados          # a última
-    uv run python -m cavegen.generators.cellular_automata.genetico.resultados ga_012
-    uv run python -m cavegen.generators.cellular_automata.genetico.resultados 12 --comparar 13
+    uv run --locked poe ga-resultados          # a última
+    uv run --locked poe ga-resultados ga_012
+    uv run --locked poe ga-resultados 12 --comparar 13
 
 --comparar põe a curva da melhor nota de outra execução (a busca aleatória de
 controle, por exemplo) na mesma figura.
@@ -214,7 +214,7 @@ def escala_das_notas(execucao: dict) -> str:
             "de 0 diria que uma caverna vai bem e a outra não.")
 COMO_TESTAR_NO_CA = (
     "Para testar uma linha no CA: importe o campo da caverna como peso "
-    "(`uv run python -m cavegen.generators.cellular_automata.pesos <campo em 2_campos/>`) e, no "
+    "(`uv run --locked poe importar-peso-ca <campo em 2_campos/>`) e, no "
     "menu do CA (`uv run poe menu-ca`), use a `chance_inicial`, a `sensibilidade`, as "
     "`iterações`, a borda `nearest` e esse peso no modo completo. O menu sorteia a matriz "
     "inicial sem seed fixa, então a caverna sai diferente das seeds de ajuste: a nota da tabela "

@@ -12,7 +12,7 @@
 
 ## Coleta e tabela comparativa
 
-- [ ] Corrigir a integração do CA, testar importação e execução de ponta a ponta.
+- [x] Restabelecer a CLI e o menu estrutural com o baseline histórico de 26 vizinhos.
 - [ ] Acordar com Pablo métricas estruturais, casos degenerados e a versão do
   esquema, usando `structural-v1` e sem assumir que o protocolo final já existe.
 - [ ] Registrar por execução algoritmo, variante, configuração, revisão, seed,
@@ -33,7 +33,7 @@ Em 02/11/2026 o gerador de Random Walk do pacote passou a ser o porte do projeto
 
 ## Base disponível
 
-- [x] CA básico produz matriz binária e histórico; falta adaptar a saída ao contrato `Volume3D` booleano em ZYX (`True = ar`).
+- [x] O CA dos menus experimentais produz matriz e histórico. O CA estrutural exporta `Volume3D` booleano em ZYX (`True = ar`).
 - [x] O benchmark inicial mede tempo de geração, pico de RSS, proporção de vazio, fração da maior componente e estatísticas da transformada de distância.
 - [x] Na branch `CA`, a contagem de vizinhos foi vetorizada por convolução 3D; testes comparam o resultado à versão em laço para bordas determinísticas. O modo de borda aleatório não é reproduzível bit a bit.
 - [x] Na branch `CA`, há seeds e resultados NPZ, menu de execução/visualização, pesos espaciais opcionais e teste de equivalência do CA sem peso com peso zero. O peso é somado à contagem de vizinhos antes do limiar em cada iteração.
@@ -42,14 +42,15 @@ Em 02/11/2026 o gerador de Random Walk do pacote passou a ser o porte do projeto
 
 ## Prioridade imediata — consolidar CA e Random Walk
 
-- [ ] Reparar a integração da branch com o benchmark, em versão própria do Felipe: `run_generation_benchmark.py`, `src/cavegen/menu.py` e os testes vieram da `main` usando `generate_cellular_automata`, `threshold_open_neighbors` e `keep_border_solid`, que o pacote do CA não tem. Até lá, `tests/test_menu.py` e `tests/test_experiment_records.py` falham na importação.
-- [ ] Depois da correção, executar um caso pequeno de ponta a ponta e conferir contrato `Volume3D`, formato NPZ, linha CSV e tempo medido antes de iniciar a coleta final.
+- [x] O benchmark e o menu estrutural reutilizam a contagem do CA, excluindo a célula central para preservar o baseline histórico.
+- [ ] Definir como a variante experimental do Felipe entra no protocolo comparativo final.
+- [x] Conferir a execução pequena dos dois geradores, com volumes `8³`, NPZ e linhas no CSV.
 - [x] Registrar a configuração inicial `baseline_32.yaml`: volume ZYX `32³`, sementes `0` a `4` e parâmetros dos dois geradores clássicos.
 - [x] Acordar `64³` em ZYX como grade das medições finais. `baseline_32.yaml` é configuração inicial, não o protocolo final.
 - [ ] Fixar com Pablo sementes, repetições de medição, orçamento de ajuste, hardware e versões. A escala física do voxel só será declarada se houver conversão conhecida.
 - [ ] Criar a configuração final do CA em `64³` ZYX, separada de `baseline_32.yaml`, com probabilidade inicial, sensibilidade, iterações e regra de borda registradas. Evitar a borda aleatória na comparação que exige reprodução bit a bit, ou controlar explicitamente seus sorteios.
 - [ ] Reexecutar o CA básico e, depois do ajuste, o CA com parâmetros escolhidos; conferir arquivos NPZ e linhas CSV, registrar configuração e variação entre sementes.
-- [x] Escolher a variante do Random Walk e integrá-la ao contrato público `Volume3D`: a ponderada por waypoints do projeto base. O benchmark e `python -m cavegen` já passam `caverna` e `raio_voxels`, mas só executam depois da integração do CA.
+- [x] Escolher a variante do Random Walk e integrá-la ao contrato público `Volume3D`: a ponderada por waypoints do projeto base. O benchmark e `uv run --locked poe menu` já passam `caverna` e `raio_voxels`, e já abrem com o baseline histórico do CA.
 - [ ] Registrar os parâmetros do Random Walk, sua proveniência e as decisões de voxelização; manter o protótipo por waypoints separado do baseline quando houver condicionamento por dados reais. O gerador por waypoints é hoje o único Random Walk do pacote, então essa separação precisa ser revista com o Pablo.
 - [ ] Executar casos pequenos dos dois geradores contra a interface comum de métricas.
 - [ ] Inspecionar conectividade, componentes e ocupação, inclusive volume sem ar e volume quase todo aberto. Conferir a semântica das bordas no relatório.
@@ -110,7 +111,7 @@ Resumo do desenho: pacote `src/cavegen/generators/cellular_automata/genetico/` (
 - [ ] Seeds e orçamento: cada candidato roda o CA nas 5 seeds de ajuste (1 a 5; eram 3 até 22/11/2026), em cada caverna, e recebe a média; os melhores são avaliados nas 10 seeds reservadas (101 a 110), nunca vistas na busca, em todas as cavernas; orçamento = número de avaliações. Aceite: listas de seeds de ajuste e reservadas disjuntas, gravadas na execução, com teste que falha se houver interseção; número de seeds por candidato e orçamento total fixados antes da coleta. Não selecionar parâmetros usando os resultados reservados.
 - [ ] Metadados de cada execução em `results/` (fora do Git): `viraram_1`/`viraram_0` por passo (mudanças), `historico` (faixa de vazio), tempo medido por `track_resources` (gravado, fora da nota), além de genes, limites, constantes de corte, alvo e seeds. Oscilação: descartada. Aceite: uma execução pequena grava esses campos e um teste os lê de volta.
 - [ ] Controle de "cópia pura": nota do próprio peso binarizado (peso > 0 vira vazio), sem rodar o CA, nas mesmas condições do campeão. Obrigatório, porque peso e alvo vêm da mesma caverna; desde 22/11/2026, com o alvo igual ao peso, ela vale exatamente 1 em toda caverna e é a única referência (o teto trivial saiu). Aceite: nota da cópia pura de cada caverna registrada ao lado da nota do campeão nas seeds reservadas.
-- [ ] Busca aleatória de mesmo orçamento como controle do GA do CA (só sorteia, sem seleção nem cruzamento: não é um GA; atalho `uv run poe busca-aleatoria`). Aceite: mesmas seeds de ajuste, mesmas cavernas, mesmo número de avaliações e mesmas seeds reservadas; notas dos dois campeões e tempo total de busca registrados.
+- [ ] Busca aleatória de mesmo orçamento como controle do GA do CA (só sorteia, sem seleção nem cruzamento: não é um GA; atalho `uv run --locked poe busca-aleatoria`). Aceite: mesmas seeds de ajuste, mesmas cavernas, mesmo número de avaliações e mesmas seeds reservadas; notas dos dois campeões e tempo total de busca registrados.
 - [ ] Várias cavernas na busca (**decidido em 22/11/2026**): o mesmo candidato é avaliado em várias cavernas dentro da busca (`--cavernas`), com a média entre elas como nota do ranking e a nota de cada caverna, o mínimo, o máximo e o desvio gravados. Já há o Indian Tunnel `64³` (`indian_tunnel_temp/npz/indian_tunnel_surface_64.npz`, campo em `cavegen/tools/sdf/npz/indian_tunnel_surface_64_sdf_log1.npz`). Isso mede robustez entre as cavernas da busca, **não generalização**: as seeds reservadas só trocam o ruído inicial, e os melhores são conferidos nas mesmas cavernas. Avaliar numa caverna que fique fora da busca (a proposta antiga de generalização) continua **pendente de decisão**. Aceite: campo de cada caverna gerado pela mesma ferramenta e manipulação (`--log 1`), e execução com mais de uma caverna registrada.
 - [ ] Relatórios legíveis de cada execução (22/11/2026): `ga_NNN_melhores.md` e `ga_NNN_relatorio.html` com as figuras, gerados pela etapa 4 a partir do npz. Aceite: abrir a lista e o relatório de uma execução sem escrever código; `tests/test_genetico_pipeline.py` passando.
 - [ ] Revisão pelo `revisor` antes de qualquer coleta: reprodutibilidade, vazamento entre seeds de ajuste e reservadas, contagem do orçamento. Aceite: revisão concluída sem bug aberto e suíte passando.

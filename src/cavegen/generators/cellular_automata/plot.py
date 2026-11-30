@@ -15,7 +15,7 @@ que troca o volume pelo peso (o SDF) que guiou o CA, na mesma camera.
 O HTML vai para plots/, ao lado do codigo, e o caminho e impresso para copiar
 no navegador. A pasta results/ guarda apenas os npz.
 
-    uv run python -m cavegen.generators.cellular_automata.plot 1 [altura|vizinhos] [paleta]
+    uv run --locked poe plot-ca 1 [altura|vizinhos] [paleta]
 """
 
 import sys

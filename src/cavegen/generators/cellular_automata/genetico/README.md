@@ -9,7 +9,7 @@ fim ele devolve a lista dos melhores parâmetros com as notas** (os 10
 primeiros, por padrão), num arquivo de texto e num relatório com figuras.
 
 Existe também uma **busca aleatória** (`--metodo aleatoria`, ou
-`uv run poe busca-aleatoria`). Ela **não é um algoritmo genético**: só sorteia
+`uv run --locked poe busca-aleatoria`). Ela **não é um algoritmo genético**: só sorteia
 parâmetros dentro das mesmas faixas, com o mesmo orçamento e o mesmo
 avaliador, sem seleção, cruzamento nem mutação. Serve de controle: se o GA
 não achar notas melhores que o sorteio, a seleção e a herança não estão
@@ -32,17 +32,17 @@ Cada etapa lê a pasta da anterior e escreve na seguinte:
 ```
 
 ```bash
-uv run poe ga                                   # o fluxo inteiro, com todas as cavernas da entrada
-uv run poe ga --cavernas elaphes --orcamento 40 # só uma caverna, orçamento pequeno
-uv run poe ga-campos [--forcar]                 # só a etapa 2
-uv run poe ga-busca [--cavernas ...]            # só a etapa 3 (os campos precisam estar em dia)
-uv run poe ga-resultados [ga_012]               # só a etapa 4 (padrão: a última execução)
+uv run --locked poe ga                                   # o fluxo inteiro, com todas as cavernas da entrada
+uv run --locked poe ga --cavernas elaphes --orcamento 40 # só uma caverna, orçamento pequeno
+uv run --locked poe ga-campos [--forcar]                 # só a etapa 2
+uv run --locked poe ga-busca [--cavernas ...]            # só a etapa 3 (os campos precisam estar em dia)
+uv run --locked poe ga-resultados [ga_012]               # só a etapa 4 (padrão: a última execução)
 ```
 
 - **Entrada** (`1_entrada/`): um `.npz` por caverna, com `surface_voxels`
   (1 = parede observada) e `metadata`, no formato da voxelização do projeto.
   O nome da caverna é o do arquivo sem `_surface_64` (`elaphes_surface_64.npz`
-  vira `elaphes`). Para pôr outra caverna, basta copiar a grade dela para cá.
+  vira `elaphes`). Para pôr outra caverna, copie a grade para cá. Para usar outra pasta, passe `--entrada`. Informe um caminho absoluto se a pasta estiver fora do checkout.
   Hoje há duas, **copiadas** de onde a voxelização as grava
   (`data/processed/references/elaphes_surface_64.npz` e
   `indian_tunnel_temp/npz/indian_tunnel_surface_64.npz`): são arquivos de 2 KB,
@@ -522,13 +522,13 @@ cópia pura e saiu.
 ## Como usar
 
 ```bash
-uv run poe ga                                      # GA, orçamento 400, todas as cavernas da entrada
-uv run poe ga --cavernas elaphes                   # só o Elaphes
-uv run poe ga --orcamento 200 --seed 2 --top 5
-uv run poe busca-aleatoria --orcamento 200         # o mesmo fluxo com a busca de controle (não é GA)
+uv run --locked poe ga                                      # GA, orçamento 400, todas as cavernas da entrada
+uv run --locked poe ga --cavernas elaphes                   # só o Elaphes
+uv run --locked poe ga --orcamento 200 --seed 2 --top 5
+uv run --locked poe busca-aleatoria --orcamento 200         # o mesmo fluxo com a busca de controle (não é GA)
 ```
 
-O atalho chama `python -m cavegen.generators.cellular_automata.genetico.pipeline`,
+O atalho abre o pipeline genético,
 que também pode ser rodado direto. O terminal mostra a etapa 2 (o que foi
 gerado ou reaproveitado), as quatro partes da busca e onde ficaram os
 relatórios (a execução padrão `ga_015`, de 22/11/2026, ainda com o
@@ -664,16 +664,16 @@ Cada execução deixa três arquivos em `3_resultados/`, com o mesmo número:
 |---|---|---|
 | `ga_NNN_melhores.md` | os N melhores parâmetros (padrão 10) numa tabela de texto, com o resumo da execução e como testar uma linha no CA | qualquer editor de texto; no VS Code, a pré-visualização do Markdown mostra a tabela formatada |
 | `ga_NNN_relatorio.html` | as figuras da execução e a mesma tabela | o navegador (o Plotly vem da internet, como nos outros HTML do projeto) |
-| `ga_NNN.npz` | o registro completo da execução, para análise e reprodução | Python, ou `uv run poe ga-resultados ga_NNN`, que imprime o resumo sem escrever código |
+| `ga_NNN.npz` | o registro completo da execução, para análise e reprodução | Python, ou `uv run --locked poe ga-resultados ga_NNN`, que imprime o resumo sem escrever código |
 
 A lista e a tabela do relatório saem do npz por uma função só
 (`resultados.tabela_dos_melhores`), e a etapa 4 refaz os dois de qualquer
 execução no formato novo:
 
 ```bash
-uv run poe ga-resultados                      # a última execução
-uv run poe ga-resultados ga_012               # uma execução (ou só o número: 12)
-uv run poe ga-resultados 12 --comparar 13     # põe a curva de outra execução na primeira figura
+uv run --locked poe ga-resultados                      # a última execução
+uv run --locked poe ga-resultados ga_012               # uma execução (ou só o número: 12)
+uv run --locked poe ga-resultados 12 --comparar 13     # põe a curva de outra execução na primeira figura
 ```
 
 Com `--comparar`, a etapa avisa (no terminal e no relatório) quando as
@@ -687,8 +687,8 @@ ordem), a nota de cada caverna, o mínimo e o desvio entre elas, e nas seeds
 reservadas a média e a pior seed. A tabela do terminal e a do HTML são a
 mesma informação; a lista em Markdown existe para abrir sem navegador e sem
 código. Para testar uma linha no CA: importe o campo da caverna como peso
-(`uv run python -m cavegen.generators.cellular_automata.pesos <campo em 2_campos/>`)
-e, no menu do CA (`uv run poe menu-ca`), use a chance inicial, a
+(`uv run --locked poe importar-peso-ca <campo em 2_campos/>`)
+e, no menu do CA (`uv run --locked poe menu-ca`), use a chance inicial, a
 sensibilidade, as iterações, a borda `nearest` e esse peso no modo completo.
 O menu sorteia a matriz inicial sem seed fixa, então a caverna sai diferente
 das seeds de ajuste: a nota da tabela é a média de 5 grades.
@@ -855,7 +855,7 @@ o log x2 o peso vai a −8,32 no Elaphes, longe dos 27 vizinhos do decalque.
 ## Testes
 
 ```bash
-uv run python -m unittest tests/test_genetic.py tests/test_genetic_revisor.py tests/test_genetic_painel.py tests/test_genetico_pipeline.py -v
+uv run --locked --extra test poe test-um tests/test_genetic.py tests/test_genetic_revisor.py tests/test_genetic_painel.py tests/test_genetico_pipeline.py
 ```
 
 `test_genetic.py` cobre o motor, a nota, a faixa de vazio, a cópia pura, o

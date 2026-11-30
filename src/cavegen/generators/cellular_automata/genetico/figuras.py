@@ -11,7 +11,7 @@ aparecem no preto e, entre as linhas, símbolo e traço diferentes, para a
 leitura não depender só da cor. O plotly vem da internet (CDN), como nos
 outros HTML do projeto.
 
-    uv run python -m cavegen.generators.cellular_automata.genetico.resultados ga_012
+    uv run --locked poe ga-resultados ga_012
 """
 from __future__ import annotations
 

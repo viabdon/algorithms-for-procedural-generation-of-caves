@@ -135,7 +135,7 @@ def estimate_centreline(
         from robust_laplacian import point_cloud_laplacian
     except ImportError as error:
         raise ValueError(
-            "Para estimar a linha central, instale o extra local: uv sync --locked --extra centreline."
+            "Para estimar a linha central, use uv run --locked --extra centreline poe menu-dados."
         ) from error
 
     points, anchor, spacing, total = _sample(batches, settings)

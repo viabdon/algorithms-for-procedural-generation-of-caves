@@ -39,7 +39,7 @@ totalmente sólidos ou abertos têm distâncias ausentes e motivo de degeneraç�
 O benchmark obtém as colunas do agregador e acrescenta linhas a
 `results/csv/experiments.csv`, preservando NPZ em subpastas por experimento.
 
-`python -m cavegen` abre o menu interativo em `cavegen.menu`. A interface usa
+`uv run --locked poe menu` abre o menu interativo em `cavegen.menu`. A interface usa
 `run_configuration` para geração e `evaluate_archive` para reavaliar NPZ.
 Ambos usam a mesma construção e persistência de registros, preservando o
 cabeçalho `structural-v1`; reavaliações usam a variante `structural_evaluation`

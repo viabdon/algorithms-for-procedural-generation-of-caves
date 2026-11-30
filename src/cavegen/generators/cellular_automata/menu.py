@@ -5,7 +5,7 @@ plotar o resultado. Cada pergunta explica o que o parametro faz e em que faixa
 ele costuma ficar; "enter = X" significa que apertar enter sem digitar nada
 aceita o valor X.
 
-    uv run python -m cavegen.generators.cellular_automata.menu
+    uv run --locked poe menu-ca
 """
 
 from cavegen.generators.cellular_automata.generator import BorderTreatment, ModoPeso

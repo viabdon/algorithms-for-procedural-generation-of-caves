@@ -128,12 +128,15 @@ lugar dos pontos sorteados:
 
 ## Como rodar
 
+No menu, escolha **1** para gerar uma caverna com geodos e **2** para selecionar
+e plotar um resultado gravado. Use **0** para sair.
+
 ```bash
-uv run python -m cavegen.tools.ca_geodes.menu                 # gerar e plotar
-uv run python -m cavegen.tools.ca_geodes.plot 1 progressao    # plotar direto um resultado
-uv run python -m cavegen.tools.ca_geodes.plot 1 final         # só a caverna final
-uv run python -m cavegen.tools.sdf.sdf src/cavegen/tools/ca_geodes/results/result_001.npz   # SDF do resultado
-uv run python -m unittest tests/test_ca_geodes.py -v          # conferir as regras
+uv run --locked poe menu-ca-geodos                 # gerar e plotar
+uv run --locked poe plot-ca-geodos 1 progressao    # plotar direto um resultado
+uv run --locked poe plot-ca-geodos 1 final         # só a caverna final
+uv run --locked poe sdf src/cavegen/tools/ca_geodes/results/result_001.npz   # SDF do resultado
+uv run --locked --extra test poe test-um tests/test_ca_geodes.py          # conferir as regras
 ```
 
 Uma caverna `64³` sai em pouco mais de 1 s. As seeds vão para `seeds/`, os resultados

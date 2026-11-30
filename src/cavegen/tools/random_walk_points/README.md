@@ -49,12 +49,15 @@ O plot mostra, na mesma figura, a progressão dos veios:
 
 ## Como rodar
 
+No menu, escolha **1** para gerar uma rede de veios e **2** para selecionar
+e plotar um resultado gravado. Use **0** para sair.
+
 ```bash
-uv run python -m cavegen.tools.random_walk_points.menu                # gerar e plotar
-uv run python -m cavegen.tools.random_walk_points.plot 1 progressao   # plotar direto um resultado
-uv run python -m cavegen.tools.sdf.sdf src/cavegen/tools/random_walk_points/results/result_001.npz --log 2   # SDF do resultado 1, com log x2
-uv run python -m cavegen.generators.cellular_automata.pesos src/cavegen/tools/sdf/npz/random_walk_points_result_001_sdf_log2.npz   # vira peso do CA
-uv run python -m unittest tests/test_random_walk_points.py -v # conferir as regras
+uv run --locked poe menu-rw-pontos                # gerar e plotar
+uv run --locked poe plot-rw-pontos 1 progressao   # plotar direto um resultado
+uv run --locked poe sdf src/cavegen/tools/random_walk_points/results/result_001.npz --log 2   # SDF do resultado 1, com log x2
+uv run --locked poe importar-peso-ca src/cavegen/tools/sdf/npz/random_walk_points_result_001_sdf_log2.npz   # vira peso do CA
+uv run --locked --extra test poe test-um tests/test_random_walk_points.py # conferir as regras
 ```
 
 Os resultados vão para `results/` e as figuras para `plots/`, os dois fora do Git. O SDF vai para a pasta `npz/` da ferramenta `sdf/`, e o peso para a pasta de pesos do CA. O peso não leva outra escala de log, porque o campo já vem comprimido.

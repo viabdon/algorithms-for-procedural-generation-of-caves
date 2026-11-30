@@ -31,13 +31,12 @@ Verificações repetidas nesta data:
   Um contador de execução sem outputs foi limpo para versionamento, mantendo
   os textos das células. Schema, código e importações foram conferidos.
 
-Comandos de teste desta revisão (usar um `--basetemp` novo a cada execução):
+Comandos equivalentes hoje para repetir as verificações (usar um `--basetemp` novo a cada execução):
 
 ```powershell
-$env:PYTHONPATH='src'
-.\.venv-gan\Scripts\python.exe -m pytest tests/test_gan.py tests/test_gan_reference_data.py -q --basetemp tmp/pytest-gan-20261117-clean -o cache_dir=tmp/pytest-gan-20261117
+uv run --locked --extra test --extra centreline --extra gan --extra ui poe test tests/test_gan.py tests/test_gan_reference_data.py -q --basetemp tmp/pytest-gan-20261117-clean -o cache_dir=tmp/pytest-gan-20261117
 # Para a suíte, definir TMP/TEMP e MPLCONFIGDIR como descrito abaixo.
-.\.venv-gan\Scripts\python.exe -m pytest tests -q --continue-on-collection-errors -o cache_dir=tmp/pytest-suite-20261117
+uv run --locked --extra test --extra centreline --extra gan --extra ui poe test tests -q --continue-on-collection-errors -o cache_dir=tmp/pytest-suite-20261117
 ```
 
 Os logs recentes estão em `tmp/verification-2026-11-17-gan.txt` e
@@ -64,8 +63,7 @@ ser verificado no hardware escolhido após corrigir os dados.
 ## Código novo
 
 ```powershell
-$env:PYTHONPATH='src'
-.\.venv-gan\Scripts\python.exe -m pytest tests/test_gan.py tests/test_gan_reference_data.py -q
+uv run --locked --extra test --extra centreline --extra gan --extra ui poe test tests/test_gan.py tests/test_gan_reference_data.py -q
 ```
 
 Resultado: **44 testes passaram** (9,07 s na execução isolada). Cobertura de
@@ -124,12 +122,11 @@ Foi executada a suíte inteira com `--continue-on-collection-errors`, para não
 ocultar os testes que conseguem ser coletados:
 
 ```powershell
-$env:PYTHONPATH='src'
 $env:TMP=(Join-Path (Get-Location) 'tmp\tests')
 $env:TEMP=$env:TMP
 $env:MPLCONFIGDIR=(Join-Path (Get-Location) 'tmp\matplotlib')
 # Criar as pastas antes de executar.
-.\.venv-gan\Scripts\python.exe -m pytest -q --continue-on-collection-errors
+uv run --locked --extra test --extra centreline --extra gan --extra ui poe test -q --continue-on-collection-errors
 ```
 
 Resultado final: **184 passaram, 2 ignorados, 1 falhou e 2 erros de coleta**,

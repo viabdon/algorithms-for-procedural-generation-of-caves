@@ -21,9 +21,9 @@
     sinal. O script grava a classificação e o plot de uma grade de superfície
     (o npz com "surface_voxels"); sem argumento, a do Elaphes 64³.
 
-    uv run python -m cavegen.tools.flood_fill.inundacao [superficie.npz]
+    uv run --locked poe inundar [superficie.npz]
 """
-import sys
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -140,7 +140,12 @@ def figura(classificacao: np.ndarray, titulo: str) -> go.Figure:
     return fig
 
 def main():
-    entrada = Path(sys.argv[1]) if len(sys.argv) > 1 else SUPERFICIE_ELAPHES
+    parser = argparse.ArgumentParser(description="Aplica flood fill a uma grade de superfície.")
+    parser.add_argument("superficie", type=Path, nargs="?", default=SUPERFICIE_ELAPHES,
+                        help="NPZ relativo à raiz ou caminho absoluto de arquivo externo")
+    entrada = parser.parse_args().superficie
+    if not entrada.is_file():
+        parser.error(f"Grade de superfície ausente: {entrada}. Gere-a com uv run --locked poe voxelizar ou informe o NPZ.")
     saida_npz = PASTA_NPZ / f"{entrada.stem}_inundacao.npz"
     saida_plot = PASTA_PLOTS / f"{entrada.stem}_inundacao.html"
 

@@ -90,7 +90,7 @@ O `ramo_002_001` de Indian Tunnel, com 20.433 voxels de ar, ficou reservado para
 A partir da raiz do repositório, com PyTorch instalado no ambiente da GAN, o comando abaixo verifica as partições e carrega as máscaras de ocupação para o fold novo.
 
 ```bash
-PYTHONPATH=src python -m cavegen.training.train_gan \
+uv run --locked --extra gan poe treinar-gan \
   --root data/processed \
   --splits docs/auditoria/gan/holdout_carste/splits.json \
   --fold holdout_carste

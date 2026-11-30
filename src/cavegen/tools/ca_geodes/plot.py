@@ -17,7 +17,7 @@
     Eixos como nos outros plots: x é o x, y é o z e z é o y (a altura), para o
     que está em cima no algoritmo aparecer em cima na figura.
 
-    uv run python -m cavegen.tools.ca_geodes.plot <resultado> [progressao|final]
+    uv run --locked poe plot-ca-geodos <resultado> [progressao|final]
 """
 import sys
 from pathlib import Path
@@ -250,7 +250,7 @@ def plotar_resultado(result_id: int, modo: str = "progressao", directory: Path =
 def main():
     if len(sys.argv) < 2:
         raise SystemExit("informe o resultado, ex: "
-                         "python -m cavegen.tools.ca_geodes.plot 1 progressao")
+                         "uv run --locked poe plot-ca-geodos 1 progressao")
 
     modo = sys.argv[2] if len(sys.argv) > 2 else "progressao"
     print("figura salva em:", plotar_resultado(int(sys.argv[1]), modo))

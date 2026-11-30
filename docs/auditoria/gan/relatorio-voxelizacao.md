@@ -367,7 +367,7 @@ artefatos locais do repositório.
 
 ## 9. Onde verificar e reproduzir um recorte
 
-Na raiz, execute `.venv/bin/python -m cavegen.datastream` e entre em
+Na raiz, execute `uv run --locked --extra centreline poe menu-dados` e entre em
 **Preparar recortes por galeria**. Use **5** para gerar o plano e os
 PLYs e **6** para conferir os contornos no Plotly. Em **3 — Voxelizar
 recortes**, a opção **1** recebe o `crop.json` para um recorte. A opção
@@ -390,7 +390,7 @@ A opção 4 também reconhece `diagnostics` dentro dos volumes e os
 sufixos antigos `.diagnostics` e `_tentativas_sem_volume` nas
 tentativas. Para refazer a
 classificação a partir dos NPZs, passe o caminho da resolução a
-`.venv/bin/python -m cavegen.datastream.gallery_reports`. Isso atualiza
+`uv run --locked poe diagnosticar-recorte CAMINHO_DA_RESOLUCAO`. Isso atualiza
 o `checks_replay.csv` sem reler a nuvem. Os dados brutos e derivados
 locais são necessários para seguir os caminhos dos manifestos.
 

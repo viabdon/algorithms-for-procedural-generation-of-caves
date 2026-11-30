@@ -112,6 +112,10 @@ def test_whole_cloud_menu_prints_reproducible_relative_paths(tmp_path, monkeypat
 
     receipt = json.loads((folder / "surface.command.json").read_text())
     assert receipt["working_directory"] == str(tmp_path)
+    assert receipt["command_argv"][:5] == ["uv", "run", "--locked", "poe", "voxelizar"]
+    finished = json.loads((folder / "surface.run.json").read_text())
+    assert finished["command_argv"][:5] == receipt["command_argv"][:5]
+    assert "nuvem local.xyz" in finished["command_argv"]
     command = receipt["command_shell"]
     if sys.platform == "win32":
         assert command.startswith("& ")

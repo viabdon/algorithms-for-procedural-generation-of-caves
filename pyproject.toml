@@ -66,10 +66,15 @@ dev = [
     "rich>=13.0",
 ]
 
-# Atalhos de comando: uv run poe <tarefa>. Sem nome de tarefa, lista todas.
+# O uv seleciona o ambiente (incluindo os extras); o Poe usa esse ambiente.
+[tool.poe.executor]
+type = "simple"
+
+# Atalhos de comando: uv run --locked poe <tarefa>. Sem tarefa, lista todas.
 [tool.poe.tasks]
-test = { cmd = "python tests/rodar.py", help = "Roda a suite completa com relatorio (--detalhe mostra tudo)" }
-test-um = { cmd = "python tests/rodar.py --detalhe", help = "Roda um modulo: poe test-um tests/test_volume.py" }
+test = { cmd = "python -m pytest", help = "Roda a suíte com pytest, requer o extra test" }
+test-um = { cmd = "python -m pytest -v", help = "Roda os módulos informados, requer o extra test" }
+test-relatorio = { cmd = "python tests/rodar.py", help = "Roda o relatório legado de testes unittest" }
 menu-ca = { cmd = "python -m cavegen.generators.cellular_automata.menu", help = "Abre o menu do CA" }
 menu-rw = { cmd = "python -m cavegen.generators.random_walk.menu", help = "Abre o menu do Random Walk" }
 ga = { cmd = "python -m cavegen.generators.cellular_automata.genetico.pipeline", help = "Roda o GA do CA inteiro: campos, busca e resultados (aceita --cavernas, --forcar, --orcamento, --top, --seed...)" }
@@ -77,4 +82,45 @@ busca-aleatoria = { cmd = "python -m cavegen.generators.cellular_automata.geneti
 ga-campos = { cmd = "python -m cavegen.generators.cellular_automata.genetico.campos", help = "Etapa 2 do GA: gera os campos que faltam ou estao desatualizados (--forcar refaz todos)" }
 ga-busca = { cmd = "python -m cavegen.generators.cellular_automata.genetico.busca", help = "Etapa 3 do GA: so a busca, nos campos ja gerados" }
 ga-resultados = { cmd = "python -m cavegen.generators.cellular_automata.genetico.resultados", help = "Etapa 4 do GA: resumo, lista dos melhores e figuras de uma execucao (padrao: a ultima)" }
-ui = { cmd ="uv run --extra ui streamlit run src/cavegen/ui/cellular_automata/app.py", help = "Abre a bancada Streamlit do CA" }
+ui = { cmd = "python -m streamlit run src/cavegen/ui/cellular_automata/app.py", help = "Abre a bancada Streamlit do CA, requer o extra ui" }
+menu = { cmd = "python -m cavegen", help = "Menu de geração e métricas" }
+menu-dados = { cmd = "python -m cavegen.datastream", help = "Menu de preparação de nuvens e recortes" }
+menu-rw-pontos = { cmd = "python -m cavegen.tools.random_walk_points.menu", help = "Menu do Random Walk com pontos sorteados" }
+menu-ca-geodos = { cmd = "python -m cavegen.tools.ca_geodes.menu", help = "Menu do CA com geodos" }
+benchmark = { cmd = "python -m cavegen.benchmark.run_generation_benchmark", help = "Gera volumes e mede métricas estruturais" }
+benchmark-iou = { cmd = "python -m cavegen.benchmark.run_iou_benchmark", help = "Calcula IoU de volumes alinhados" }
+resumir-benchmark = { cmd = "python -m cavegen.benchmark.summarize_results", help = "Resume um CSV legado do benchmark" }
+voxelizar = { cmd = "python -u -m cavegen.datastream.run_reference_voxelization", help = "Voxeliza uma nuvem inteira, com flood fill opcional" }
+comparar-linhas = { cmd = "python -m cavegen.datastream.compare_centrelines", help = "Compara as linhas centrais de Racine e Random Walk" }
+ensaio-linha-rw = { cmd = "python -m cavegen.datastream.centreline_walk_trial", help = "Executa o ensaio de linha central por junção" }
+diagnosticar-recorte = { cmd = "python -m cavegen.datastream.gallery_reports", help = "Refaz as verificações de um recorte salvo" }
+reprocessar-juncoes = { cmd = "python -m cavegen.datastream.junction_fallback", help = "Reprocessa junções de um inventário" }
+gerar-rw = { cmd = "python -m cavegen.generators.random_walk.generator", help = "Gera um volume de Random Walk por waypoints" }
+caminhar-rw = { cmd = "python -m cavegen.generators.random_walk.caminhada", help = "Executa as caminhadas entre waypoints" }
+voxelizar-rw = { cmd = "python -m cavegen.generators.random_walk.voxelizacao", help = "Voxeliza o Random Walk por waypoints" }
+importar-cena-rw = { cmd = "python -m cavegen.generators.random_walk.exportar_cena", help = "Reexporta waypoints de uma cópia da cena Unity" }
+plot-rw = { cmd = "python -m cavegen.generators.random_walk.plot", help = "Plota um resultado do Random Walk" }
+plot-rw-pontos = { cmd = "python -m cavegen.tools.random_walk_points.plot", help = "Plota um resultado do Random Walk com pontos sorteados" }
+plot-ca = { cmd = "python -m cavegen.generators.cellular_automata.plot", help = "Plota um resultado do CA" }
+plot-ca-geodos = { cmd = "python -m cavegen.tools.ca_geodes.plot", help = "Plota um resultado do CA com geodos" }
+importar-peso-ca = { cmd = "python -m cavegen.generators.cellular_automata.pesos", help = "Importa um campo SDF como peso do CA" }
+sdf = { cmd = "python -m cavegen.tools.sdf.sdf", help = "Calcula o SDF de um NPZ" }
+inundar = { cmd = "python -m cavegen.tools.flood_fill.inundacao", help = "Classifica ar a partir da superfície" }
+montar-galerias = { cmd = "python -m cavegen.tools.assemble_galleries", help = "Monta trechos gerados numa grade" }
+plot-volume = { cmd = "python -m cavegen.tools.plot_volumes", help = "Plota um volume NPZ" }
+exportar-malha = { cmd = "python -m cavegen.meshing.export_mesh", help = "Exporta uma malha a partir de um volume NPZ" }
+auditar-referencias = { cmd = "python -m cavegen.training.reference_data", help = "Audita referências globais" }
+auditar-galerias = { cmd = "python -m cavegen.training.gallery_reference_data", help = "Audita recortes e gera o inventário do fold" }
+plot-auditoria = { cmd = "python -m cavegen.training.plot_reference_audit", help = "Gera figuras da auditoria" }
+preparar-colab = { cmd = "python -m cavegen.training.prepare_colab", help = "Empacota referências e código para o Colab" }
+treinar-gan = { cmd = "python -m cavegen.training.train_gan", help = "Verifica ou treina a GAN, requer o extra gan" }
+avaliar-gan = { cmd = "python -m cavegen.training.evaluate_gan", help = "Avalia um checkpoint da GAN, requer o extra gan" }
+treinar-pcgrl = { cmd = "python -m cavegen.training.train_pcgrl", help = "Executa a interface de treino PCGRL em desenvolvimento" }
+indian-voxelizar = { cmd = "python indian_tunnel_temp/voxelizacao.py", help = "Voxeliza o F32 do Indian Tunnel com a rotação e limpeza do ensaio" }
+indian-sdf = { cmd = "python indian_tunnel_temp/inundacao_sdf.py", help = "Calcula o SDF da grade do Indian Tunnel" }
+ensaio-campeoes-ga = { cmd = "python docs/experiments/duvidas-2026-11-28/campeoes_ga.py", help = "Reproduz o ensaio campeoes_ga de 28/11/2026" }
+ensaio-comportamento-ca = { cmd = "python docs/experiments/duvidas-2026-11-28/comportamento_ca.py", help = "Reproduz o ensaio comportamento_ca de 28/11/2026" }
+ensaio-custo-ga = { cmd = "python docs/experiments/duvidas-2026-11-28/custo_ga.py", help = "Reproduz o ensaio custo_ga de 28/11/2026" }
+ensaio-escala-log = { cmd = "python docs/experiments/duvidas-2026-11-28/escala_log.py", help = "Reproduz o ensaio escala_log de 28/11/2026" }
+ensaio-grade-ga = { cmd = "python docs/experiments/duvidas-2026-11-28/grade_ga.py", help = "Reproduz o ensaio grade_ga de 28/11/2026" }
+ensaio-tubo-rw = { cmd = "python docs/experiments/duvidas-2026-11-28/tubo_rw.py", help = "Reproduz o ensaio tubo_rw de 28/11/2026" }

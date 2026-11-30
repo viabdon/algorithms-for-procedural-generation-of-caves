@@ -2,7 +2,7 @@
 
 > **Estado em 27/11/2026.** As GANs de ocupação e SDF foram treinadas e
 > avaliadas em Colab no fold cárstico, com uma semente de treino por
-> variante. A integração da API do CA ao benchmark comum segue pendente.
+> variante. O benchmark estrutural usa o CA básico de 26 vizinhos.
 > Felipe registrou uma proposta de linha central por Random Walk para
 > investigar o fechamento de recortes em bifurcações. [Linha do tempo](docs/relatorios/linha-do-tempo-do-tcc.md) ·
 > [Guia do piloto](docs/relatorios/guia-intuitivo-gan-piloto.md) ·
@@ -46,20 +46,15 @@ estão reunidas nas seções abaixo:
 - [Roteiro de reprodução científica](#roteiro-de-reprodução-do-experimento).
 - [Testes e checagens](#validação-para-contribuições-e-forks).
 
-Nos exemplos, `uv run python` seleciona o ambiente do projeto. O mesmo comando
-Python pode ser chamado por qualquer uma destas formas, conforme o ambiente:
-
-| Ambiente | Prefixo do comando |
-| --- | --- |
-| uv | `uv run python` |
-| PowerShell, ambiente local existente | `.\.venv\Scripts\python.exe` |
-| Linux/macOS, ambiente local existente | `./.venv/bin/python` |
-| Ambiente virtual já ativado ou Colab com pacote instalado | `python` |
-
-Por exemplo, `uv run python -m cavegen` e
-`.\.venv\Scripts\python.exe -m cavegen` abrem o mesmo menu. Substitua apenas
-o prefixo nos demais comandos. Exemplos multilinha com `\` usam sintaxe de
-shell POSIX; no PowerShell, reúna-os em uma linha.
+Abra o terminal na raiz do repositório (a pasta que contém `pyproject.toml`).
+Use `uv run --locked poe` para listar os atalhos. Eles executam a partir da
+raiz e resolvem os caminhos relativos a ela. Quando o dado estiver fora do
+checkout, cole seu caminho absoluto, como `"D:/Dados de campo/caverna.ply"`
+no Windows ou `"/mnt/dados/caverna.ply"` no Linux. Em argumentos de terminal,
+use aspas quando houver espaços. Em JSON de recortes, use barras `/` também no
+Windows. Os caminhos relativos dentro desses JSONs partem da pasta do próprio
+JSON. Exemplos multilinha com `\` são para shells POSIX. No PowerShell, coloque
+o comando em uma linha.
 
 ## Algoritmos previstos
 
@@ -140,42 +135,25 @@ pasta e recrie o ambiente local com `uv sync --locked`. Os
 executáveis do ambiente virtual dependem da instalação e do sistema de origem.
 
 ```bash
-uv sync
+uv sync --locked
 ```
 
 Para instalar também as dependências de aprendizado de máquina e profiling:
 
 ```bash
-uv sync --extra ml --extra profiling
+uv sync --locked --extra ml --extra profiling
 ```
 
-No Google Colab, quando estiver trabalhando a partir de uma cópia do repositório:
-
-```bash
-pip install uv
-uv pip install -e . --system
-```
-
-Em uma nova cópia sem ambiente virtual, a instalação alternativa pelo Python
-no Windows é:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
-```
-
-Para instalar os extras nessa alternativa, use
-`.\.venv\Scripts\python.exe -m pip install -e ".[ml,profiling]"`.
-Essa instalação resolve as restrições do `pyproject.toml`; para repetir a
-resolução versionada em `uv.lock`, prefira `uv sync --locked`. Dependências
-opcionais de ML/profiling não são necessárias para o menu e as métricas estruturais.
+O [guia do Colab](notebooks/colab/README.md) cobre o preparo do pacote e a
+execução dos notebooks. Os extras de ML e profiling são opcionais para os
+geradores clássicos e as métricas.
 
 ## Dados externos locais
 
-As point clouds grandes disponíveis nesta máquina devem ser acessadas
-preferencialmente no volume externo `D:`, sem cópia para o repositório. O
-caminho exato de cada dataset deve ser configurado ou informado no momento da
-execução, pois a organização do volume é local e pode mudar.
+Use `data/raw/` para os dados brutos disponíveis na máquina, inclusive por
+meio de links locais para um HD. Se a nuvem estiver fora do checkout, informe
+o caminho absoluto no menu ou em `--input`. Mantenha as saídas em
+`data/processed/` ou `results/`, conforme o fluxo.
 
 Três cavernas obtidas entre as 16 usadas na fonte associada ao
 KarstConduitCatalogue ainda estão em descompactação. Elas não devem ser
@@ -192,33 +170,29 @@ antes de rodar os testes.
 Execute os testes de Python e dos recortes com pytest.
 
 ```bash
-uv run --locked --extra test --extra centreline pytest --continue-on-collection-errors
+uv run --locked --extra test --extra centreline --extra gan --extra ui poe test
 ```
 
-Inclua `--extra gan` no comando do uv para executar também os testes que
-requerem PyTorch. Para testar apenas um módulo, acrescente o caminho após
-`pytest`, como `tests/test_normalization.py`.
-
-Os comandos mais usados têm atalhos no `pyproject.toml`, pelo Poe the Poet:
+Para rodar um módulo só, indique o arquivo após `poe test-um` e mantenha
+os extras correspondentes. Exemplos de atalhos:
 
 ```bash
-uv run poe                                  # lista os atalhos
-uv run poe test-um tests/test_volume.py     # relatório unittest de um módulo
-uv run poe menu-ca                          # menu do CA
-uv run poe menu-rw                          # menu do Random Walk
-uv run poe ui                               # bancada Streamlit do CA
-uv run poe ga                               # GA do CA, fluxo inteiro: campos, busca e resultados
-uv run poe busca-aleatoria                  # o mesmo fluxo com a busca aleatória (controle, só sorteia)
-uv run poe ga-campos                        # só a etapa dos campos (SDF de cada caverna da entrada)
-uv run poe ga-busca                         # só a busca, nos campos já gerados
-uv run poe ga-resultados                    # resumo, lista dos melhores e figuras da última execução
+uv run --locked poe
+uv run --locked --extra test poe test-um tests/test_volume.py
+uv run --locked --extra test --extra gan poe test-um tests/test_gan.py tests/test_gan_reference_data.py
 ```
+
+Para consultar a saída do executor anterior de unittest, use
+`uv run --locked poe test-relatorio --detalhe`.
+
+Para consultar a saída do executor anterior de unittest, use
+`uv run --locked poe test-relatorio --detalhe`.
 
 Os comandos abaixo são verificações leves que não exigem os datasets externos:
 
 ```bash
 # Confere se a interface de linha de comando pode ser importada.
-uv run python -m cavegen.datastream.run_reference_voxelization --help
+uv run --locked poe voxelizar --help
 
 # Detecta espaços em branco e outros problemas de patch no Git.
 git diff --check
@@ -245,26 +219,16 @@ um corpo com esta estrutura, mantendo a ordem e os nomes das três seções:
 
 ## Menu interativo de terminal
 
-**Pendente:** a importação falha até a integração do CA ao benchmark.
-
 Na raiz do repositório, abra a interface de geração e métricas:
 
 ```bash
-uv run python -m cavegen
-```
-
-No PowerShell, usando diretamente o ambiente já existente:
-
-```powershell
-.\.venv\Scripts\python.exe -m cavegen
+uv run --locked poe menu
 ```
 
 O menu permite gerar um volume `64³`, executar as seeds de um YAML, reavaliar
 NPZ existentes, consultar a tabela central e mudar os destinos da sessão.
 Enter aceita o valor mostrado; `:voltar` ou Ctrl+C cancela a ação. O glossário
 de cada opção está em [métricas estruturais](docs/metricas-estruturais.md#menu-interativo-e-glossário).
-
-Também é possível abrir a interface com `uv run python -m cavegen.menu`.
 
 | Opção | Operação | Saída |
 | --- | --- | --- |
@@ -277,22 +241,32 @@ Também é possível abrir a interface com `uv run python -m cavegen.menu`.
 | `0` | Sair | Resultados concluídos permanecem salvos |
 
 Os padrões são `results/csv/experiments.csv` e `results/volumes`. Os caminhos
-são relativos ao diretório de execução, salvo quando absolutos. O menu atual
+são relativos à raiz do projeto, salvo quando absolutos. O menu atual
 opera geração e métricas; parsing de novas cavernas ainda não tem uma opção
 própria. Para leitura incremental já implementada, consulte a API abaixo.
 
-Funcionalidades futuras que exigirem repetir comandos, incluindo parsing,
-coleta e geração, devem ser integradas a esse menu, reutilizando as mesmas
-funções de serviço das interfaces automatizáveis.
+### Menus especializados
+
+| Atalho | Opções principais |
+| --- | --- |
+| `uv run --locked poe menu-ca` | **1** cria a matriz inicial, **2** roda o CA sobre uma matriz gravada e **3** plota um resultado. Importe um SDF com `uv run --locked poe importar-peso-ca` antes de selecioná-lo na opção **2**. |
+| `uv run --locked poe menu-rw` | **1** gera com waypoints versionados e **2** plota pelo número do resultado. [Guia do Random Walk](docs/random-walk.md#menu) |
+| `uv run --locked poe menu-rw-pontos` | **1** gera uma rede procedural e **2** plota. [Parâmetros e saídas](src/cavegen/tools/random_walk_points/README.md#como-rodar) |
+| `uv run --locked poe menu-ca-geodos` | **1** gera com geodos e **2** plota. [Parâmetros e saídas](src/cavegen/tools/ca_geodes/README.md#como-rodar) |
+| `uv run --locked --extra centreline poe menu-dados` | **1** voxeliza uma nuvem inteira e **2** abre o submenu de recortes. [Opções e formatos](docs/preparacao-volumes.md#piloto-local-de-recortes-por-galeria) |
+| `uv run --locked --extra ui poe ui` | Na barra lateral, escolha a origem da seed, peso e borda. Confira a simulação nas abas **3D**, **Cortes 2D** e **Evolução**. |
+
+Os menus de terminal usam **0** para sair ou voltar. A [busca genética ou
+aleatória do CA](src/cavegen/generators/cellular_automata/genetico/README.md#o-pipeline)
+roda por atalho e pede grades reais de superfície em `genetico/1_entrada/`,
+ou uma pasta indicada por `--entrada`.
 
 ## Primeiro teste pela CLI
-
-**Pendente:** a importação falha até a integração do CA ao benchmark.
 
 Gere volumes de Random Walk e Cellular Automata na grade padrão `64³`:
 
 ```bash
-uv run python -m cavegen.benchmark.run_generation_benchmark \
+uv run --locked poe benchmark \
   --config configs/experiments/baseline_64.yaml \
   --out results/csv/experiments.csv
 ```
@@ -314,7 +288,7 @@ escritor por vez; não aponte o novo benchmark para a tabela histórica.
 Para consultar as flags sem gerar dados:
 
 ```bash
-uv run python -m cavegen.benchmark.run_generation_benchmark --help
+uv run --locked poe benchmark --help
 ```
 
 ## API Python para scripts e notebooks
@@ -354,11 +328,11 @@ está na opção `3` do menu; não tem uma CLI própria. Sua variante é
 Para automatizar a geração, use
 `cavegen.benchmark.run_generation_benchmark.run(config_path, out_csv)` ou
 `run_configuration(config, out_csv)` com um dicionário equivalente ao YAML.
-O Random Walk individual `generate_random_walk` retorna `Volume3D`. O CA atual
-expõe `cellular_automata`, que recebe uma matriz e retorna matriz e histórico;
-a adaptação ao contrato `Volume3D` do benchmark ainda está pendente. A
-persistência isolada usa `save_volume_npz` e
-`load_volume_npz` de `cavegen.datastream.voxel_io`.
+O Random Walk e `generate_cellular_automata` retornam `Volume3D`. O CA
+estrutural aplica a regra de 26 vizinhos e borda sólida por padrão. O menu
+experimental do Felipe usa `cellular_automata`, que inclui a célula na
+contagem e retorna a matriz e o histórico. A persistência isolada usa
+`save_volume_npz` e `load_volume_npz` de `cavegen.datastream.voxel_io`.
 
 Os leitores de point clouds são APIs incrementais, não comandos independentes:
 
@@ -389,14 +363,11 @@ continue limitada. A voxelização PLY tem a CLI documentada a seguir;
 normalização e voxelização independentes do formato estão em
 `cavegen.core.normalization` e `cavegen.core.voxelization`.
 
-Neste checkout, esse comando e o menu `python -m cavegen` ainda não rodam: o
-benchmark importa `generate_cellular_automata`, ausente no pacote do CA, e o
-Felipe vai escrever essa integração separadamente. O lado do Random Walk já usa
-`caverna` e `raio_voxels` (grade cúbica com lado maior que 5). Para gerar só o
-Random Walk, ver [`docs/random-walk.md`](docs/random-walk.md):
+O Random Walk usa `caverna` e `raio_voxels` em grade cúbica com lado maior
+que 5. Para executá-lo individualmente, consulte o [guia do Random Walk](docs/random-walk.md).
 
 ```bash
-uv run python -m cavegen.generators.random_walk.generator [seed] [lado] [raio|proporcional]
+uv run --locked poe gerar-rw [seed] [lado] [raio|proporcional]
 ```
 
 ## Voxelização direta de superfície para diagnóstico
@@ -406,7 +377,7 @@ execute uma primeira passagem em baixa resolução. O leitor processa o arquivo
 em lotes, portanto não carrega toda a nuvem na memória:
 
 ```bash
-uv run python -m cavegen.datastream.run_reference_voxelization \
+uv run --locked poe voxelizar \
   --ply /caminho/para/elaphes_cave.ply \
   --bounds data/params/elaphes_xyz_bounds.json \
   --shape 32 32 32 \
@@ -432,7 +403,7 @@ de dados processados e não faz parte do Git.
 Para preparar nuvens XYZ, PLY, F32 ou LAS pelo menu independente dos geradores:
 
 ```bash
-.venv/bin/python -m cavegen.datastream
+uv run --locked --extra centreline poe menu-dados
 ```
 
 Para recortes de galeria, escolha a opção **2** e use a configuração JSON
@@ -490,28 +461,23 @@ para outra caverna. Coordenadas e limites seguem o contrato `float32` do
 pipeline; coordenadas georreferenciadas muito grandes podem perder detalhes
 pequenos nessa precisão e devem ter sua origem local definida antes da leitura.
 
-Na raiz do repositório, ajuste os caminhos e execute:
+Na raiz do repositório, ajuste os caminhos e execute em primeiro plano:
 
 ```bash
-mkdir -p results/logs data/processed/references/nova_caverna
-nohup .venv/bin/python -u -m cavegen.datastream.run_reference_voxelization \
+uv run --locked poe voxelizar \
   --input "/caminho/no/HD/nova_caverna.xyz" \
   --shape 64 64 64 \
   --batch-size 65536 \
   --progress-every 1000000 \
   --output data/processed/references/nova_caverna/surface_64.npz \
-  --interior-output data/processed/references/nova_caverna/interior_64.npz \
-  > results/logs/nova_caverna_surface_64.log 2>&1 < /dev/null &
-echo $! > results/logs/nova_caverna_surface_64.pid
+  --interior-output data/processed/references/nova_caverna/interior_64.npz
 ```
 
-O `-u` mantém o log atualizado sem buffer de saída; `nohup` permite fechar o
-terminal sem enviar SIGHUP ao processo. Acompanhe com
-`tail -f results/logs/nova_caverna_surface_64.log` (Ctrl+C encerra apenas o
-acompanhamento). Para interromper a geração, use
-`kill "$(cat results/logs/nova_caverna_surface_64.pid)"` enquanto esse PID
-ainda corresponder à execução. O log anuncia a passagem de limites e o progresso
-da voxelização, a cada milhão de pontos em ambas as passagens.
+Para rodar em segundo plano no Windows, Linux ou macOS, abra
+`uv run --locked poe menu-dados`, escolha **1 — Voxelizar nuvem inteira**,
+preencha as mesmas opções e escolha **2 — Segundo plano** ao confirmar.
+O menu imprime o comando para acompanhar o log e salva o PID em `surface.pid`
+na pasta da execução.
 
 Para outra resolução da mesma nuvem, acrescente
 `--bounds data/processed/references/nova_caverna/surface_64.bounds.json`
@@ -578,7 +544,7 @@ do tempo de geração.
 ## Exportação de volumes gerados para malha
 
 ```bash
-uv run python -m cavegen.meshing.export_mesh \
+uv run --locked poe exportar-malha \
   --input results/volumes/EXPERIMENT_ID/random_walk_RUN_ID.npz \
   --output results/meshes/random_walk_seed_0.obj
 ```
@@ -593,23 +559,27 @@ ao lado do volume. Abra o HTML no navegador. Acima de 120.000 voxels de ar,
 a figura mostra uma amostra. As métricas usam o volume completo.
 
 ```bash
-uv run python -m cavegen.tools.plot_volumes caminho/do/volume.npz
+uv run --locked poe plot-volume caminho/do/volume.npz
 ```
 
-Para os resultados numerados dos menus, use `uv run poe menu-ca` ou
-`uv run poe menu-rw`. As figuras desses menus incluem os dados próprios
+Para os resultados numerados dos menus, use `uv run --locked poe menu-ca` ou
+`uv run --locked poe menu-rw`. As figuras desses menus incluem os dados próprios
 de cada gerador, como o histórico do CA ou os caminhos do Random Walk.
+Para gerar diretamente o HTML do resultado **1** do CA, use
+`uv run --locked poe plot-ca 1 altura`.
+Para gerar diretamente o HTML do resultado **1** do CA, use
+`uv run --locked poe plot-ca 1 altura`.
 
 ## Interfaces legadas e frentes futuras
 
 | Interface | Como acessar | Estado e limite |
 | --- | --- | --- |
-| Resumo estatístico legado | `uv run python -m cavegen.benchmark.summarize_results --input results/csv/baseline_32.csv --output results/csv/baseline_32_summary.csv` | Agrupa apenas por algoritmo. Usar somente um conjunto homogêneo; não resumir diretamente o CSV central com variantes/experimentos misturados. O destino é regravado. |
-| IoU genérica | `uv run python -m cavegen.benchmark.run_iou_benchmark --reference CAMINHO_VOID_VALIDADO.npz --generated-dir PASTA_DO_EXPERIMENTO --out results/csv/iou.csv` | Exige volumes de vazio comparáveis, alinhados e com mesmo shape. Lê NPZ diretamente na pasta indicada, sem recursão; destino regravado. Não usar a superfície do Elaphes. Fora do benchmark atual. |
+| Resumo estatístico legado | `uv run --locked poe resumir-benchmark --input results/csv/baseline_32.csv --output results/csv/baseline_32_summary.csv` | Agrupa apenas por algoritmo. Usar somente um conjunto homogêneo; não resumir diretamente o CSV central com variantes/experimentos misturados. O destino é regravado. |
+| IoU genérica | `uv run --locked poe benchmark-iou --reference CAMINHO_VOID_VALIDADO.npz --generated-dir PASTA_DO_EXPERIMENTO --out results/csv/iou.csv` | Exige volumes de vazio comparáveis, alinhados e com mesmo shape. Lê NPZ diretamente na pasta indicada, sem recursão; destino regravado. Não usar a superfície do Elaphes. Fora do benchmark atual. |
 | GAN: preflight | [Comando para o fold ativo](docs/plano-redes-neurais.md#piloto-ativo-de-27112026) | Verifica os recortes do manifesto. A otimização exige `--train`. |
-| Treino PCGRL | `uv run python -m cavegen.training.train_pcgrl` | Placeholder: encerra com mensagem, sem treinar. |
+| Treino PCGRL | `uv run --locked poe treinar-pcgrl` | Placeholder: encerra com mensagem, sem treinar. |
 | Colab GAN | [Orientações de notebooks](notebooks/colab/README.md) | Template com treino e avaliação desativados. Notebooks de ocupação e SDF usados no piloto. |
-| Menu experimental do CA | `uv run python -m cavegen.generators.cellular_automata.menu` | Disponível no pacote, com API própria; integração ao benchmark pendente. |
+| Menu experimental do CA | `uv run --locked poe menu-ca` | Usa a regra experimental do Felipe, com parâmetros próprios. |
 | Reconstrução e linha central do Elaphes | Branch `experiment/elaphes-meshing` | Comandos e artefatos descritos na documentação daquela branch; não são etapas exigidas na avaliação atual. |
 
 As CLIs com `argparse` oferecem `--help`: geração, voxelização de superfície,
@@ -618,8 +588,6 @@ ajuda. APIs Python e scripts de plotagem não compartilham essas mesmas flags.
 
 ## Roteiro de reprodução do experimento
 
-**Pendente:** execute o roteiro após corrigir a integração do CA ao benchmark.
-
 1. Registrar a revisão e o estado do código com `git rev-parse HEAD` e
    `git status --short`. Para outra máquina reproduzir as mudanças, usar uma
    revisão commitada; `-dirty` não substitui um snapshot do código.
@@ -627,7 +595,7 @@ ajuda. APIs Python e scripts de plotagem não compartilham essas mesmas flags.
    seção de validação. Em outras instalações, registrar as versões efetivas.
 3. Conferir `configs/experiments/baseline_64.yaml`: shape, seeds e parâmetros.
    Não alterar o YAML entre execuções que deveriam reproduzir o mesmo caso.
-4. Executar `uv run python -m cavegen.benchmark.run_generation_benchmark`
+4. Executar `uv run --locked poe benchmark`
    ou escolher a opção `2` do menu com o mesmo YAML e destino CSV.
 5. Consultar `results/csv/experiments.csv` pela opção `4` ou por um leitor CSV.
    Cada linha identifica experimento, execução, versões, seed, argumentos,

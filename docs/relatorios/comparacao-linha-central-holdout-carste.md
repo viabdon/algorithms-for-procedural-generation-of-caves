@@ -65,7 +65,7 @@ Somando os recortes e as junções, foram **53 volumes em cada condição**. A t
 Execute na raiz, com os LAS e grafos nos caminhos da configuração. Podem ser usados caminhos absolutos no JSON para apontar aos arquivos do HD.
 
 ```powershell
-.\.venv\Scripts\python.exe -m cavegen.datastream.compare_centrelines --jobs 4
+uv run --locked --extra centreline poe comparar-linhas --jobs 4
 ```
 
 O comando salva `protocolo.json` na raiz do ensaio e registra `entrada.json`, `recortes/plan.json`, `resultado.json`, a auditoria e a triagem de junções por método e levantamento em `data/processed/experiments/holdout_carste_linha_central/`. A opção `--method` executa apenas `racine` ou `random_walk`. Para trocar a configuração, informe uma pasta `--output` nova. As prévias e os volumes deste ensaio são artefatos locais. Para recriar os HTMLs em outro checkout, informe o `cloud.ply` do recorte na opção **6 → 2**. [Resumo local com identificadores dos pares](../../data/processed/experiments/holdout_carste_linha_central/comparacao.json)

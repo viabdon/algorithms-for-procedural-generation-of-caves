@@ -1,9 +1,9 @@
 """Etapa 3 do pipeline do GA: a busca (GA ou busca aleatória de controle) nos campos.
 
-    uv run python -m cavegen.generators.cellular_automata.genetico.busca                    # GA
-    uv run python -m cavegen.generators.cellular_automata.genetico.busca --metodo aleatoria
-    uv run python -m cavegen.generators.cellular_automata.genetico.busca --cavernas elaphes
-    uv run python -m cavegen.generators.cellular_automata.genetico.busca --orcamento 100 --seed 2
+    uv run --locked poe ga-busca                    # GA
+    uv run --locked poe ga-busca --metodo aleatoria
+    uv run --locked poe ga-busca --cavernas elaphes
+    uv run --locked poe ga-busca --orcamento 100 --seed 2
 
 Lê os campos de 2_campos/ (etapa 2, campos.py) e grava 3_resultados/ga_NNN.npz.
 Sem --cavernas, usa todas as cavernas de 1_entrada/; um nome escolhe uma delas,

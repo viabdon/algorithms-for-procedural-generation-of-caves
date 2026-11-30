@@ -47,7 +47,7 @@ Com os NPZ locais e PyTorch no ambiente, verifique o carregamento antes
 de iniciar um treino de ocupação:
 
 ```bash
-PYTHONPATH=src python -m cavegen.training.train_gan \
+uv run --locked --extra gan poe treinar-gan \
   --root data/processed \
   --splits docs/auditoria/gan/holdout_carste/splits.json \
   --fold holdout_carste

@@ -50,8 +50,8 @@
     docs/architecture.md. Com o flood fill, a rocha cercada de vazio viraria
     interno e ficaria positiva.
 
-    uv run python -m cavegen.tools.sdf.sdf [superficie.npz] [--limiar -4] [--log 2]
-    uv run python -m cavegen.tools.sdf.sdf <tool>/results/result_001.npz --log 2
+    uv run --locked poe sdf [superficie.npz] [--limiar -4] [--log 2]
+    uv run --locked poe sdf <tool>/results/result_001.npz --log 2
 """
 import argparse
 import hashlib
@@ -321,7 +321,7 @@ def figura(sdf: np.ndarray, titulo: str, corte: float = CORTE_NEGATIVO,
 def main():
     parser = argparse.ArgumentParser(description="SDF de uma grade de superfície, manipulável.")
     parser.add_argument("superficie", nargs="?", type=Path, default=SUPERFICIE_ELAPHES,
-                        help="npz com surface_voxels, ou um resultado com o volume em matrix "
+                        help="NPZ de superfície ou volume em matrix, relativo à raiz ou absoluto "
                              "(padrão: Elaphes 64³)")
     parser.add_argument("--limiar", type=float, default=0.0,
                         help="valor do SDF onde o zero passa a ficar; -4 empurra 4 voxels "
@@ -329,6 +329,8 @@ def main():
     parser.add_argument("--log", dest="escala_log", type=float, default=None,
                         help="escala do logaritmo, aplicado depois do limiar (padrão: sem log)")
     args = parser.parse_args()
+    if not args.superficie.is_file():
+        parser.error(f"NPZ ausente: {args.superficie}. Gere a grade ou informe o caminho do arquivo.")
 
     destino = gravar_campo(args.superficie, args.limiar, args.escala_log)
     with np.load(destino) as dados:

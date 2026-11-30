@@ -7,7 +7,12 @@ import subprocess
 import sys
 from typing import TYPE_CHECKING
 
-from cavegen.datastream.run_reference_voxelization import format_shell_command, main as voxelize
+from cavegen.datastream.run_reference_voxelization import (
+    display_path as _short_path,
+    format_shell_command,
+    main as voxelize,
+    voxelization_command,
+)
 
 if TYPE_CHECKING:
     from cavegen.datastream.gallery_crop import GalleryCrop
@@ -22,12 +27,6 @@ def _path(value: str) -> Path:
     if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
         value = value[1:-1]
     return Path(value).expanduser().absolute()
-
-
-def _short_path(path: Path) -> str:
-    path = path.absolute()
-    cwd = Path.cwd()
-    return path.relative_to(cwd).as_posix() if path.is_relative_to(cwd) else str(path)
 
 
 def _integer(prompt: str, default: int, minimum: int = 1) -> int:
@@ -311,6 +310,7 @@ def main() -> None:
     try:
         while True:
             print("\nDatastream — preparação de nuvens e recortes")
+            print("Use caminhos relativos à raiz ou cole o caminho absoluto para arquivos externos.")
             print("1. Voxelizar nuvem inteira")
             print("2. Preparar recortes por galeria")
             print("0. Sair")
@@ -322,10 +322,9 @@ def main() -> None:
                 continue
             try:
                 arguments, folder = _prepare()
-                command = [sys.executable, "-u", "-m",
-                           "cavegen.datastream.run_reference_voxelization", *arguments]
+                command = voxelization_command(arguments)
                 command_shell = format_shell_command(command)
-                print("\nComando equivalente:\n" + command_shell)
+                print("\nComando equivalente (na raiz do repositório):\n" + command_shell)
                 mode = _choice("Execução (1 primeiro plano, 2 segundo plano, 0 cancelar)",
                                "1", ("0", "1", "2"))
                 if mode == "0":
@@ -338,7 +337,9 @@ def main() -> None:
                 if mode == "1":
                     voxelize(arguments)
                 else:
-                    folder.mkdir(parents=True, exist_ok=True)
+                    # Reuse the running environment for the detached worker, keeping its PID.
+                    worker = [sys.executable, "-u", "-m",
+                              "cavegen.datastream.run_reference_voxelization", *arguments]
                     log_path = folder / "surface.log"
                     detach = (
                         {"creationflags": subprocess.DETACHED_PROCESS}
@@ -346,7 +347,7 @@ def main() -> None:
                     )
                     with log_path.open("x", encoding="utf-8") as log:
                         process = subprocess.Popen(
-                            command, stdin=subprocess.DEVNULL, stdout=log,
+                            worker, stdin=subprocess.DEVNULL, stdout=log,
                             stderr=subprocess.STDOUT, **detach,
                         )
                     (folder / "surface.pid").write_text(str(process.pid) + "\n", encoding="utf-8")

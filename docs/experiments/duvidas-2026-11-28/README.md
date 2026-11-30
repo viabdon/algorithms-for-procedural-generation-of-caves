@@ -12,12 +12,21 @@ artigo como resultado, vale revisar o script correspondente.
 | [`grade_ga.py`](grade_ga.py), [`custo_ga.py`](custo_ga.py) | O GA acha melhor que o sorteio? Qual é o melhor ponto do espaço? | Dia 2 e pendências do GA |
 | [`campeoes_ga.py`](campeoes_ga.py) | Os campeões são decalque? Formam uma caverna conectada? | Dia 8 e pendências do GA |
 
-Rodar da raiz do projeto, com `uv run python docs/experiments/duvidas-2026-11-28/<script>`.
-`grade_ga.py` recebe o número de processos (`grade_ga.py 10`) e grava
-`grade_ga.json` ao lado dele, fora do Git. `custo_ga.py` lê esse arquivo.
-`grade_ga.py` e `campeoes_ga.py` usam as grades de
-`cellular_automata/genetico/1_entrada/` e os campos de `2_campos/`, que ficam
-fora do Git.
+Execute os atalhos na raiz do repositório:
+
+```bash
+uv run --locked poe ensaio-tubo-rw
+uv run --locked poe ensaio-comportamento-ca
+uv run --locked poe ensaio-grade-ga 10
+uv run --locked poe ensaio-custo-ga
+uv run --locked poe ensaio-campeoes-ga
+uv run --locked poe ensaio-escala-log
+```
+
+`ensaio-grade-ga` recebe o número de processos e grava `grade_ga.json` ao
+lado dos scripts, fora do Git. `ensaio-custo-ga` lê esse arquivo.
+`ensaio-grade-ga` e `ensaio-campeoes-ga` precisam das grades de
+`genetico/1_entrada/` e dos campos de `genetico/2_campos/`, também fora do Git.
 
 ## 1. Túnel mais grosso no Random Walk procedural
 

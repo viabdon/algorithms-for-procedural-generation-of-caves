@@ -189,7 +189,7 @@ def _evaluate(session: _Session) -> None:
     rows = _recent_records(session, 10)
     _display_rows(session, rows)
     while True:
-        raw = _answer(session, "Número da lista ou caminho completo do NPZ")
+        raw = _answer(session, "Número da lista ou caminho do NPZ")
         if raw.isdigit() and 1 <= int(raw) <= len(rows):
             source = Path(rows[int(raw) - 1]["volume_path"])
             break
@@ -237,6 +237,7 @@ def _help(session: _Session) -> None:
         "5: troca CSV e pasta de geração interativa apenas durante esta sessão.\n"
         "6: mostra esta ajuda. 0: sai do programa.\n"
         "Enter aceita o padrão; :voltar ou Ctrl+C cancela a ação; EOF encerra.\n"
+        "Use caminhos relativos à raiz do projeto ou cole o caminho absoluto para arquivos externos.\n"
         "Unidades: spacing 1 1 1 usa voxels; outro spacing usa sua unidade declarada.\n"
         "Ausências de EDT nos casos degenerados aparecem como células vazias.\n"
         "Glossário e contratos: docs/metricas-estruturais.md."
@@ -259,7 +260,7 @@ def run_menu(
     csv_path, volumes_dir
         Initial session destinations, editable through option 5. Opening the
         menu or consulting results does not create files. Paths are relative
-        to the working directory unless explicitly absolute.
+        to the working directory unless explicitly absolute. The Poe task runs from the project root.
 
     Notes
     -----

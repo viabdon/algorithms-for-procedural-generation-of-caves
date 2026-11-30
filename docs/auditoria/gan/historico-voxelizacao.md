@@ -594,7 +594,7 @@ padrão falhou.
 
 Para reproduzir a rodada, use um inventário com os dois registros abaixo,
 ambos com `falha_anterior: ambiguous_passage`, e execute
-`python -m cavegen.datastream.junction_fallback INVENTARIO.json --recenter-axes --output PASTA_NOVA`.
+`uv run --locked poe reprocessar-juncoes INVENTARIO.json --recenter-axes --output PASTA_NOVA`.
 
 | Junção | Caminho do `crop.json` a partir de `data/processed/` |
 | --- | --- |

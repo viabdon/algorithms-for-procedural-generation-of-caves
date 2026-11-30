@@ -133,7 +133,7 @@ class BuscaSozinhaTests(ComPastas):
     def test_recusa_campo_que_falta_ou_desatualizado(self):
         mensagem = self.rodar_busca()
         self.assertIn("O campo de a não está em dia (falta)", mensagem)
-        self.assertIn("genetico.campos", mensagem)
+        self.assertIn("uv run --locked poe ga-campos", mensagem)
         self.preparar()
         gravar_grade(self.grade_b, 3.5)
         self.assertIn("O campo de b não está em dia (a grade da entrada mudou)",

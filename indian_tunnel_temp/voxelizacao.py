@@ -18,11 +18,11 @@
     4. Só a maior componente (vizinhança de 26) fica: o resto é ponto solto
        longe do túnel, como o outlier que foi zerado à mão no Elaphes.
 
-    uv run python indian_tunnel_temp/voxelizacao.py [lado]
+    uv run --locked poe indian-voxelizar [lado]
 """
+import argparse
 import hashlib
 import json
-import sys
 from datetime import date
 from pathlib import Path
 from time import perf_counter
@@ -42,6 +42,7 @@ PASTA_NPZ = PASTA / "npz"
 PASTA_PLOTS = PASTA / "plots"
 
 F32 = RAIZ / "data" / "raw" / "nasa" / "indian_tunnel.f32"
+F32_FULL = RAIZ / "data" / "raw" / "IndianTunnel" / "Full" / "IndianTunnel_full_1x.f32"
 LIMITES = RAIZ / "data" / "params" / "indian_tunnel_xyz_bounds.json"
 
 LADO_PADRAO = 64
@@ -73,28 +74,35 @@ def sha256(caminho: Path) -> str:
             h.update(bloco)
     return h.hexdigest()
 
-def carregar_limites() -> tuple[np.ndarray, np.ndarray]:
+def caminho_registrado(caminho: Path) -> str:
+    caminho = caminho.absolute()
+    return caminho.relative_to(RAIZ).as_posix() if caminho.is_relative_to(RAIZ) else str(caminho)
+
+
+def carregar_limites(f32: Path, limites: Path | None) -> tuple[np.ndarray, np.ndarray]:
     """
         Limites (x, y, z) da nuvem: lê o JSON, ou calcula e grava na primeira vez.
         O JSON segue o formato do elaphes_xyz_bounds.json.
     """
-    if LIMITES.exists():
-        dados = json.loads(LIMITES.read_text(encoding="utf-8"))
+    if limites is not None and limites.is_file():
+        dados = json.loads(limites.read_text(encoding="utf-8"))
         return (np.array(dados["min_xyz"], dtype=np.float32),
                 np.array(dados["max_xyz"], dtype=np.float32))
 
     inicio = perf_counter()
-    minimo, maximo = calculate_xyz_bounds(iter_f32_xyz(F32, LOTE))
+    minimo, maximo = calculate_xyz_bounds(iter_f32_xyz(f32, LOTE))
     segundos = perf_counter() - inicio
+    if limites is None:
+        return minimo, maximo
     dados = {
         "dataset": "NASA Indian Tunnel",
         "source": {
-            "path": F32.relative_to(RAIZ).as_posix(),
+            "path": caminho_registrado(f32),
             "original_name": "IndianTunnel_full_1x.f32",
             "format": "f32 (x, y, z, nir, r, g, b)",
-            "sha256": sha256(F32),
-            "size_bytes": F32.stat().st_size,
-            "vertex_count": count_f32_points(F32),
+            "sha256": sha256(f32),
+            "size_bytes": f32.stat().st_size,
+            "vertex_count": count_f32_points(f32),
         },
         "calculation": {
             "function": "cavegen.datastream.bounds.calculate_xyz_bounds",
@@ -110,10 +118,10 @@ def carregar_limites() -> tuple[np.ndarray, np.ndarray]:
         "normalization_note": ("These bounds apply to scanned surface coordinates. "
                                "They do not define a void volume. z is the vertical axis."),
     }
-    LIMITES.write_text(json.dumps(dados, indent=2) + "\n", encoding="utf-8")
+    limites.write_text(json.dumps(dados, indent=2) + "\n", encoding="utf-8")
     return minimo, maximo
 
-def voxelizar(lado: int, minimo: np.ndarray, maximo: np.ndarray) -> np.ndarray:
+def voxelizar(f32: Path, lado: int, minimo: np.ndarray, maximo: np.ndarray) -> np.ndarray:
     """
         Grade lado³ com 1 onde algum ponto da nuvem cai.
         lado: lado da grade.
@@ -122,7 +130,7 @@ def voxelizar(lado: int, minimo: np.ndarray, maximo: np.ndarray) -> np.ndarray:
     minimo_g, maximo_g = limites_girados(minimo, maximo)
     forma = (lado, lado, lado)
     lotes = (normalize_xyz_to_zyx_indices(girar(lote), minimo_g, maximo_g, forma)
-             for lote in iter_f32_xyz(F32, LOTE))
+             for lote in iter_f32_xyz(f32, LOTE))
     return voxelize_surface_zyx(lotes, forma)
 
 def maior_componente(superficie: np.ndarray) -> tuple[np.ndarray, int]:
@@ -145,19 +153,37 @@ def caminho_superficie(lado: int) -> Path:
     return PASTA_NPZ / f"indian_tunnel_surface_{lado}.npz"
 
 def main():
-    lado = int(sys.argv[1]) if len(sys.argv) > 1 else LADO_PADRAO
-    PASTA_NPZ.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description="Voxeliza a superfície do Indian Tunnel.")
+    parser.add_argument("lado", type=int, nargs="?", default=LADO_PADRAO)
+    parser.add_argument("--input", type=Path,
+                        help="F32 relativo à raiz ou caminho absoluto para arquivo externo")
+    parser.add_argument("--bounds", type=Path,
+                        help="JSON de limites da mesma nuvem, relativo à raiz ou absoluto")
+    parser.add_argument("--output", type=Path,
+                        help="Destino NPZ (padrão: indian_tunnel_temp/npz/indian_tunnel_surface_<lado>.npz)")
+    args = parser.parse_args()
+    if args.lado < 1:
+        parser.error("o lado precisa ser positivo")
+    f32 = args.input or next((path for path in (F32, F32_FULL)
+                              if path.is_file() and path.stat().st_size), F32)
+    if not f32.is_file() or not f32.stat().st_size:
+        parser.error(f"F32 ausente ou vazio: {f32}. Informe --input com o caminho da nuvem.")
+    if args.bounds is not None and not args.bounds.is_file():
+        parser.error(f"JSON de limites não encontrado: {args.bounds}")
+    limites = args.bounds if args.input is not None or args.bounds is not None else LIMITES
+    lado = args.lado
+    saida = args.output or caminho_superficie(lado)
+    saida.parent.mkdir(parents=True, exist_ok=True)
 
-    minimo, maximo = carregar_limites()
+    minimo, maximo = carregar_limites(f32, limites)
     inicio = perf_counter()
-    superficie, removidos = maior_componente(voxelizar(lado, minimo, maximo))
+    superficie, removidos = maior_componente(voxelizar(f32, lado, minimo, maximo))
 
-    saida = caminho_superficie(lado)
     save_surface_npz(superficie, saida, {
         "kind": "surface_voxels",
         "semantic": "true_means_observed_surface",
-        "source_f32": F32.relative_to(RAIZ).as_posix(),
-        "bounds_path": LIMITES.relative_to(RAIZ).as_posix(),
+        "source_f32": caminho_registrado(f32),
+        "bounds_path": caminho_registrado(limites) if limites is not None else None,
         "min_xyz": minimo.tolist(),
         "max_xyz": maximo.tolist(),
         "volume_shape_zyx": [lado] * 3,

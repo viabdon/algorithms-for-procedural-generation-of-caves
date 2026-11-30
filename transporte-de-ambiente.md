@@ -54,9 +54,9 @@ O projeto requer Python 3.10 ou superior. `pyproject.toml` é a fonte principal
 das dependências e `uv.lock` acompanha a resolução. A partir da raiz:
 
 ```bash
-uv sync
-uv run python -m unittest discover -s tests -v
-uv run python -m cavegen.datastream.run_reference_voxelization --help
+uv sync --locked
+uv run --locked --extra test --extra centreline --extra gan --extra ui poe test -v
+uv run --locked poe voxelizar --help
 git diff --check
 ```
 

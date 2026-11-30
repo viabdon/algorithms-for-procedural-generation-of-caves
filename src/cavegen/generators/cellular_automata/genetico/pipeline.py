@@ -7,9 +7,9 @@
         │  etapa 4, resultados.py: a lista legível e as figuras
     3_resultados/  ga_NNN.npz, ga_NNN_melhores.md e ga_NNN_relatorio.html
 
-    uv run python -m cavegen.generators.cellular_automata.genetico.pipeline
-    uv run python -m cavegen.generators.cellular_automata.genetico.pipeline --cavernas elaphes
-    uv run python -m cavegen.generators.cellular_automata.genetico.pipeline --orcamento 40 --forcar
+    uv run --locked poe ga
+    uv run --locked poe ga --cavernas elaphes
+    uv run --locked poe ga --orcamento 40 --forcar
 
 Sem --cavernas, usa todas as cavernas da entrada. Os campos que faltam ou
 estão desatualizados são refeitos antes da busca, e os em dia são

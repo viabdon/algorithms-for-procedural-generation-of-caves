@@ -404,7 +404,7 @@ original. A rotina usa a topologia do grafo fornecido ou estimado.
 Conexões omitidas pelo grafo continuam fora da busca.
 
 Para retomar um lote já diagnosticado, execute
-`python -m cavegen.datastream.junction_fallback INVENTARIO.json --output PASTA_NOVA`.
+`uv run --locked poe reprocessar-juncoes INVENTARIO.json --output PASTA_NOVA`.
 O inventário é uma lista de objetos com `config` (caminho do JSON
 do recorte) e `falha_anterior` (desfecho registrado no fluxo
 principal).

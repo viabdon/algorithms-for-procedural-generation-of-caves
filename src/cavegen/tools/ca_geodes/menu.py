@@ -3,7 +3,7 @@
 Gera a caverna a partir dos geodos do CA e plota a progressão das etapas.
 "enter = X" significa que apertar enter sem digitar nada aceita o valor X.
 
-    uv run python -m cavegen.tools.ca_geodes.menu
+    uv run --locked poe menu-ca-geodos
 """
 from cavegen.generators.cellular_automata.menu import explicar, perguntar
 from cavegen.metrics.connectivity import connected_components

@@ -9,7 +9,7 @@
     A forma da caverna vem dos waypoints, postos à mão sobre cavernas reais no
     projeto base; o random walk dá a irregularidade do trajeto entre eles.
 
-    uv run python -m cavegen.generators.random_walk.generator [seed] [lado] [raio|proporcional]
+    uv run --locked poe gerar-rw [seed] [lado] [raio|proporcional]
 """
 import sys
 from dataclasses import dataclass, replace

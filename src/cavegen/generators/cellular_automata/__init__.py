@@ -1,3 +1,4 @@
+from cavegen.generators.cellular_automata.baseline import generate_cellular_automata
 from cavegen.generators.cellular_automata.generator import (
     BorderTreatment,
     aplicar_peso,
@@ -34,6 +35,7 @@ __all__ = [
     "aplicar_peso",
     "cellular_automata",
     "contar_transicoes",
+    "generate_cellular_automata",
     "generate_seed_matrix",
     "importar_sdf",
     "iterate",

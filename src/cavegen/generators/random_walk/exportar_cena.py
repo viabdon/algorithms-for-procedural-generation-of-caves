@@ -24,8 +24,9 @@
     git clone --depth 1 https://github.com/freitasga/3D-Cave-Generation external/3D-Cave-Generation
     rm -rf external/3D-Cave-Generation/.git
 
-    uv run python -m cavegen.generators.random_walk.exportar_cena
+    uv run --locked poe importar-cena-rw
 """
+import argparse
 import re
 from pathlib import Path
 
@@ -176,7 +177,7 @@ def exportar(caminho_cena: Path = CENA, pasta: Path = PASTA_CAVERNAS) -> list[Pa
         destino = caminho_caverna(apelido(grafo.nome), pasta)
         cabecalho = (f"# Exportado de {caminho_cena.name} (projeto base, commit "
                      f"{COMMIT_DO_PROJETO_BASE}) por\n"
-                     "# uv run python -m cavegen.generators.random_walk.exportar_cena\n"
+                     "# uv run --locked poe importar-cena-rw\n"
                      "# Não editar à mão: refazer a exportação.\n")
         # O PyYAML grava float com repr, então a posição volta idêntica na leitura.
         corpo = yaml.safe_dump(para_dicionario(grafo, ordem), sort_keys=False,
@@ -186,8 +187,16 @@ def exportar(caminho_cena: Path = CENA, pasta: Path = PASTA_CAVERNAS) -> list[Pa
     return gravados
 
 def main():
-    for destino in exportar():
-        print(f"-> {destino.relative_to(RAIZ_DO_PROJETO)}")
+    parser = argparse.ArgumentParser(description="Exporta os waypoints de uma cena Unity.")
+    parser.add_argument("--cena", type=Path, default=CENA,
+                        help="arquivo .unity relativo à raiz ou absoluto se estiver fora")
+    parser.add_argument("--saida", type=Path, default=PASTA_CAVERNAS,
+                        help="pasta dos YAMLs (padrão: configs/random_walk)")
+    args = parser.parse_args()
+    if not args.cena.is_file():
+        parser.error(f"Cena ausente: {args.cena}. Informe --cena ou prepare a cópia em external/.")
+    for destino in exportar(args.cena, args.saida):
+        print(f"-> {destino}")
 
 if __name__ == "__main__":
     main()

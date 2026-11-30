@@ -17,7 +17,7 @@ data/processed/references/elaphes_surface_64.npz   grade 64³ (depth, height, wi
        npz/elaphes_surface_64_sdf[_limiarL][_logE].npz
 ```
 
-Os links `file:///` abrem no navegador (cole na barra de endereço). As figuras
+Os links para HTMLs são relativos a esta pasta. As figuras
 carregam o Plotly pela internet, então precisa estar online.
 
 ## Pastas
@@ -98,7 +98,7 @@ entra no plot: dos 262.144 voxels, ficam 28.321. Cada nível distinto do SDF
 vira um trace (o plotly só aceita uma opacidade por trace); no Elaphes são 89
 níveis.
 
-- [elaphes_surface_64_sdf.html](file:///C:/Users/Felipe%20Cruz/Desktop/CESUPA/TCC/code/algorithms-for-procedural-generation-of-caves/src/cavegen/tools/sdf/plots/elaphes_surface_64_sdf.html)
+- [elaphes_surface_64_sdf.html](plots/elaphes_surface_64_sdf.html)
 
 A EDT do scipy entra por enquanto. A implementação do artigo do Fuseiller
 (`articles/`) pode substituir `distancia_ate_borda()`: qualquer EDT exata dá o
@@ -176,7 +176,7 @@ A entrada vem da voxelização do PLY (que fica em `data/`, fora do git), da
 raiz do projeto:
 
 ```
-uv run python -m cavegen.datastream.run_reference_voxelization --ply data/raw/elaphes/elaphes_cave.ply --output data/processed/references/elaphes_surface_64.npz --shape 64 64 64
+uv run --locked poe voxelizar --ply data/raw/Elaphes/elaphes_cave.ply --output data/processed/references/elaphes_surface_64.npz --shape 64 64 64
 ```
 
 A voxelização devolve o outlier: zere o índice (60, 31, 13) da grade
@@ -185,21 +185,21 @@ A voxelização devolve o outlier: zere o índice (60, 31, 13) da grade
 Depois, o SDF (a inundação roda dentro dele):
 
 ```
-uv run python -m cavegen.tools.sdf.sdf [superficie.npz]                       # SDF base
-uv run python -m cavegen.tools.sdf.sdf [superficie.npz] --log 2               # o campo do GA (o peso)
-uv run python -m cavegen.tools.sdf.sdf [superficie.npz] --limiar -4            # zero a 4 voxels para fora
-uv run python -m cavegen.tools.sdf.sdf [superficie.npz] --limiar -4 --log 2    # e depois o log × 2
+uv run --locked poe sdf [superficie.npz]                       # SDF base
+uv run --locked poe sdf [superficie.npz] --log 2               # o campo do GA (o peso)
+uv run --locked poe sdf [superficie.npz] --limiar -4            # zero a 4 voxels para fora
+uv run --locked poe sdf [superficie.npz] --limiar -4 --log 2    # e depois o log × 2
 ```
 
 O campo do GA de outra caverna sai da grade de superfície dela, por exemplo
-`uv run python -m cavegen.tools.sdf.sdf indian_tunnel_temp/npz/indian_tunnel_surface_64.npz --log 2`,
+`uv run --locked poe sdf indian_tunnel_temp/npz/indian_tunnel_surface_64.npz --log 2`,
 que grava `npz/indian_tunnel_surface_64_sdf_log2.npz` (265 voxels positivos).
 No pipeline do GA quem faz isso é a etapa 2 (`genetico/campos.py`).
 
 Cada combinação grava um npz e um plot com o nome dela, e o SDF base continua
 com o mesmo nome de antes (`elaphes_surface_64_sdf.npz`), que é o peso padrão
 do CA. Um campo manipulado entra no CA como qualquer SDF:
-`uv run python -m cavegen.generators.cellular_automata.pesos cavegen/tools/sdf/npz/<campo>.npz`
+`uv run --locked poe importar-peso-ca src/cavegen/tools/sdf/npz/<campo>.npz`
 (sem passar outra escala de log, para não comprimir duas vezes).
 
 ### SDF do resultado de um gerador
@@ -209,7 +209,7 @@ uma ferramenta, com o volume em `matrix` (`True` = vazio). A `metadata` é
 opcional nesse caso. Os geradores gravam só o volume, e o SDF dele sai daqui:
 
 ```
-uv run python -m cavegen.tools.sdf.sdf src/cavegen/tools/random_walk_points/results/result_001.npz --log 2
+uv run --locked poe sdf src/cavegen/tools/random_walk_points/results/result_001.npz --log 2
 ```
 
 O nome do campo leva a pasta da ferramenta, porque os resultados de todas se
@@ -225,4 +225,4 @@ de 2 a 8 voxels em 3 de 12 seeds, o que o revisor encontrou em 28/11/2026. Com
 a erosão, o caminho é o mesmo do antigo `peso.py` da `random_walk_points`, e o
 `peso_005` do CA sai idêntico.
 
-O plot da inundação sozinha sai com `uv run python -m cavegen.tools.flood_fill.inundacao`.
+O plot da inundação sozinha sai com `uv run --locked poe inundar`.

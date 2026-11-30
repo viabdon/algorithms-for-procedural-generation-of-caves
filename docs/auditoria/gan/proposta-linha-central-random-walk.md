@@ -505,11 +505,10 @@ e os testes da rota principal falham com a contagem pura em setores de
    com o objeto `parameters` do
    [`plan.json` do Pablo](../../../data/processed/crop_plans/cascadedemotiers/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/plan.json),
    trocando `source` e `centreline` por
-   `../../../../raw/CascadeDeMotiers/MainGallery/...`. Depois:
-
-   ```bash
-   uv run python -c "from pathlib import Path; from cavegen.datastream.crop_planner import propose_crops; d = Path('data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev'); propose_crops(d / 'entrada.json', d / 'recortes')"
-   ```
+   `../../../../raw/CascadeDeMotiers/MainGallery/...`. Abra `uv run --locked poe menu-dados` e escolha **2 → 5 → 2**.
+   Informe o `entrada.json`, pressione Enter para manter o grafo do JSON e
+   indique `data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes`
+   como pasta nova.
 
 3. Rodar o ensaio. Na primeira vez, `--nuvem` e `--no` recortam a caixa
    de pontos da junção. O nó está nas coordenadas da nuvem, tirado de
@@ -517,7 +516,7 @@ e os testes da rota principal falham com a contagem pura em setores de
    `data/processed/experiments/juncoes_auto/recentramento_ancoras_003_023_16cm/resultados.json`.
 
    ```bash
-   uv run python -m cavegen.datastream.centreline_walk_trial --juncao juncao_003        --nuvem data/raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las        --no 2537657.327 1195235.534 775.26        --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes
+   uv run --locked poe ensaio-linha-rw --juncao juncao_003        --nuvem data/raw/CascadeDeMotiers/MainGallery/pointclouds/CascadeDeMotiers_MainGallery_sampled_5cm_PCV_normals_classified_georef.las        --no 2537657.327 1195235.534 775.26        --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes
    # Controle: --juncao juncao_023 --no 2537858.786 1195201.517 769.226
    ```
 

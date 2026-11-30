@@ -25,7 +25,7 @@
     2: interno, vazio que não encosta em rocha.
     Fora da grade conta como rocha.
 
-    uv run python -m cavegen.generators.random_walk.voxelizacao [seed] [lado] [raio|proporcional]
+    uv run --locked poe voxelizar-rw [seed] [lado] [raio|proporcional]
 """
 import sys
 from itertools import pairwise

@@ -5,7 +5,7 @@
     caminhos: as linhas da caminhada e os waypoints, nos eixos da Unity.
     classificacao: a grade escavada, borda translúcida e interno opaco.
 
-    uv run python -m cavegen.generators.random_walk.plot <resultado> [caminhos|classificacao]
+    uv run --locked poe plot-rw <resultado> [caminhos|classificacao]
 """
 import sys
 from itertools import pairwise

@@ -24,7 +24,7 @@
     O caminho sai em pontos nos eixos da Unity (x, y, z). Os pontos de todas
     as ligações vão juntos num array só, com o índice de início de cada uma.
 
-    uv run python -m cavegen.generators.random_walk.caminhada [seed]
+    uv run --locked poe caminhar-rw [seed]
 """
 import sys
 from itertools import product

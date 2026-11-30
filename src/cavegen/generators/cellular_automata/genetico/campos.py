@@ -12,8 +12,8 @@ Um campo é refeito quando falta, quando a grade da entrada mudou (o sha256
 dela fica gravado no campo) ou quando a versão do cálculo do SDF mudou
 (VERSAO_SDF); senão é reaproveitado. --forcar refaz todos os escolhidos.
 
-    uv run python -m cavegen.generators.cellular_automata.genetico.campos
-    uv run python -m cavegen.generators.cellular_automata.genetico.campos --forcar
+    uv run --locked poe ga-campos
+    uv run --locked poe ga-campos --forcar
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ CAMPOS_DIR = PASTA / "2_campos"
 LIMIAR, ESCALA_LOG = 0.0, 2.0
 SUFIXO_GRADE = "_surface_64"
 SUFIXO_CAMPO = nome_do_campo("", LIMIAR, ESCALA_LOG)  # "_sdf_log2"
-COMANDO = "uv run python -m cavegen.generators.cellular_automata.genetico.campos"
+COMANDO = "uv run --locked poe ga-campos"
 
 def sha256(caminho: Path) -> str:
     return hashlib.sha256(Path(caminho).read_bytes()).hexdigest()

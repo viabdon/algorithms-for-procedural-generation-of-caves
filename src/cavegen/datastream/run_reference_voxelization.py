@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import shlex
 import subprocess
@@ -42,6 +43,18 @@ def format_shell_command(command: list[str]) -> str:
         quoted = ["'" + argument.replace("'", "''") + "'" for argument in command]
         return "& " + " ".join(quoted)
     return shlex.join(command)
+
+
+def voxelization_command(arguments: list[str]) -> list[str]:
+    """Return the documented CLI command for replaying a voxelization."""
+    return ["uv", "run", "--locked", "poe", "voxelizar", *arguments]
+
+
+def display_path(path: Path) -> str:
+    """Show paths inside the working directory relative to it."""
+    path = Path(os.path.abspath(path))
+    cwd = Path.cwd()
+    return path.relative_to(cwd).as_posix() if path.is_relative_to(cwd) else str(path)
 
 
 def run(
@@ -259,16 +272,15 @@ def main(argv: list[str] | None = None) -> None:
     except (OSError, subprocess.CalledProcessError):
         pass
     effective_arguments = [
-        "--input", str(Path(args.source_path).resolve()), "--bounds", str(Path(bounds_path).resolve()),
+        "--input", display_path(Path(args.source_path)), "--bounds", display_path(Path(bounds_path)),
         "--shape", *map(str, volume_shape), "--batch-size", str(args.batch_size),
-        "--progress-every", str(args.progress_every), "--output", str(outputs[0]),
+        "--progress-every", str(args.progress_every), "--output", display_path(Path(args.output)),
     ]
     if args.interior_output:
-        effective_arguments += ["--interior-output", str(outputs[1])]
+        effective_arguments += ["--interior-output", display_path(Path(args.interior_output))]
     if args.report_slices:
         effective_arguments += ["--report-slices"]
-    command = [sys.executable, "-u", "-m",
-               "cavegen.datastream.run_reference_voxelization", *effective_arguments]
+    command = voxelization_command(effective_arguments)
     receipt = {
         "schema": "reference-voxelization-run-v1", "status": "completed",
         "started_at_utc": started_at, "elapsed_seconds": perf_counter() - start,

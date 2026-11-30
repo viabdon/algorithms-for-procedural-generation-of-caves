@@ -3,7 +3,7 @@
 Gera a rede de veios com pontos sorteados e plota a progressão das etapas.
 "enter = X" significa que apertar enter sem digitar nada aceita o valor X.
 
-    uv run python -m cavegen.tools.random_walk_points.menu
+    uv run --locked poe menu-rw-pontos
 """
 import numpy as np
 

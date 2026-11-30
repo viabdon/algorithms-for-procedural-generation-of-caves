@@ -1,7 +1,7 @@
 """Trial of the random-walk centreline on one junction, with metrics and a Plotly preview.
 
 Example (the first run also cuts the cloud box around the node given in source XYZ):
-    uv run python -m cavegen.datastream.centreline_walk_trial --juncao juncao_003 \
+    uv run --locked poe ensaio-linha-rw --juncao juncao_003 \
         --nuvem data/raw/CascadeDeMotiers/MainGallery/pointclouds/CLOUD.las \
         --no 2537657.327 1195235.534 775.26 \
         --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes

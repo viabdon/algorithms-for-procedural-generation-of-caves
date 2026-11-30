@@ -230,7 +230,7 @@ class EscolhaDasCavernasRevisorTests(ComPastasRevisor):
         except KeyError as erro:
             self.fail(f"traceback em vez de erro do parser: KeyError {erro}")
         self.assertIsNone(destino)
-        self.assertIn("genetico.campos", mensagem)
+        self.assertIn("uv run --locked poe ga-campos", mensagem)
 
 
 class RastreabilidadeRevisorTests(ComPastasRevisor):

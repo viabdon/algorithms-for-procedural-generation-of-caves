@@ -133,17 +133,20 @@ O peso guia o CA do mesmo jeito que o do Elaphes: a sensibilidade controla a esp
 - **Faixa dos parâmetros.** `generate_random_walk` aceita `weight`, `k` e `spacer` contínuos e fora das faixas do C# (`weight` em [0,1; 1], `k` e `spacer` inteiros em [1, 30]). Se o ajuste genético buscar nesses parâmetros, precisa respeitar essas faixas para o gerador continuar sendo o do projeto base. Decisão pendente com o Pablo.
 - **Forma vem dos waypoints.** Os waypoints foram postos à mão sobre cavernas reais (Knotlow, Upper Long Churns, Odins Mine). Métricas de semelhança do Random Walk medem em boa parte os waypoints, e usar alguma dessas cavernas como referência de avaliação seria vazamento. Ver [ajustes metodológicos](methodology-adjustments.md#3-extensões-condicionadas-e-neurais).
 - **Caverna do protocolo.** O padrão é `knotlow_cavern`; a caverna usada no benchmark precisa ser combinada com o Pablo.
-- **Benchmark.** `run_generation_benchmark.py` e `python -m cavegen` já chamam o gerador com `caverna` e `raio_voxels`, mas ainda não importam neste checkout, por falta da integração do CA, que o Felipe fará separadamente. O gerador recusa grade não cúbica ou com lado até 5, então uma configuração do benchmark com Random Walk precisa respeitar isso.
+- **Benchmark.** `uv run --locked poe benchmark` e a opção **1 → Random Walk** de `uv run --locked poe menu` usam `caverna` e `raio_voxels`. A grade deve ser cúbica, com lado maior que 5.
 - **Caminho dos grafos.** `configs/random_walk/` é encontrado por caminho relativo ao arquivo (`Path(__file__).parents[4]`): funciona rodando do repositório ou de instalação editável, não de um pacote instalado fora dele.
 - **Escala.** O raio padrão de 1,5 voxel em 64³ deixa o túnel ~5x mais grosso, em proporção, que o original (ver a etapa 3).
 
 ## Menu
 
+Abra `uv run --locked poe menu-rw`. Escolha **1** para gerar, **2** para
+selecionar um resultado gravado e plotar, ou **0** para sair.
+
 Como o do CA: gera uma caverna escolhendo caverna, seed, lado, raio e, opcionalmente, `weight`, `k` e `spacer` (limitados às faixas do Inspector no C#: `weight` 0,1 a 1, `k` e `spacer` 1 a 30), grava `results/result_000.npz` medindo com o `track_resources` e plota os caminhos ou a grade classificada.
 
 ```bash
-uv run python -m cavegen.generators.random_walk.menu
-uv run python -m cavegen.generators.random_walk.plot <resultado> [caminhos|classificacao]
+uv run --locked poe menu-rw
+uv run --locked poe plot-rw <resultado> [caminhos|classificacao]
 ```
 
 ## Como regenerar
@@ -151,9 +154,9 @@ uv run python -m cavegen.generators.random_walk.plot <resultado> [caminhos|class
 Da raiz do projeto. As etapas da linha de comando rodam as quatro cavernas; `voxelizacao` lê os caminhos gravados por `caminhada`.
 
 ```bash
-uv run python -m cavegen.generators.random_walk.caminhada [seed]
-uv run python -m cavegen.generators.random_walk.voxelizacao [seed] [lado] [raio|proporcional]
-uv run python -m cavegen.generators.random_walk.generator [seed] [lado] [raio|proporcional]
+uv run --locked poe caminhar-rw [seed]
+uv run --locked poe voxelizar-rw [seed] [lado] [raio|proporcional]
+uv run --locked poe gerar-rw [seed] [lado] [raio|proporcional]
 ```
 
 `generator` não depende das etapas anteriores: grava o `Volume3D` de cada caverna com `save_volume_npz`.
@@ -161,9 +164,13 @@ uv run python -m cavegen.generators.random_walk.generator [seed] [lado] [raio|pr
 Para refazer a exportação dos grafos, com o projeto base em `external/3D-Cave-Generation`:
 
 ```bash
-git clone --depth 1 https://github.com/freitasga/3D-Cave-Generation external/3D-Cave-Generation
-rm -rf external/3D-Cave-Generation/.git
-uv run python -m cavegen.generators.random_walk.exportar_cena
+git clone https://github.com/freitasga/3D-Cave-Generation external/3D-Cave-Generation
+git -C external/3D-Cave-Generation checkout 7a6c617
+uv run --locked poe importar-cena-rw
 ```
+
+Se a cena original já estiver disponível no HD, use `--cena` com o caminho
+absoluto do `SampleScene.unity` da revisão usada. Para conferir a exportação
+sem substituir os grafos do checkout, use `--saida tmp/waypoints`.
 
 Ver [arquitetura](architecture.md), [roadmap](roadmap.md) e tarefas de [Felipe](tarefas-felipe-sdf-ca.md) e [Pablo](tarefas-pablo-reconstrucao-modelos.md).

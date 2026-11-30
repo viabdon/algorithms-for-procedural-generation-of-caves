@@ -6,9 +6,14 @@ interior por flood fill. Os arquivos brutos são lidos diretamente, inclusive de
 um HD externo. O processamento é determinístico para uma mesma entrada,
 configuração e implementação; não há seed aleatória nesta preparação.
 
+Nos menus e na CLI, use caminhos relativos à raiz do checkout. Para arquivos
+fora dele, cole o caminho absoluto, por exemplo `D:/Dados de campo/caverna.las`.
+Em configurações de recortes, caminhos relativos partem da pasta do próprio
+JSON. Use barras `/` no JSON em qualquer sistema.
+
 ## Piloto local de recortes por galeria
 
-Na raiz do repositório, abra `.venv/bin/python -m cavegen.datastream` e
+Na raiz do repositório, abra `uv run --locked --extra centreline poe menu-dados` e
 escolha **2 — Preparar recortes por galeria**. A opção **1** do submenu lista
 as nuvens do HD (a pasta pode ser alterada). Copie o
 [modelo JSON](../configs/crops/gallery.template.json) para um arquivo por
@@ -61,7 +66,7 @@ se alguma abertura correspondia à continuação de uma passagem.
 
    | Opção | Entrada e saída |
    | --- | --- |
-   | **1. Calcular do zero** | Executa a implementação local de contração laplaciana e árvore geradora mínima inspirada no fluxo de Racine et al. Instale o extra com `uv sync --locked --extra centreline`. O plano salva `centreline.npz`. |
+   | **1. Calcular do zero** | Executa a implementação local de contração laplaciana e árvore geradora mínima inspirada no fluxo de Racine et al. Abra o menu com `uv run --locked --extra centreline poe menu-dados`. O plano salva `centreline.npz`. |
    | **2. Usar uma linha existente** | Informe um NPZ com `nodes_xyz` e `edges` ou um `*_nodes_from_LBC.txt` com o `*_links_from_LBC.txt` na mesma pasta. Enter aceita o caminho indicado no JSON. O grafo precisa estar nas coordenadas da nuvem. |
    | **3. Refinar com Random Walk** | Usa o caminho `centreline` do JSON como guia. Com esse campo vazio, calcula o guia em CPU e salva `centreline_racine.npz`. A linha usada nos recortes fica em `centreline_random_walk.npz`. O plano registra o guia, os parâmetros e quais ramos foram refinados. |
 
@@ -295,7 +300,7 @@ Para repetir só a reclassificação e as retiradas usando os NPZs já
 salvos, sem reler a nuvem, execute na raiz do projeto:
 
 ```bash
-.venv/bin/python -m cavegen.datastream.gallery_reports CAMINHO_DA_RESOLUCAO
+uv run --locked poe diagnosticar-recorte CAMINHO_DA_RESOLUCAO
 ```
 
 O comando grava `relatorio_volume/checks_replay.csv`. Para repetir também a
@@ -319,7 +324,7 @@ instalação do [README](../README.md). Para usar a resolução versionada das
 dependências, execute `uv sync --locked`. O comando curto do menu é:
 
 ```bash
-.venv/bin/python -m cavegen.datastream
+uv run --locked --extra centreline poe menu-dados
 ```
 
 O menu da datastream funciona independentemente do menu de benchmark e da
@@ -407,7 +412,7 @@ A sintaxe é a mesma para todas as nuvens. Ajuste o caminho, o nome da pasta e a
 extensão de entrada; o formato é selecionado automaticamente:
 
 ```bash
-.venv/bin/python -u -m cavegen.datastream.run_reference_voxelization \
+uv run --locked poe voxelizar \
   --input "/caminho/no/HD/caverna.ply" \
   --shape 64 64 64 \
   --batch-size 65536 \
@@ -509,7 +514,7 @@ geométrica do interior candidato.
 ## Verificações automatizadas
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -v
+uv run --locked --extra test poe test -v
 ```
 
 Os testes cobrem leitura XYZ/LAS, marcos de progresso, geração de interior para os

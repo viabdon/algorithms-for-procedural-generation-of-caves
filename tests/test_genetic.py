@@ -711,7 +711,7 @@ class ExecutarTests(unittest.TestCase):
                 mensagem = erro_do_main("--cavernas", str(caminho), "--saida", self.saida)
                 self.assertIn(trecho, mensagem)
                 self.assertIn("log x2 e sem limiar", mensagem)
-                self.assertIn("genetico.campos", mensagem)  # o comando da etapa 2
+                self.assertIn("uv run --locked poe ga-campos", mensagem)  # o comando da etapa 2
 
     def test_caverna_nao_cubica_falha_dizendo_qual(self):
         torta = gravar_campo(self.pasta / "torta_sdf_log2.npz",
@@ -722,7 +722,7 @@ class ExecutarTests(unittest.TestCase):
     def test_caverna_que_falta_ou_repetida(self):
         mensagem = erro_do_main("--cavernas", str(self.pasta / "nada_sdf_log2.npz"))
         self.assertIn("não existe", mensagem)
-        self.assertIn("genetico.campos", mensagem)
+        self.assertIn("uv run --locked poe ga-campos", mensagem)
         mensagem = erro_do_main("--cavernas", str(self.esfera), str(self.esfera))
         self.assertIn("repetida", mensagem)
 

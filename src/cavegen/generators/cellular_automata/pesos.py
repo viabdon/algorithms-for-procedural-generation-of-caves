@@ -5,9 +5,9 @@ convenção de sinal anotadas. O SDF original continua onde foi calculado. A có
 pode ser comprimida com um logaritmo (comprimir_log, de cavegen.sdf.manipulacao),
 para o peso crescer menos à medida que a célula se afasta da superfície.
 
-    uv run python -m cavegen.generators.cellular_automata.pesos [caminho_do_sdf.npz] [escala_log]
+    uv run --locked poe importar-peso-ca [caminho_do_sdf.npz] [escala_log]
 """
-import sys
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -112,8 +112,14 @@ def load_peso_matrix(peso_id: int, directory: Path = PESOS_DIR) -> np.ndarray:
         return arquivo["matrix"]
 
 def main():
-    origem = Path(sys.argv[1]) if len(sys.argv) > 1 else SDF_ELAPHES
-    escala_log = float(sys.argv[2]) if len(sys.argv) > 2 else None
+    parser = argparse.ArgumentParser(description="Importa um campo SDF como peso do CA.")
+    parser.add_argument("origem", type=Path, nargs="?", default=SDF_ELAPHES,
+                        help="NPZ do SDF relativo à raiz ou caminho absoluto de arquivo externo")
+    parser.add_argument("escala_log", type=float, nargs="?")
+    args = parser.parse_args()
+    origem, escala_log = args.origem, args.escala_log
+    if not origem.is_file():
+        parser.error(f"SDF ausente: {origem}. Gere o campo com uv run --locked poe sdf ou informe o NPZ.")
     destino = importar_sdf(origem, escala_log=escala_log)
     info = load_peso_info(int(destino.stem[-3:]))
     print(f"peso gravado: {destino}")

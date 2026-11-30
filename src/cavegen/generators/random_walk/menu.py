@@ -5,7 +5,7 @@ gerar com uma seed e plotar o resultado. Cada pergunta explica o que o
 parametro faz e em que faixa ele costuma ficar; "enter = X" significa que
 apertar enter sem digitar nada aceita o valor X.
 
-    uv run python -m cavegen.generators.random_walk.menu
+    uv run --locked poe menu-rw
 """
 
 from cavegen.generators.cellular_automata.menu import explicar, perguntar

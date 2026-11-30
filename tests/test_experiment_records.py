@@ -120,6 +120,17 @@ class ExperimentRecordTests(unittest.TestCase):
             self.assertEqual(row["shape"], "64x64x64")
             self.assertEqual(int(row["total_voxels"]), 64 ** 3)
 
+    def test_ca_baseline_excludes_center_and_preserves_the_solid_border(self) -> None:
+        config = dict(shape=(3, 3, 3), seed=0, initial_open_probability=1, iterations=1)
+        isolated = generate_cellular_automata(**config, threshold_open_neighbors=1)
+        self.assertEqual(isolated.open_voxels, 0)
+        solid_border = generate_cellular_automata(**config, threshold_open_neighbors=0)
+        self.assertEqual(solid_border.open_voxels, 1)
+        open_border = generate_cellular_automata(
+            **config, threshold_open_neighbors=0, keep_border_solid=False,
+        )
+        self.assertEqual(open_border.open_voxels, 27)
+
     def test_non_cubic_grid_keeps_zyx_order_through_the_benchmark(self) -> None:
         # O Random Walk exige grade cúbica; o CA aceita qualquer formato.
         with TemporaryDirectory() as directory:

@@ -66,25 +66,35 @@ Os 98 buracos fechados são trechos do oco do túnel que a água não alcança:
 com 6 voxels de altura, o teto e o chão ficam colados e o oco some em
 partes.
 
-- [indian_tunnel_surface_64_inundacao.html](file:///C:/Users/Felipe%20Cruz/Desktop/CESUPA/TCC/code/algorithms-for-procedural-generation-of-caves/indian_tunnel_temp/plots/indian_tunnel_surface_64_inundacao.html)
-- [indian_tunnel_surface_64_sdf.html](file:///C:/Users/Felipe%20Cruz/Desktop/CESUPA/TCC/code/algorithms-for-procedural-generation-of-caves/indian_tunnel_temp/plots/indian_tunnel_surface_64_sdf.html)
+- [indian_tunnel_surface_64_inundacao.html](plots/indian_tunnel_surface_64_inundacao.html)
+- [indian_tunnel_surface_64_sdf.html](plots/indian_tunnel_surface_64_sdf.html)
 
 ### 3. Peso do CA
 
 ```
-uv run python -m cavegen.generators.cellular_automata.pesos indian_tunnel_temp/npz/indian_tunnel_surface_64_sdf.npz
+uv run --locked poe importar-peso-ca indian_tunnel_temp/npz/indian_tunnel_surface_64_sdf.npz
 ```
 
 Assim entrou o **peso 003**: Indian Tunnel, 64³.
 
 ## Como regenerar
 
-Da raiz do projeto, com a nuvem em `data/raw/nasa/indian_tunnel.f32`:
+Na raiz do projeto, execute com a nuvem integral em
+`data/raw/nasa/indian_tunnel.f32` ou
+`data/raw/IndianTunnel/Full/IndianTunnel_full_1x.f32`:
 
-```
-uv run python indian_tunnel_temp/voxelizacao.py [lado]
-uv run python indian_tunnel_temp/inundacao_sdf.py [lado]
+```bash
+uv run --locked poe indian-voxelizar 64
+uv run --locked poe indian-sdf 64
 ```
 
-Se o JSON de limites já existe, a voxelização usa ele em vez de reler a
-nuvem; apague o JSON se a nuvem mudar.
+Se a nuvem estiver diretamente no HD, use `--input` com o caminho absoluto:
+
+```powershell
+uv run --locked poe indian-voxelizar 64 --input "D:/Dados de campo/IndianTunnel_full_1x.f32" --bounds data/params/indian_tunnel_xyz_bounds.json
+```
+
+Os limites versionados correspondem à nuvem integral 1x. Para outra nuvem,
+omita `--bounds` para calculá-los, ou indique um JSON de limites da mesma
+nuvem. A saída padrão fica em `indian_tunnel_temp/npz/`. Use `--output`
+para gravar em outro lugar, como a pasta de entrada do ajuste genético.

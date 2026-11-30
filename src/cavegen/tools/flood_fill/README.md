@@ -14,7 +14,7 @@ argumento, a entrada é a do Elaphes, `data/processed/references/elaphes_surface
 O link abre no navegador (cole na barra de endereço). A figura carrega o Plotly
 pela internet, então precisa estar online.
 
-- [elaphes_surface_64_inundacao.html](file:///C:/Users/Felipe%20Cruz/Desktop/CESUPA/TCC/code/algorithms-for-procedural-generation-of-caves/src/cavegen/tools/flood_fill/plots/elaphes_surface_64_inundacao.html)
+- [elaphes_surface_64_inundacao.html](plots/elaphes_surface_64_inundacao.html)
 
 ## O problema que motivou
 
@@ -167,7 +167,7 @@ caixa wireframe, o gizmo e a câmera do plot do CA
 Da raiz do projeto (sem argumento, o Elaphes 64³):
 
 ```
-uv run python -m cavegen.tools.flood_fill.inundacao [superficie.npz]
+uv run --locked poe inundar [superficie.npz]
 ```
 
 ## Referências

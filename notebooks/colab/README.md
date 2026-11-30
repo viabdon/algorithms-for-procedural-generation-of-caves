@@ -16,7 +16,7 @@ disponíveis nos caminhos registrados no manifesto de galerias.
 Na raiz do projeto, empacote os 52 recortes auditados:
 
 ```bash
-PYTHONPATH=src python -m cavegen.training.prepare_colab \
+uv run --locked poe preparar-colab \
   --reference-root data/processed \
   --splits docs/auditoria/gan/holdout_carste/splits.json \
   --fold holdout_carste --output data/processed/gan_colab_holdout_carste.zip
@@ -59,12 +59,12 @@ exportada com treino e avaliação desativados.
 Para uso fora do notebook com um checkpoint disponível:
 
 ```bash
-python -m cavegen.training.evaluate_gan \
+uv run --locked --extra gan poe avaliar-gan \
   --root data/processed --splits docs/auditoria/gan/holdout_carste/splits.json \
   --checkpoint CAMINHO/best.pt --output results/gans/gan_test \
   --seed-start 0 --count 256 --device cuda
 # Ou uma lista explícita:
-python -m cavegen.training.evaluate_gan \
+uv run --locked --extra gan poe avaliar-gan \
   --root data/processed --splits docs/auditoria/gan/holdout_carste/splits.json \
   --checkpoint CAMINHO/best.pt --output results/gans/gan_extremos \
   --seeds 0 42 4294967295 9223372036854775807

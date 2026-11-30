@@ -9,11 +9,11 @@
 
     Cada etapa grava o seu npz e o seu plot, nos formatos de cavegen/tools/sdf. O npz
     do SDF é o que o pesos.py do CA importa:
-    uv run python -m cavegen.generators.cellular_automata.pesos indian_tunnel_temp/npz/indian_tunnel_surface_64_sdf.npz
+    uv run --locked poe importar-peso-ca indian_tunnel_temp/npz/indian_tunnel_surface_64_sdf.npz
 
-    uv run python indian_tunnel_temp/inundacao_sdf.py [lado]
+    uv run --locked poe indian-sdf [lado]
 """
-import sys
+import argparse
 
 import numpy as np
 from voxelizacao import LADO_PADRAO, PASTA_PLOTS, caminho_superficie
@@ -31,8 +31,13 @@ from cavegen.tools.sdf.sdf import figura as figura_sdf
 
 
 def main():
-    lado = int(sys.argv[1]) if len(sys.argv) > 1 else LADO_PADRAO
+    parser = argparse.ArgumentParser(description="Classifica a grade do Indian Tunnel e calcula o SDF.")
+    parser.add_argument("lado", type=int, nargs="?", default=LADO_PADRAO,
+                        help="lado da grade, em voxels (padrão: 64)")
+    lado = parser.parse_args().lado
     entrada = caminho_superficie(lado)
+    if not entrada.is_file():
+        parser.error(f"Grade ausente: {entrada}. Gere-a com uv run --locked poe indian-voxelizar {lado}.")
     PASTA_PLOTS.mkdir(exist_ok=True)
 
     dados = np.load(entrada)

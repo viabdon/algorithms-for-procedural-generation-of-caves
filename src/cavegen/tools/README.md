@@ -27,7 +27,7 @@ Quando outro fluxo precisar de uma operação existente, extraia a parte comum p
 `tools` e preserve as convenções e interfaces específicas de cada consumidor.
 
 `plot_volumes.py` fornece as funções Plotly compartilhadas e gera HTML a partir de volumes do
-benchmark com `python -m cavegen.tools.plot_volumes caminho/do/volume.npz`.
+benchmark com `uv run --locked poe plot-volume caminho/do/volume.npz`.
 
 `cavegen.tools.centreline.estimate_centreline` estima um grafo por contração
 laplaciana e árvore geradora mínima. A função recebe lotes XYZ e retorna os nós,
@@ -48,10 +48,10 @@ Se os lotes foram deslocados para uma origem local, informe essa origem em
 Como módulo do pacote (`-m`):
 
 ```bash
-uv run python -m cavegen.tools.flood_fill.inundacao
-uv run python -m cavegen.tools.sdf.sdf
-uv run python -m cavegen.tools.random_walk_points.menu
-uv run python -m cavegen.tools.ca_geodes.menu
+uv run --locked poe inundar
+uv run --locked poe sdf
+uv run --locked poe menu-rw-pontos
+uv run --locked poe menu-ca-geodos
 ```
 
 Os testes ficam em `tests/` (por exemplo `tests/test_random_walk_points.py`) e
@@ -92,8 +92,8 @@ execução, como `results/gans/montagem/`. Escolha um arquivo de saída
 novo. O visualizador grava um HTML ao lado do NPZ.
 
 ```bash
-uv run python -m cavegen.tools.assemble_galleries results/gans/montagem/plano.json --output results/gans/montagem/caverna.npz
-uv run python -m cavegen.tools.plot_volumes results/gans/montagem/caverna.npz
+uv run --locked poe montar-galerias results/gans/montagem/plano.json --output results/gans/montagem/caverna.npz
+uv run --locked poe plot-volume results/gans/montagem/caverna.npz
 ```
 
 O NPZ guarda a origem ZYX, a escala e a posição de cada trecho, junto da

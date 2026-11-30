@@ -195,13 +195,12 @@ versão. A métrica ainda não foi implementada nesta entrega até o tópico 5.
 O benchmark usa por padrão `results/csv/experiments.csv`:
 
 ```bash
-python -m cavegen.benchmark.run_generation_benchmark
+uv run --locked poe benchmark
 # Equivalente explícito:
-python -m cavegen.benchmark.run_generation_benchmark --config configs/experiments/baseline_64.yaml --out results/csv/experiments.csv
+uv run --locked poe benchmark --config configs/experiments/baseline_64.yaml --out results/csv/experiments.csv
 ```
 
-Use o Python do ambiente do projeto; `uv run python` é uma alternativa quando
-`uv` estiver instalado. O CSV é o índice central dos resultados escalares.
+O CSV é o índice central dos resultados escalares.
 Os volumes continuam NPZ, com o caminho registrado na própria linha. Não é
 necessário abrir JSONs externos para localizar seed, parâmetros e métricas.
 
@@ -248,31 +247,19 @@ de resumir uma tabela central com experimentos diferentes.
 
 ## Menu interativo e glossário
 
-A interface central está presente no código, mas na revisão `a7dd1e7` não
-importa porque o benchmark espera a antiga API do CA. Felipe fará a integração;
-os comandos e o glossário abaixo descrevem o comportamento pretendido e devem
-ser revistos após a correção. O Random Walk atual usa waypoints, não passos de
-um caminhante de seis direções. Após a integração, execute na raiz do repositório:
+Na raiz do repositório, execute:
 
 ```bash
-uv run python -m cavegen
-# Alternativa com o ambiente ativo:
-python -m cavegen
+uv run --locked poe menu
 ```
 
-No PowerShell, sem ativar o ambiente:
-
-```powershell
-.\.venv\Scripts\python.exe -m cavegen
-```
-
-`python -m cavegen.menu` abre a mesma interface. Comandos diretos do benchmark
-continuam disponíveis para scripts. A interface usa texto simples e não exige
-uma biblioteca nova de terminal.
+O Random Walk usa waypoints. O CA do benchmark mantém a regra de 26 vizinhos
+e borda sólida por padrão. Use caminhos relativos à raiz e cole um caminho
+absoluto se o volume ou a configuração estiverem fora do checkout.
 
 | Comando | Ação e parâmetros | Efeito nos arquivos |
 | --- | --- | --- |
-| `1` — Gerar e avaliar um volume 64³ | Escolher Random Walk ou CA básico; informar seed e parâmetros com padrões visíveis. Random Walk usa caverna e raio; os parâmetros do CA dependem da integração pendente. | Gera NPZ em subpasta própria e acrescenta uma linha `baseline` ao CSV da sessão. |
+| `1` — Gerar e avaliar um volume 64³ | Escolher Random Walk ou CA básico; informar seed e parâmetros com padrões visíveis. Random Walk usa caverna e raio; o CA usa probabilidade inicial de ar, iterações e limiar de vizinhos abertos. | Gera NPZ em subpasta própria e acrescenta uma linha `baseline` ao CSV da sessão. |
 | `2` — Executar experimento YAML | Informar o caminho da configuração, conferir shape/seeds e iniciar. O padrão é `configs/experiments/baseline_64.yaml`. | Executa todos os algoritmos/seeds do YAML, mostrando cada resultado persistido. Usa a pasta de volumes do YAML e o CSV da sessão. |
 | `3` — Avaliar NPZ existente | Escolher entre as últimas dez linhas da tabela ou informar outro caminho. Definir conectividade 6/26 e spacing Z Y X; o padrão é `6` e `1 1 1`. | Mantém o NPZ original e acrescenta nova linha `structural_evaluation`, com novo run_id. Tempo de geração e RSS ficam ausentes. |
 | `4` — Consultar resultados recentes | Informar quantas linhas mostrar, de 1 a 1000; o padrão é 10. Mostra identidade, variante, seed, shape, ocupação, componentes, EDT, conectividade, spacing e caminho do volume. | Apenas lê o CSV. Usa streaming e retém somente as linhas solicitadas, sem abrir os volumes. |
@@ -339,8 +326,8 @@ spacing anisotrópico ZYX, inputs read-only, persistência incremental e igualda
 dos volumes de duas invocações com a mesma seed.
 
 ```bash
-python -m unittest discover -s tests -v
-python -m cavegen.benchmark.run_generation_benchmark --help
+uv run --locked --extra test poe test -v
+uv run --locked poe benchmark --help
 ```
 
 Na suíte original, antes das alterações, 27 dos 28 testes passaram. O teste
@@ -384,6 +371,6 @@ o caminho exibido. Não foi necessário relaxar os contratos estruturais.
 
 Após a inclusão do menu, a suíte tem 58 testes: 57 passaram e permanece a
 falha F32 preexistente descrita acima. O lançamento real de
-`python -m cavegen`, a ajuda e a saída foram conferidos pelo terminal.
+`uv run --locked poe menu`, a ajuda e a saída foram conferidos pelo terminal.
 A construção compartilhada de registros foi comparada ao CSV já existente:
 suas 45 colunas e a ordem do cabeçalho foram preservadas, sem regravar a tabela.

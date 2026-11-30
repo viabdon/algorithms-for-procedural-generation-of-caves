@@ -327,12 +327,20 @@ no teste de recentragem. Os resultados reforçam a necessidade de
 investigar as fugas e a semente após acertar as extremidades.
 
 Para auditar um conjunto experimental, use
-`python -m cavegen.training.gallery_reference_data` com os diretórios
+`uv run --locked poe auditar-galerias` com os diretórios
 dos planos relativos a `data/processed/reference_sections`. Defina
 `--resolution` e `--voxel-size` para uma grade cúbica e uma escala
 comuns. A auditoria refaz o flood fill com a superfície e as máscaras,
 verifica o contato com as duas tampas e registra os hashes da evidência.
 O loader exige `allow_candidate_proxy=True` para esses interiores.
+
+Para repetir a auditoria das grades globais, aponte para a raiz das
+referências e grave a saída em uma pasta nova:
+
+```bash
+uv run --locked poe auditar-referencias --root data/processed/references --output results/auditoria-global
+uv run --locked poe plot-auditoria --root data/processed/references --audit results/auditoria-global/reference_audit.json --output results/auditoria-global/projections.png
+```
 
 ### Máscara derivada de ar para a grade da GAN
 
@@ -364,7 +372,7 @@ Para reproduzir a revisão do piloto, use os mesmos planos da auditoria
 de 16 cm e acrescente `--fit-air-grid`:
 
 ```bash
-python -m cavegen.training.gallery_reference_data --plans PLANO_1 PLANO_2 \
+uv run --locked poe auditar-galerias --plans PLANO_1 PLANO_2 \
   --resolution 64 --voxel-size 0.16 --fit-air-grid --output PASTA_NOVA
 ```
 
