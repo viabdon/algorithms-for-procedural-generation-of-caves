@@ -1,6 +1,6 @@
 """Confere o observador do motor do GA e o painel que mostra o andamento.
 
-    uv run python -m unittest tests/test_genetic_painel.py -v
+    uv run --locked --extra test poe test-um tests/test_genetic_painel.py
 """
 import io
 import math

@@ -1,4 +1,4 @@
-"""Run the matched Racine and Random Walk gallery experiments for the GAN fold."""
+"""Compara Racine e Random Walk nos mesmos levantamentos do fold da GAN."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor

@@ -1,14 +1,6 @@
-"""Bancada de teste do autômato celular.
+"""Abre a bancada Streamlit do autômato celular.
 
-Faz o ciclo do menu (seed -> peso -> CA) pela barra lateral e mostra o
-resultado na mesma página, sem abrir HTML no navegador. O CA roda em memória;
-só vai para seeds/ e results/ quando se clica em Salvar.
-
-O cache fica todo aqui, em funções que chamam o pacote do CA: o CA não importa
-nada da interface.
-
-    uv sync --extra ui
-    uv run streamlit run src/cavegen/ui/cellular_automata/app.py
+Use `uv run --locked --extra ui poe ui`. As abas mostram o volume 3D, os cortes e a evolução.
 """
 
 import numpy as np

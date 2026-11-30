@@ -1,6 +1,6 @@
 """Pendencias do GA: IoU entre seeds (decalque?) e forma da caverna dos campeoes.
 
-Roda nas 10 seeds reservadas, so em memoria.
+Roda nas 10 seeds reservadas, só em memoria.
 """
 from itertools import combinations
 

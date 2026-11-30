@@ -1,4 +1,4 @@
-"""Public reference audit, partition integrity and Colab packaging contracts."""
+"""Testa a auditoria, a integridade das partições e o empacotamento para Colab."""
 
 import copy
 import json
@@ -114,7 +114,7 @@ def test_sparse_air_is_reported_as_blocked(tmp_path):
         data[:] = False
         data[4 + index, 4, 4] = True
         save_volume_npz(Volume3D(data, metadata), path)
-    # The one-voxel interiors are not consistent with their surfaces either.
+    # Os interiores de um voxel também divergem das superfícies correspondentes.
     result = audit_references(tmp_path)
     assert all(not r["geometry_screen_passed"] for r in result["records"] if r["candidate"])
 

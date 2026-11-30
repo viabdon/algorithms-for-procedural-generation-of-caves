@@ -1,9 +1,7 @@
-"""Stream text point clouds with whitespace-separated X Y Z columns.
+"""Lê nuvens XYZ de texto com coordenadas separadas por espaços ou tabulações.
 
-Blank lines and ``#`` comments (including inline comments) are skipped.
-Additional columns, such as RGB or intensity, are ignored. There is no header
-or point-count line; molecular XYZ files and comma-separated CSV are not this
-format. Coordinates must be finite and representable as float32.
+Ignora colunas extras, comentários e linhas vazias. As coordenadas devem ser finitas e caber em
+float32.
 """
 
 from collections.abc import Iterator
@@ -13,11 +11,9 @@ import numpy as np
 
 
 def iter_xyz_xyz(path: str | Path, batch_size: int) -> Iterator[np.ndarray]:
-    """Yield independent float32 arrays of shape (N, 3), at most batch_size rows.
+    """Gera lotes XYZ de até batch_size linhas. Erros indicam o arquivo e o número da linha.
 
-    Malformed records raise ValueError with the source path and physical line
-    number. An empty/comment-only cloud is rejected. Memory is bounded by one
-    batch plus the current text line, independently of the cloud size.
+    Rejeita nuvens vazias e usa memória limitada ao lote e à linha atual.
     """
     if (
         isinstance(batch_size, bool)

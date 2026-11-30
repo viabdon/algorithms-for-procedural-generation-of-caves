@@ -1,4 +1,4 @@
-"""Reevaluate an existing cave archive without regenerating its geometry."""
+"""Reavalia um volume salvo sem regenerar sua geometria."""
 
 from __future__ import annotations
 
@@ -22,28 +22,10 @@ def evaluate_archive(
     connectivity: Connectivity = 6,
     spacing_zyx: SpacingZYX = (1.0, 1.0, 1.0),
 ) -> dict[str, MetricValue]:
-    """Append structural measurements of one Volume3D NPZ to the central CSV.
+    """Acrescenta ao CSV as métricas de um Volume3D salvo em NPZ.
 
-    Parameters
-    ----------
-    volume_path
-        Generated open-space archive using the data/metadata volume format.
-        Observed-surface NPZ files are rejected; no point clouds are read.
-    out_csv
-        Same sequential CSV destination used by the generation runner.
-    connectivity, spacing_zyx
-        Explicit ZYX measurement settings, validated by evaluate_structure.
-
-    Returns
-    -------
-    dict
-        Saved record tagged structural_evaluation with generation time/RSS
-        absent. Source bytes are preserved and no new volume is generated.
-
-    Raises
-    ------
-    ValueError
-        If the source is not a supported cave-volume archive.
+    Preserva o arquivo de origem e deixa tempo de geração e RSS em branco. Um NPZ de superfície
+    é rejeitado.
     """
     source = Path(volume_path)
     try:

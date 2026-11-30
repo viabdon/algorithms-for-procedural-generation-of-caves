@@ -1,30 +1,7 @@
-"""
-    Porta para Python a caminhada aleatória ponderada do projeto base.
+"""Implementa a caminhada ponderada do projeto base entre dois pontos de referência.
 
-    Original em C#: Assets/Scripts/WeightedRandomWalk.cs e PathGenerator.cs de
-    external/3D-Cave-Generation. Para cada ligação do grafo, a caminhada sai
-    do waypoint de origem e anda até chegar a menos de spacer do destino.
-
-    Passo a passo, como no original:
-    1. Os movimentos possíveis são todas as combinações de -1, -0.5, 0, 0.5 e 1
-       em x, y e z, menos o (0, 0, 0): 124 direções.
-    2. Cada movimento ganha afinidade = cosseno do ângulo com a direção do
-       destino, e probabilidade proporcional a exp(afinidade * weight * k)
-       (um softmax: com weight * k = 30, quase sempre vai em direção ao alvo).
-    3. O movimento sorteado é multiplicado por spacer e somado à posição.
-    4. Chegando perto, o destino entra como último ponto.
-    5. Os laços (o caminho voltando a um ponto já visitado) são cortados.
-
-    Diferenças do original, todas só de reprodutibilidade:
-    - O sorteio usa numpy_rng(seed) em vez do UnityEngine.Random sem semente,
-      então a mesma seed dá o mesmo caminho.
-    - As contas são em float64 (a Unity usa float32). A igualdade entre pontos
-      segue o operador == do Vector3 da Unity: distância menor que 1e-5.
-
-    O caminho sai em pontos nos eixos da Unity (x, y, z). Os pontos de todas
-    as ligações vão juntos num array só, com o índice de início de cada uma.
-
-    uv run --locked poe caminhar-rw [seed]
+O viés aproxima o caminhante do alvo. Veja docs/random-walk.md para a regra e os testes de
+fidelidade.
 """
 import sys
 from itertools import product

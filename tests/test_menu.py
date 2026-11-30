@@ -1,4 +1,4 @@
-"""Exercise public terminal workflows with scripted input and real archives."""
+"""Testa os fluxos do terminal com entradas programadas e arquivos reais."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from cavegen.menu import run_menu
 
 
 class TerminalMenuTests(unittest.TestCase):
-    """Test user-visible effects and data preservation, rather than private helpers."""
+    """Verifica as saídas do menu e a preservação dos dados."""
 
     def _menu(self, root: Path, answers: list[str | BaseException]) -> str:
         pending = iter(answers)

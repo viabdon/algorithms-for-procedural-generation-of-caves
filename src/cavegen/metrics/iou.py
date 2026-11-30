@@ -4,7 +4,7 @@ import numpy as np
 
 
 def voxel_iou(a: np.ndarray, b: np.ndarray, empty_value: float = 1.0) -> float:
-    """Compute volumetric IoU/Jaccard index between two boolean voxel grids."""
+    """Calcula a IoU volumétrica, ou índice de Jaccard, entre duas grades booleanas."""
     a_bool = np.asarray(a, dtype=bool)
     b_bool = np.asarray(b, dtype=bool)
     if a_bool.shape != b_bool.shape:

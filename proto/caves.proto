@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package cavegen;
 
-// Placeholder for the later gRPC integration phase.
+// Reserva a interface para a futura integração gRPC.
 service CaveGeneratorService {
   rpc GenerateCave (CaveRequest) returns (CaveResponse);
 }

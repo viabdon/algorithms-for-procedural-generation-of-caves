@@ -1,4 +1,7 @@
-"""Voxelize one manually reviewed gallery crop on the CPU."""
+"""Voxeliza em CPU um recorte de galeria revisado.
+
+Veja docs/preparacao-volumes.md.
+"""
 
 from __future__ import annotations
 
@@ -30,7 +33,7 @@ DEFAULT_SEED_SEARCH_RADIUS = 4
 
 
 class CropGeometryError(ValueError):
-    """An otherwise requested crop stopped at a geometric check."""
+    """Indica que o recorte foi interrompido por uma verificação geométrica."""
 
     def __init__(self, message: str, outcome: str):
         super().__init__(message)
@@ -73,7 +76,7 @@ def _vector(value, field: str) -> np.ndarray:
 
 
 def parse_section(config: dict, origin: np.ndarray) -> Section:
-    """Build the plane basis and UV polygon used for caps and their previews."""
+    """Monta a base do plano e o polígono UV usados nas tampas e nas prévias."""
     if not isinstance(config, dict):
         raise ValueError("Cada seção deve ser um objeto JSON.")
     point = _vector(config.get("point_xyz"), "point_xyz") - origin
@@ -104,7 +107,7 @@ def parse_section(config: dict, origin: np.ndarray) -> Section:
 
 
 def prepare_crop(path: Path, *, repository: Path = Path(".")) -> GalleryCrop:
-    """Read and validate a crop JSON without reading cloud points."""
+    """Lê e valida o JSON do recorte sem ler os pontos da nuvem."""
     with path.open(encoding="utf-8") as stream:
         spec = json.load(stream)
     if not isinstance(spec, dict):
@@ -253,7 +256,7 @@ def process_crop(
     progress: Callable[[int], None] | None = None,
     diagnostic_progress: Callable[[str], None] | None = None,
 ) -> dict:
-    """Voxelize one crop, diagnose leaks and publish a candidate only if it seals."""
+    """Voxeliza e diagnostica o recorte. Só publica um interior candidato quando ele fecha."""
     target = crop.destination
     if target.exists():
         raise FileExistsError(f"Já existe uma execução em {target}.")
@@ -393,7 +396,7 @@ def process_crop(
 
 
 def inspect_crop(folder: Path) -> tuple[Path, Path]:
-    """Export Plotly HTMLs for the seed slices and the voxel layers."""
+    """Grava HTMLs Plotly com as fatias da semente e as camadas de voxels."""
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
 

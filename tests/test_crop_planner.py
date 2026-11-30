@@ -1,4 +1,4 @@
-"""Exercise automatic crop planning, point export, and independent preview."""
+"""Testa o planejamento automático, a exportação de pontos e a prévia independente."""
 
 import json
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Test incremental reading and validation of fixed-record F32 point clouds."""
+"""Testa a leitura incremental e a validação de registros F32."""
 
 from __future__ import annotations
 
@@ -12,10 +12,10 @@ from cavegen.datastream.f32 import count_f32_points, iter_f32_xyz, open_f32_reco
 
 
 class F32ReaderTests(unittest.TestCase):
-    """Verify F32 record validation, read-only mapping, and XYZ batches."""
+    """Verifica os registros F32, o mapeamento somente leitura e os lotes XYZ."""
 
     def test_counts_maps_and_iterates_xyz_records(self) -> None:
-        """Read a valid F32 file incrementally while preserving float32 XYZ."""
+        """Confere que a leitura F32 preserva XYZ em float32."""
         records = np.array(
             ((1, 2, 3, 10, 20, 30, 40), (4, 5, 6, 11, 21, 31, 41), (7, 8, 9, 12, 22, 32, 42)),
             dtype=np.float32,
@@ -40,7 +40,9 @@ class F32ReaderTests(unittest.TestCase):
         )
 
     def test_rejects_invalid_files_and_batch_sizes(self) -> None:
-        """Reject missing, empty, malformed, and improperly batched F32 data."""
+        """Verifica a rejeição de arquivos F32 ausentes, vazios ou inválidos e tamanhos de lote
+        incorretos.
+        """
         with TemporaryDirectory() as directory:
             path = Path(directory) / "points.f32"
 

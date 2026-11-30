@@ -1,21 +1,7 @@
-"""Visualizacao volumetrica 3D no estilo radar/sonar/GPR.
+"""Plota em 3D os voxels de um resultado do CA e mostra a evolução por iteração.
 
-Le um volume ja processado pelo CA (pasta results/) e monta a figura interativa
-do plotly: fundo preto, caixa wireframe (arestas de tras pontilhadas) e um
-gizmo de eixos no canto.
-
-A cor vem da altura da celula ou da quantidade de vizinhos vivos dela, em uma
-das PALETAS. Por vizinhos, a opacidade tambem acompanha a contagem: a celula
-com menos vizinhos fica meio transparente e a mais cercada, opaca.
-
-O grafico de linha mostra, na mesma paleta, as celulas vivas e as que viraram 1
-e 0 em cada iteracao. Um resultado rodado com peso ganha um controle deslizante
-que troca o volume pelo peso (o SDF) que guiou o CA, na mesma camera.
-
-O HTML vai para plots/, ao lado do codigo, e o caminho e impresso para copiar
-no navegador. A pasta results/ guarda apenas os npz.
-
-    uv run --locked poe plot-ca 1 [altura|vizinhos] [paleta]
+Use `uv run --locked poe plot-ca 1 altura`. Para escolher um resultado pelo menu, veja
+README.md.
 """
 
 import sys
@@ -40,17 +26,17 @@ from cavegen.tools.plot_volumes import (
     figura_volumetrica, gizmo_eixos, trace_da_linha, trace_da_nuvem,
 )
 
-# Figuras ficam no pacote, nao no temp do sistema: o caminho e estavel e curto,
+# Figuras ficam no pacote, não no temp do sistema: o caminho e estavel e curto,
 # da para abrir pelo explorador de arquivos e colar no navegador.
 PASTA_FIGURAS = storage_dir("plots")
 
 MODOS_COR = ("altura", "vizinhos")
 
-# A Jet e a paleta de sempre; as outras vao do claro ao escuro, entao a celula
+# A Jet e a paleta de sempre; as outras vao do claro ao escuro, então a celula
 # com menos vizinhos (ou mais baixa) fica mais clara.
 PALETAS = ("Jet", "Mint", "Purp", "Teal", "Sunsetdark", "Emrld", "Burg")
 
-# A celula viva entra na propria contagem, entao ela tem de 1 a 27 vizinhos.
+# A celula viva entra na propria contagem, então ela tem de 1 a 27 vizinhos.
 MIN_VIZINHOS, MAX_VIZINHOS = 1, 27
 
 # Opacidade da celula com menos vizinhos; a mais cercada fica opaca (1.0).
@@ -58,7 +44,7 @@ OPACIDADE_MINIMA = 0.25
 
 # Peso no estilo do plot do SDF (cavegen/tools/sdf/sdf.py): a paleta Tropic e a opacidade em
 # rampa, transparente no corte e opaca no valor mais positivo. Longe da superficie
-# nao ha nada para ver, entao o que esta a mais de CORTE_PESO_VOXELS nem entra.
+# não ha nada para ver, então o que esta a mais de CORTE_PESO_VOXELS nem entra.
 PALETA_PESO = "Tropic"
 CORTE_PESO_VOXELS = -CORTE_NEGATIVO
 TAMANHO_PONTO_PESO = 4
@@ -244,12 +230,12 @@ def plotar_resultado(result_id, directory=RESULTS_DIR, mostrar=False, refazer=Fa
         except FileNotFoundError:
             titulo += " (arquivo do peso nao encontrado)"
 
-    # A caixa e o volume inteiro, nao a extensao das celulas vivas: mantem a
+    # A caixa e o volume inteiro, não a extensao das celulas vivas: mantem a
     # escala comparavel entre resultados e sobrevive a um volume sem nenhuma viva.
     lado = dados["size"]
 
-    # A celula viva nao tem intensidade: o volume e binario. A cor vem da altura
-    # ou dos vizinhos, com limites fixos (o volume inteiro, ou 1 a 27), entao a
+    # A celula viva não tem intensidade: o volume e binario. A cor vem da altura
+    # ou dos vizinhos, com limites fixos (o volume inteiro, ou 1 a 27), então a
     # mesma cor significa o mesmo valor em qualquer resultado.
     if modo == "altura":
         valores, rotulo, limites, opacidades = z, "altura (z)", (0, lado - 1), None

@@ -7,18 +7,7 @@ from cavegen.metrics.validation import SpacingZYX, validate_spacing, validate_vo
 
 
 def open_ratio(volume: np.ndarray) -> float:
-    """Return open voxels divided by all voxels in a nonempty boolean ZYX grid.
-
-    Parameters
-    ----------
-    volume
-        bool[D,H,W] array; True means open cave space.
-
-    Returns
-    -------
-    float
-        Open fraction in [0, 1], including zero/one for degenerate volumes.
-    """
+    """Retorna a fração de voxels de ar na grade booleana ZYX."""
     volume_bool = validate_volume(volume)
     return float(volume_bool.sum() / volume_bool.size)
 
@@ -28,31 +17,12 @@ def distance_transform_stats(
     *,
     spacing_zyx: SpacingZYX = (1.0, 1.0, 1.0),
 ) -> dict[str, float | None]:
-    """Summarize Euclidean center-to-center distance from open to solid voxels.
+    """Resume as distâncias euclidianas do centro de cada voxel de ar ao centro de rocha mais próximo.
 
-    Parameters
-    ----------
-    volume
-        Nonempty boolean ZYX grid. A one-voxel solid exterior surrounds mixed
-        volumes; no wrapping and no half-voxel surface correction is applied.
-    spacing_zyx
-        Finite positive ZYX spacings. Unit spacing yields voxel distances;
-        other spacings yield distances in the supplied spacing unit.
+    Envolve a grade mista com uma camada sólida. Grades só de ar ou só de rocha retornam None
+    nas métricas de distância.
 
-    Returns
-    -------
-    dict
-        dt_mean, dt_median and dt_max over all open voxels, including all
-        components. Every value is None for all-solid or all-open volumes:
-        these are marked as degenerate by evaluate_structure. All-open
-        volumes deliberately do not use the synthetic exterior to report
-        an apparent tunnel size.
-
-    Notes
-    -----
-    This unsigned descriptor is neither a signed distance field nor a
-    validated tunnel width. SciPy computes temporary distances in float64;
-    input coordinates and the boolean volume are never converted or mutated.
+    Veja docs/metricas-estruturais.md para unidades, convenções e casos degenerados.
     """
     volume_bool = validate_volume(volume)
     spacing_zyx = validate_spacing(spacing_zyx)

@@ -1,4 +1,4 @@
-"""Interactive, reproducible point-cloud voxelization and optional flood fill."""
+"""Oferece opções de voxelização de nuvens e flood fill no terminal."""
 
 from pathlib import Path
 import json
@@ -81,7 +81,7 @@ def _prepare() -> tuple[list[str], Path]:
         arguments += ["--bounds", _short_path(bounds)]
     if fill:
         arguments += ["--interior-output", _short_path(output_folder / "interior.npz")]
-    # Interactive runs never silently replace an earlier preparation.
+    # Preserva saídas de preparações anteriores.
     protected = ["surface.npz", "surface.bounds.json", "surface.run.json", "surface.log",
                  "surface.pid", "surface.command.json"] + (["interior.npz"] if fill else [])
     if any((output_folder / name).exists() for name in protected):
@@ -306,7 +306,7 @@ def _crop_menu() -> None:
 
 
 def main() -> None:
-    """Ask for a source and parameters, then run or detach the same CLI pipeline."""
+    """Solicita a entrada e os parâmetros e inicia a voxelização em primeiro ou segundo plano."""
     try:
         while True:
             print("\nDatastream — preparação de nuvens e recortes")
@@ -337,7 +337,7 @@ def main() -> None:
                 if mode == "1":
                     voxelize(arguments)
                 else:
-                    # Reuse the running environment for the detached worker, keeping its PID.
+                    # Reusa o ambiente ativo para que o PID salvo corresponda ao processo da voxelização.
                     worker = [sys.executable, "-u", "-m",
                               "cavegen.datastream.run_reference_voxelization", *arguments]
                     log_path = folder / "surface.log"

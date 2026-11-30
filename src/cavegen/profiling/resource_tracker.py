@@ -1,23 +1,8 @@
-"""Medicao de recursos consumidos por uma execucao completa de um gerador.
+"""Mede CPU, memória e GPU do processo durante a execução de um gerador.
 
-O decorator track_resources envolve a funcao que representa a execucao inteira
-de um algoritmo, amostra CPU, memoria e (quando houver) GPU em uma thread
-paralela, e grava uma linha por execucao em um CSV cumulativo. O valor de
-retorno e o comportamento da funcao decorada nao mudam.
+track_resources registra uma linha por execução no CSV. Use a mesma régua ao comparar geradores.
 
-A medicao e do PROCESSO, via psutil.Process, nao da maquina: o interesse e o
-custo do gerador, nao o do que mais estiver rodando no computador. Isso importa
-para o TCC porque a comparacao entre algoritmos de IA e nao-IA precisa da mesma
-regua nos dois lados.
-
-    from cavegen.profiling.resource_tracker import track_resources
-
-    @track_resources(label="random_walk")
-    def generate(shape, seed):
-        ...
-
-O label aceita uma funcao em vez de texto quando a configuracao muda a cada
-chamada; ela recebe os argumentos da chamada por nome e devolve o rotulo.
+Veja docs/metricas-estruturais.md.
 """
 
 from __future__ import annotations
@@ -41,8 +26,7 @@ from cavegen.profiling.gpu_monitor import gpu_sampler
 
 INTERVALO_PADRAO = 0.1
 
-# Ancorado na raiz do repositorio, nao no diretorio de trabalho: o menu pode ser
-# chamado de qualquer lugar e a planilha precisa cair sempre no mesmo arquivo.
+# Ancora o CSV na raiz do repositório para usar o mesmo destino de qualquer pasta.
 RAIZ_PROJETO = Path(__file__).resolve().parents[3]
 CSV_PADRAO = RAIZ_PROJETO / "results" / "profiling" / "resource_usage.csv"
 
@@ -69,7 +53,7 @@ COLUNAS = [
 
 @dataclass
 class ResourceSample:
-    """Uma leitura instantanea do consumo do processo."""
+    """Representa uma leitura instantânea do consumo do processo."""
 
     timestamp: float
     cpu_percent: float
@@ -80,11 +64,9 @@ class ResourceSample:
 
 @dataclass
 class ResourceSampler:
-    """Amostra o consumo do processo em uma thread paralela.
+    """Amostra o consumo do processo numa thread paralela.
 
-    Usavel como context manager. A thread e daemon para nao segurar a saida do
-    programa, e o Event de parada e esperado em vez de dormido, entao stop()
-    interrompe na hora em vez de aguardar o intervalo inteiro.
+    stop() interrompe a espera sem aguardar o próximo intervalo.
     """
 
     interval_seconds: float = INTERVALO_PADRAO
@@ -94,20 +76,17 @@ class ResourceSampler:
 
     def start(self) -> None:
         processo = psutil.Process(os.getpid())
-        # A primeira leitura de cpu_percent apenas arma o contador; o valor dela
-        # nao significa nada e por isso e descartado.
+        # A primeira chamada de cpu_percent inicia a medição e seu valor é descartado.
         processo.cpu_percent(interval=None)
 
         def laco() -> None:
             with gpu_sampler() as ler_gpu:
-                # Espera antes de amostrar: cpu_percent mede a fatia desde a
-                # leitura anterior, entao amostrar de imediato daria sempre 0.
+                # Aguarda um intervalo porque cpu_percent mede desde a leitura anterior.
                 while not self._parar.wait(self.interval_seconds):
                     self.samples.append(self._ler(processo, ler_gpu))
 
                 if not self.samples:
-                    # Execucao mais curta que um intervalo. Uma amostra cobrindo
-                    # o periodo inteiro e melhor que agregados vazios.
+                    # Em execuções curtas, usa uma amostra que cobre todo o período.
                     self.samples.append(self._ler(processo, ler_gpu))
 
         self._parar.clear()
@@ -145,10 +124,8 @@ class ResourceSampler:
 
 
 def media_e_pico(valores: list[float | None]) -> tuple[float | None, float | None]:
-    """Média e máximo de uma série, ignorando as leituras ausentes.
-
-    Devolve (None, None) quando nada foi medido, em vez de zero: zero afirmaria
-    que o consumo foi nulo, e o que houve foi ausencia de medicao.
+    """Calcula média e máximo das leituras disponíveis. Retorna dois valores None se não houver
+    amostras.
     """
     medidos = [valor for valor in valores if valor is not None]
     if not medidos:
@@ -207,10 +184,9 @@ def registrar_execucao(linha: dict[str, Any], csv_path: Path) -> None:
 
 
 def argumentos_nomeados(func: Callable[..., Any], args: tuple, kwargs: dict) -> dict[str, Any]:
-    """Argumentos da chamada por nome, para o label saber a configuração usada.
+    """Resolve os argumentos pelo nome, inclusive posicionais e padrões, para montar o rótulo.
 
-    Resolve posicionais e defaults, entao o rotulo nao depende de como a funcao
-    foi chamada. Devolve vazio se a assinatura nao casar, sem atrapalhar a chamada.
+    Se a assinatura não corresponder, retorna um dicionário vazio e preserva a chamada.
     """
     try:
         ligacao = signature(func).bind(*args, **kwargs)
@@ -242,7 +218,7 @@ def track_resources(label: str | Callable[[dict[str, Any]], str] | None = None,
 
             try:
                 return func(*args, **kwargs)
-            # BaseException tambem cobre Ctrl+C, que e desfecho comum em run longo.
+            # BaseException também cobre Ctrl+C em execuções longas.
             except BaseException as excecao:
                 status, error = "erro", type(excecao).__name__
                 raise
@@ -267,8 +243,7 @@ def track_resources(label: str | Callable[[dict[str, Any]], str] | None = None,
                 try:
                     registrar_execucao(linha, csv_path or CSV_PADRAO)
                 except OSError as falha:
-                    # Perder a planilha nao pode custar o resultado do gerador,
-                    # mas o aviso vai para stderr em vez de sumir em silencio.
+                    # Se a gravação do CSV falhar, preserva o resultado e envia um aviso para stderr.
                     print(f"[track_resources] nao deu para gravar o CSV: {falha}", file=sys.stderr)
 
         return wrapper

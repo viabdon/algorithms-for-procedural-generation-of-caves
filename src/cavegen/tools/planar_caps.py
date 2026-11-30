@@ -1,4 +1,4 @@
-"""Geometry of finite planar polygons on a voxel lattice."""
+"""Trata polígonos planos finitos na grade de voxels."""
 
 import numpy as np
 from matplotlib.path import Path as Polygon
@@ -9,7 +9,7 @@ def vertices_xyz(section):
 
 
 def raster_cap_voxels(section, size, tolerance, shape_zyx=None):
-    """Return ZYX voxel indices whose centres satisfy the plane and polygon tests."""
+    """Retorna os índices ZYX dos voxels cujos centros passam nos testes de plano e polígono."""
     vertices = vertices_xyz(section)
     half_width = size * np.abs(section.normal).sum() / 2 + tolerance
     margin = half_width + tolerance
@@ -20,7 +20,7 @@ def raster_cap_voxels(section, size, tolerance, shape_zyx=None):
         stop = np.minimum(stop, shape_zyx)
     if np.any(stop <= start):
         return np.empty((0, 3), dtype=int)
-    # Bound temporary memory even when a large oblique polygon spans many slices.
+    # Limita a memória temporária quando um polígono oblíquo cruza muitas fatias.
     _, height, width = stop - start
     slab = max(1, 131072 // (int(height) * int(width)))
     found = []
@@ -35,7 +35,7 @@ def raster_cap_voxels(section, size, tolerance, shape_zyx=None):
 
 
 def polygons_intersect(first, second, tolerance):
-    """Test finite polygons in XYZ, including coplanar overlap."""
+    """Verifica a interseção de polígonos finitos em XYZ, inclusive sobreposições coplanares."""
     a, b = vertices_xyz(first), vertices_xyz(second)
     if np.any((a.max(axis=0) < b.min(axis=0) - tolerance)
               | (b.max(axis=0) < a.min(axis=0) - tolerance)):

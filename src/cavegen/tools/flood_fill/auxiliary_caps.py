@@ -1,11 +1,11 @@
-"""Propose synthetic patches from the exterior envelope of a measured barrier."""
+"""Propõe remendos sintéticos usando o contorno externo da barreira medida."""
 
 import numpy as np
 from scipy import ndimage as nd
 
 
 def propose_auxiliary_caps(barrier, caps, seed, max_radius, protected_seeds=()):
-    """Keep the synthetic envelope cells touching the enclosed seed component."""
+    """Mantém as células sintéticas em contato com o componente fechado da semente."""
     for radius in range(1, max_radius + 1):
         pad = radius + 2
         padded = np.pad(barrier, pad)
@@ -22,7 +22,7 @@ def propose_auxiliary_caps(barrier, caps, seed, max_radius, protected_seeds=()):
         adjacent = nd.binary_dilation(interior)
         if not all((adjacent & cap).any() for cap in caps):
             continue
-        # Removing cells away from the interior cannot open a path across its boundary.
+        # Remover células sem contato com o interior preserva a fronteira desse componente.
         patch &= adjacent
         return patch, interior, radius
     return np.zeros_like(barrier), None, 0

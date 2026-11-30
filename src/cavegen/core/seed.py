@@ -15,7 +15,7 @@ def seed_python(seed: int | None = None) -> None:
 
 
 def seed_torch(seed: int | None = None, deterministic: bool = False) -> None:
-    """Seed torch if available, without making torch a hard dependency."""
+    """Configura a semente do PyTorch quando a biblioteca está instalada."""
     if seed is None:
         return
     try:

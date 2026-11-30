@@ -1,4 +1,4 @@
-"""Deterministic structural evaluation, independent of generation/profiling."""
+"""Calcula métricas estruturais sem depender da geração ou da medição de recursos."""
 
 from __future__ import annotations
 
@@ -24,30 +24,12 @@ MetricValue = str | int | float | bool | None
 
 @dataclass(frozen=True, slots=True)
 class StructuralMetrics:
-    """Immutable summary of one generated cave volume.
+    """Reúne as métricas imutáveis de um volume gerado.
 
-    Attributes
-    ----------
-    total_voxels, open_voxels : int
-        Counts for the complete grid and its open subset.
-    open_ratio : float
-        open_voxels / total_voxels.
-    component_count, largest_component_voxels : int
-        Number of open components and voxel count of the largest one.
-    largest_component_ratio : float
-        Largest-component voxels / open voxels; zero if no open voxels exist.
-    distance_mean, distance_median, distance_max : float or None
-        Unsigned center-to-center distances over open voxels, in spacing
-        units (voxels at unit spacing). None for both degenerate cases.
-    connectivity : {6, 26}
-        Open-space adjacency. Does not affect the Euclidean distance metric.
-    is_degenerate : bool
-        True precisely for all-solid or all-open volumes.
-    degenerate_reason : str or None
-        no_open_voxels, no_solid_voxels, or None for mixed volumes.
-        Disconnected mixed volumes remain measurable; no penalty is applied.
-    shape_zyx, spacing_zyx : tuple
-        Dimensions and measurement spacings in ZYX order.
+    As distâncias são medidas entre centros, na unidade do espaçamento. Grades só de ar ou só de
+    rocha têm distâncias ausentes e motivo explícito.
+
+    Veja docs/metricas-estruturais.md.
     """
 
     total_voxels: int
@@ -66,16 +48,7 @@ class StructuralMetrics:
     spacing_zyx: SpacingZYX
 
     def to_record(self) -> dict[str, MetricValue]:
-        """Return one flat, versioned record ready for a CSV experiment row.
-
-        Returns
-        -------
-        dict
-            Stable scalar columns, including ZYX shape/spacing, exterior
-            rule and distance unit. Missing distances remain None (empty
-            CSV fields or JSON null); no labels or arrays are serialized.
-            Execution identity and timing belong to the experiment runner.
-        """
+        """Retorna as métricas em colunas escalares versionadas. Distâncias ausentes ficam como None."""
         return {
             "structural_schema_version": STRUCTURAL_SCHEMA_VERSION,
             "axis_order": "ZYX",
@@ -109,25 +82,12 @@ def evaluate_structure(
     connectivity: Connectivity = 6,
     spacing_zyx: SpacingZYX = (1.0, 1.0, 1.0),
 ) -> StructuralMetrics:
-    """Evaluate one cave without modifying, filtering or saving its voxels.
+    """Avalia um Volume3D booleano em ZYX e devolve métricas determinísticas.
 
-    Parameters
-    ----------
-    volume
-        Volume3D with nonempty boolean ZYX data, True meaning open space.
-        Surface-occupancy grids must not be wrapped as cave volumes. Spacing
-        and connectivity are explicit, never inferred from its metadata.
-    connectivity
-        Face adjacency (6, default) or face/edge/corner adjacency (26).
-    spacing_zyx
-        Three finite positive measurement spacings in ZYX order.
+    Informe a conectividade e o espaçamento. A avaliação aceita qualquer grade 3D não vazia e
+    preserva os voxels.
 
-    Returns
-    -------
-    StructuralMetrics
-        Deterministic, immutable scalars. No random state, clock, penalties,
-        largest-component cleanup or hidden resampling is involved. Any
-        nonempty 3D shape is accepted; production comparison uses 64 cubed.
+    Veja docs/metricas-estruturais.md.
     """
     if not isinstance(volume, Volume3D):
         raise TypeError("volume must be a Volume3D; raw arrays belong to individual metrics.")

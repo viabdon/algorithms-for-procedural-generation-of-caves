@@ -1,4 +1,4 @@
-"""Compose registered gallery masks and check six-neighbor air continuity."""
+"""Monta máscaras de galeria alinhadas e verifica a continuidade do ar por faces."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from cavegen.metrics.connectivity import connected_components
 
 
 def assemble_galleries(parts: Sequence[tuple[Volume3D, Sequence[int]]], *, voxel_size: float) -> Volume3D:
-    """Place air masks by integer ZYX offsets and union only their existing air."""
+    """Posiciona as máscaras por deslocamentos inteiros ZYX e une os voxels de ar."""
     if not parts or type(voxel_size) not in (int, float) or not np.isfinite(voxel_size) or voxel_size <= 0:
         raise ValueError("Provide at least one gallery and a positive, finite voxel size in meters")
 

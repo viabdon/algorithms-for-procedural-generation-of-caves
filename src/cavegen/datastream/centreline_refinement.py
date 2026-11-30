@@ -1,4 +1,4 @@
-"""Fit the guided Random Walk to a whole graph while preserving its passage IDs."""
+"""Refina o grafo inteiro com Random Walk guiado e preserva os IDs dos ramos."""
 
 from collections import defaultdict
 from collections.abc import Callable, Iterable
@@ -22,7 +22,7 @@ COMPLETE = "fim_da_rota"
 
 
 def _sample_wall(batches: Iterable[np.ndarray], spacing: float):
-    """Keep a bounded representative wall in the shared local reference frame."""
+    """Mantém uma amostra representativa e limitada da parede no referencial local."""
     chunks = [np.empty((0, 3))]
     queued = total = 0
 
@@ -47,7 +47,7 @@ def _sample_wall(batches: Iterable[np.ndarray], spacing: float):
 
 
 def _junction_curves(result):
-    """Split the main walk at a shared checkpoint, with curves facing outwards."""
+    """Divide o percurso principal num ponto comum e orienta as curvas para fora."""
     main = result["principal"]
     branches = result["ramos"]
     statuses = {"principal": main.status, **{str(i + 1): w.status for i, w in branches.items()}}
@@ -79,7 +79,7 @@ def _resample(curve, distances, guide_length):
 
 
 def _fit_passage(path: Passage, corrections, whole, step):
-    """Map points at guide stations to the refined line and taper local joins."""
+    """Mapeia as estações do guia na linha refinada e suaviza as transições locais."""
     length = path.stations[-1]
     spans = {}
     stations = [path.stations]
@@ -99,7 +99,7 @@ def _fit_passage(path: Passage, corrections, whole, step):
     for tip, (curve, guide_length) in corrections.items():
         distance = guide if tip == 0 else length - guide
         span = spans[tip]
-        # The end of the walked span joins the original route with zero slope in the blend.
+        # A mistura termina com inclinação zero na transição de volta para o trecho original.
         weight = np.clip((span - distance) / min(2.0, span / 2), 0, 1)
         weight = (weight**2 * (3 - 2 * weight))[:, None]
         xyz += weight * (_resample(curve, distance, guide_length) - xyz)
@@ -110,8 +110,8 @@ def _fit_passage(path: Passage, corrections, whole, step):
 
 
 def _make_graph(paths, curves):
-    # Keep endpoints in original index order and give each chain interior nodes in
-    # passage order. The graph reader then recovers the same orientations and IDs.
+    # Preserva a ordem das pontas e insere os nós internos na ordem de cada ramo.
+    # Assim a leitura mantém as mesmas orientações e IDs.
     ends = sorted({vertices[index] for vertices, _ in paths for index in (0, -1)})
     anchors = {vertex: i for i, vertex in enumerate(ends)}
     nodes = [None] * len(ends)
@@ -130,7 +130,7 @@ def refine_centreline(
     batches: Iterable[np.ndarray], nodes: np.ndarray, edges: np.ndarray,
     size: float, settings: WalkSettings, *, progress: Callable[[str, int], None] | None = None,
 ):
-    """Return a refined, indexed graph, the guide-to-refined station maps and evidence."""
+    """Retorna o grafo refinado, o mapeamento de estações e as evidências do refinamento."""
     edges = np.unique(np.sort(edges, axis=1), axis=0)
     adjacency = csr_matrix((np.ones(len(edges)), edges.T), shape=(len(nodes), len(nodes)))
     count = connected_components(adjacency, directed=False, return_labels=False)

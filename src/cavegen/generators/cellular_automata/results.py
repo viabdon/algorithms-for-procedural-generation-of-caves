@@ -12,7 +12,7 @@ from cavegen.generators.cellular_automata.seeds import load_seed_matrix
 from cavegen.generators.cellular_automata.storage import build_path, next_id, storage_dir, used_ids
 from cavegen.profiling.resource_tracker import track_resources
 
-# Pasta onde os volumes ja processados pelo CA sao gravados, ao lado deste arquivo.
+# Pasta onde os volumes já processados pelo CA sao gravados, ao lado deste arquivo.
 RESULTS_DIR = storage_dir("results")
 RESULT_PREFIX = "result"
 

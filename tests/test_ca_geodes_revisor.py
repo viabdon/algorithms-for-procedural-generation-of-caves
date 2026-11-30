@@ -1,6 +1,6 @@
 """Testes adversariais do revisor para a tool ca_geodes e para o ler_grade do sdf.py.
 
-    uv run python -m unittest tests/test_ca_geodes_revisor.py -v
+    uv run --locked --extra test poe test-um tests/test_ca_geodes_revisor.py
 """
 import os
 import tempfile

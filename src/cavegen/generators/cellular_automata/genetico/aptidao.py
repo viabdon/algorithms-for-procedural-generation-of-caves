@@ -1,23 +1,7 @@
-"""Nota de uma caverna gerada contra o campo-alvo, o vazio mínimo aceito e o
-resumo das notas entre as cavernas.
+"""Pontua o volume de cada candidato em relação ao campo-alvo.
 
-A nota é a soma do campo-alvo nos voxels vazios da caverna, dividida pela soma
-do campo onde ele é positivo:
-
-    nota = soma(alvo[vazio]) / soma(alvo[alvo > 0])
-
-O denominador é o máximo que o numerador alcança (vazio em todo voxel positivo
-e em nenhum negativo), então a nota é a fração desse máximo: 1 no melhor caso,
-0 sem nenhum vazio e negativa quando o vazio fora da forma pesa mais que o de
-dentro. Multiplicar o alvo por uma constante não muda a nota (ela aparece em
-cima e embaixo).
-
-O alvo de cada caverna é o campo do peso, o SDF dela comprimido com
-2 · ln(1 + |d|) e sem deslocar o zero (`cavegen/tools/sdf/sdf.py --log 2`), mais
-um acréscimo somado a todo voxel (ca.ACRESCIMO_ALVO: 1 em ga_015, 1,5 desde
-ga_016, valor em aberto). Ele
-fica fixo durante toda a busca. A explicação completa, com os números do Elaphes, está no
-README do módulo.
+A faixa de ar aceitável depende da quantidade de voxels positivos no alvo. Veja o README deste
+pacote.
 """
 from __future__ import annotations
 

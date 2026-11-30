@@ -1,4 +1,4 @@
-"""Auditable reference inventory and cave-level partitions; no torch dependency."""
+"""Audita referências e cria partições por caverna sem precisar de PyTorch."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def voxel_hash(data: np.ndarray) -> str:
 
 
 def fit_gallery_air(data: np.ndarray, resolution: int) -> tuple[np.ndarray, dict]:
-    """Window or pad an audited air mask with integer translations and no resampling."""
+    """Recorta ou preenche a máscara de ar com deslocamentos inteiros, sem reamostragem."""
     if type(resolution) is not int or resolution <= 0:
         raise ValueError("Invalid air window resolution")
     source, target = [], []
@@ -87,7 +87,7 @@ def gallery_training_air(data: np.ndarray, row: dict) -> np.ndarray:
 
 
 def read_reference(path: str | Path) -> tuple[np.ndarray, dict, str]:
-    """Reject ambiguous, nonbinary or malformed archives instead of coercing them."""
+    """Rejeita arquivos ambíguos, malformados ou com máscara não binária."""
     with np.load(path, allow_pickle=False) as archive:
         keys = [key for key in ("data", "surface_voxels") if key in archive]
         if len(keys) != 1 or "metadata" not in archive:
@@ -103,7 +103,7 @@ def read_reference(path: str | Path) -> tuple[np.ndarray, dict, str]:
 
 
 def cave_group(source: str) -> str:
-    """All resolutions/segments of the same named cave share one group."""
+    """Agrupa todas as resoluções e todos os segmentos da mesma caverna."""
     name = source.lower()
     for prefix, group in (("archamps", "archamps"), ("cascadedemotiers", "cascadedemotiers"),
                           ("markovspodmol", "markovspodmol"), ("indiantunnel", "indian_tunnel"),
@@ -114,7 +114,7 @@ def cave_group(source: str) -> str:
 
 
 def resize_binary(data: np.ndarray, resolution: int) -> np.ndarray:
-    """Nearest-neighbor diagnostic only; training requires matching native size."""
+    """Usa vizinho mais próximo no diagnóstico. O treino exige dimensões nativas iguais."""
     return zoom(data, [resolution / s for s in data.shape], order=0, prefilter=False)
 
 
@@ -188,8 +188,8 @@ def audit_references(root: str | Path, origins_csv: str | Path | None = None) ->
                 record["issues"].append("proxy_air_requires_geometric_validation")
             record["eligible_proxy"] = bool((verified or consistency) and data.any()
                                              and not data.all())
-            # Engineering screen, not a certification of physical cave geometry.
-            # Reject isolated speckles and sub-two-voxel radii before costly GAN runs.
+            # Aplica critérios de triagem antes do treino.
+            # Rejeita pontos isolados e raios menores que dois voxels.
             metrics = record["structure"]
             record["geometry_screen_passed"] = bool(
                 metrics["largest_component_voxels"] >= 64 and (metrics["dt_max"] or 0) >= 2)
@@ -209,7 +209,7 @@ def audit_references(root: str | Path, origins_csv: str | Path | None = None) ->
         records.append(record)
     if not records:
         raise ValueError(f"No NPZ references in {root}")
-    # Identical voxel grids may not become nominally independent samples.
+    # Grades idênticas não contam como amostras independentes.
     seen = {}
     for record in records:
         if record["eligible_proxy"]:
@@ -226,7 +226,7 @@ def audit_references(root: str | Path, origins_csv: str | Path | None = None) ->
 
 
 def make_splits(audit: dict) -> dict:
-    """Four-cave rotating holdouts: two train, one validation, one test per fold."""
+    """Cria partições rotativas com duas cavernas de treino, uma de validação e uma de teste."""
     records = [r for r in audit["records"] if r["eligible_proxy"]]
     groups = sorted({r["group"] for r in records})
     if len(groups) < 3:
@@ -255,7 +255,7 @@ def make_splits(audit: dict) -> dict:
 
 
 def verify_splits(splits: dict, root: str | Path, fold_id: str) -> list[dict]:
-    """Check integrity, group isolation, paths and file identity before data access."""
+    """Confere a integridade dos arquivos e o isolamento das partições antes da leitura."""
     payload = {k: v for k, v in splits.items() if k != "splits_id"}
     if canonical_hash(payload) != splits.get("splits_id"):
         raise ValueError("Partition manifest fingerprint mismatch")
@@ -308,8 +308,7 @@ def main(argv: list[str] | None = None) -> None:
     try:
         splits = make_splits(audit)
     except ValueError as error:
-        # Still deliver an audit when the inventory cannot support a split.
-        # Replace stale partitions with a visibly blocked manifest.
+        # Se faltarem referências elegíveis, salva a auditoria e registra o bloqueio no manifesto.
         splits = {"schema": "gan-cave-splits-v1", "audit_id": audit["audit_id"],
                   "unit_of_independence": "cave", "folds": [],
                   "data_status": "blocked_insufficient_independent_candidates",

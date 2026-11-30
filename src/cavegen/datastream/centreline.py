@@ -1,4 +1,4 @@
-"""Read cave centreline graphs and locate points along unbranched passages."""
+"""Lê grafos de linha central e localiza pontos ao longo de ramos sem bifurcação."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -8,7 +8,7 @@ from scipy.spatial import cKDTree
 
 
 def read_graph(path: Path) -> tuple[np.ndarray, np.ndarray]:
-    """Read an Elaphes NPZ or a Racine nodes/link table pair."""
+    """Lê um NPZ do Elaphes ou um par de tabelas de nós e ligações de Racine."""
     if path.suffix.lower() == ".npz":
         with np.load(path, allow_pickle=False) as data:
             nodes, edges = data["nodes_xyz"], data["edges"]
@@ -41,7 +41,7 @@ class Passage:
 
 
 def section_frame(path: Passage, station: float, size: float):
-    """Return the point, unit tangent and transverse axis at a passage station."""
+    """Retorna ponto, tangente unitária e eixo transversal na estação de um ramo."""
     point = path.at(station)
     direction = path.at(station + size) - path.at(station - size)
     norm = np.linalg.norm(direction)
@@ -54,7 +54,7 @@ def section_frame(path: Passage, station: float, size: float):
 
 
 def passage_paths(node_count: int, edges: np.ndarray) -> list[tuple[list[int], tuple[bool, bool]]]:
-    """Return the ordered node indices of each chain between leaves or junctions."""
+    """Retorna os índices ordenados dos nós entre pontas ou junções."""
     neighbours = [set() for _ in range(node_count)]
     unused = {tuple(sorted((int(a), int(b)))) for a, b in edges}
     for a, b in unused:
@@ -80,7 +80,7 @@ def passage_paths(node_count: int, edges: np.ndarray) -> list[tuple[list[int], t
 
 
 def passages_from_graph(nodes: np.ndarray, edges: np.ndarray) -> list[Passage]:
-    """Walk from leaves or junctions through chains of degree-two nodes."""
+    """Parte de pontas ou junções e percorre as cadeias de nós de grau dois."""
     passages = []
     for path, junctions in passage_paths(len(nodes), edges):
         xyz = nodes[path]
@@ -90,7 +90,7 @@ def passages_from_graph(nodes: np.ndarray, edges: np.ndarray) -> list[Passage]:
 
 
 class CentrelineIndex:
-    """Index sampled graph edges, then project onto the winning edge."""
+    """Indexa amostras das arestas do grafo e projeta o ponto na melhor aresta."""
 
     def __init__(self, passages: list[Passage], spacing: float):
         centers, starts, directions, lengths, stations, owners = [], [], [], [], [], []
@@ -128,7 +128,7 @@ class CentrelineIndex:
         return self.owners[nearest], self.stations[nearest] + along, distance
 
     def has_nearby_passage(self, path: Passage, owner: int, cuts: tuple[float, float], radius: float):
-        # A remote portion of the same curve can be spatially close in a U.
+        # Em uma curva em U, trechos distantes ao longo do ramo podem ficar próximos no espaço.
         positions = np.linspace(*cuts, num=17)
         for station, point in zip(positions, path.at(positions)):
             neighbours = self.tree.query_ball_point(point, 2 * radius + self.spacing)

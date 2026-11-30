@@ -1,17 +1,6 @@
-"""Figuras de uma execução do GA, em Plotly, e o relatório HTML que junta todas.
+"""Gera as figuras de uma execução da busca e as reúne em um relatório HTML.
 
-Cada função recebe a execução lida por resultados.ler_execucao (um dict) e
-devolve uma go.Figure; nada aqui depende de interface. O relatório
-(gravar_relatorio) é só uma página que põe as figuras e a tabela dos melhores
-uma embaixo da outra. Uma aba do Streamlit pode chamar figuras_da_execucao e
-mostrar as mesmas figuras.
-
-O estilo é o dos outros plots do projeto: fundo preto, texto branco, cores que
-aparecem no preto e, entre as linhas, símbolo e traço diferentes, para a
-leitura não depender só da cor. O plotly vem da internet (CDN), como nos
-outros HTML do projeto.
-
-    uv run --locked poe ga-resultados ga_012
+Use `uv run --locked poe ga-resultados`. Veja o README deste pacote.
 """
 from __future__ import annotations
 

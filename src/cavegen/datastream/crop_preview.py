@@ -1,4 +1,4 @@
-"""Save and preview the XYZ-only binary PLY used by automatic gallery crops."""
+"""Grava e exibe o PLY binário XYZ dos recortes automáticos."""
 
 import json
 from pathlib import Path
@@ -16,7 +16,7 @@ CROP_PREVIEW_NAME = "recorte.html"
 
 
 def ply_header(count: int) -> bytes:
-    # Fixed-width count lets extraction write batches before the final count is known.
+    # Reserva espaço para a contagem final e permite gravar os lotes antes de conhecê-la.
     return (
         f"ply\nformat binary_little_endian 1.0\nelement vertex {count:020d}\n"
         "property double x\nproperty double y\nproperty double z\nend_header\n"
@@ -24,7 +24,7 @@ def ply_header(count: int) -> bytes:
 
 
 def preview_manifest(source: Path) -> Path | None:
-    """Find the plan for a directory, its manifest, or one of its PLYs."""
+    """Localiza um plano a partir da pasta, do manifesto ou de um dos PLYs."""
     if source.is_dir():
         return source / "plan.json"
     if source.name == "plan.json":
@@ -85,7 +85,7 @@ def _plan_passages(manifest: Path | None, plan: dict) -> list[Passage]:
         nodes, edges = read_graph(graph)
         return passages_from_graph(nodes - np.asarray(plan["source_origin_xyz"]), edges)
     except (OSError, ValueError, KeyError):
-        # Older previews can still open when their graph is on an unavailable drive.
+        # As prévias antigas podem abrir mesmo se o grafo estiver em um disco indisponível.
         return []
 
 
@@ -117,7 +117,7 @@ def _candidate_traces(figure, passages, reviews):
                 if bool(section) != has_outline:
                     continue
                 if section and review["outcome"] in ("moved", "refit") and station == review["selected_station"]:
-                    continue  # Already drawn as a planned cap.
+                    continue  # A tampa planejada já foi desenhada.
                 if section:
                     rim = _outline(section)
                     xyz = [*rim, rim[0], [None, None, None]]
@@ -230,7 +230,7 @@ def _write_preview(
 
 
 def write_crop_preview(source: Path, output: Path, *, max_points: int = 60_000) -> Path:
-    """Plot all nonempty crops in a plan, or plot a standalone PLY."""
+    """Plota os recortes com pontos de um plano ou um PLY avulso."""
     crops, manifest, plan = _preview_crops(source)
     title = manifest.parent.name if manifest else crops[0][0]
     return _write_preview(
@@ -240,7 +240,7 @@ def write_crop_preview(source: Path, output: Path, *, max_points: int = 60_000) 
 
 
 def write_individual_crop_previews(source: Path, *, max_points: int = 60_000) -> list[Path]:
-    """Plot a separate HTML next to each PLY without replacing existing previews."""
+    """Grava um HTML junto a cada PLY e preserva as prévias existentes."""
     crops, manifest, plan = _preview_crops(source, single_ply=True)
     outputs = [path.with_name(CROP_PREVIEW_NAME) for _, path in crops]
     for output in outputs:

@@ -1,4 +1,4 @@
-"""Test persistence of boolean voxel volumes and JSON metadata."""
+"""Testa a gravação de volumes booleanos e metadados JSON."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ from cavegen.datastream.voxel_io import load_volume_npz, save_volume_npz
 
 
 class VoxelIOTests(unittest.TestCase):
-    """Verify compressed NPZ volume round-trips and metadata fallback."""
+    """Verifica a gravação e leitura de NPZs e o tratamento de metadados ausentes."""
 
     def test_round_trips_boolean_data_and_metadata(self) -> None:
-        """Preserve volume values, shape, and JSON-compatible metadata."""
+        """Confere que valores, dimensões e metadados são preservados."""
         volume = Volume3D(
             np.array([[[True, False], [False, True]]]),
             metadata={"source": "synthetic", "resolution": [1, 2, 2]},
@@ -32,7 +32,7 @@ class VoxelIOTests(unittest.TestCase):
         self.assertEqual(restored.metadata, volume.metadata)
 
     def test_uses_empty_metadata_for_invalid_json(self) -> None:
-        """Return an empty metadata mapping when a legacy archive has invalid JSON."""
+        """Confere que um arquivo antigo com JSON inválido retorna metadados vazios."""
         with TemporaryDirectory() as directory:
             path = Path(directory) / "invalid_metadata.npz"
             np.savez_compressed(path, data=np.ones((1, 1, 1), dtype=np.uint8), metadata="not json")

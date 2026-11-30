@@ -153,9 +153,9 @@ class ContagemVetorizadaTests(unittest.TestCase):
         zeros = neighbor_counts(volume, BorderTreatment.ZEROS)
         ones = neighbor_counts(volume, BorderTreatment.ONES)
 
-        self.assertEqual(8, int(zeros[0, 0, 0]))  # so o octante interno existe
+        self.assertEqual(8, int(zeros[0, 0, 0]))  # só o octante interno existe
         self.assertEqual(27, int(ones[0, 0, 0]))
-        self.assertEqual(int(zeros[3, 3, 3]), int(ones[3, 3, 3]))  # miolo nao muda
+        self.assertEqual(int(zeros[3, 3, 3]), int(ones[3, 3, 3]))  # miolo não muda
 
     def test_borda_nearest_nao_fecha_nem_abre_a_beirada(self) -> None:
         # Volume uniforme: com NEAREST, a beirada vê o mesmo que o miolo.
@@ -177,7 +177,7 @@ class ContagemVetorizadaTests(unittest.TestCase):
         self.assertTrue(np.all(zeros[:, :, [0, -1]] == 0))
 
     def test_borda_random_sorteia_valores_novos_a_cada_chamada(self) -> None:
-        # Documenta a limitacao: RANDOM nao e reproduzivel, entao nao entra em
+        # Documenta a limitacao: RANDOM não e reproduzivel, então não entra em
         # comparacao bit a bit nem em varredura que precise repetir a execucao.
         volume = volume_aleatorio((16, 16, 16), semente=2)
         primeira = iterate(volume, 14, BorderTreatment.RANDOM)

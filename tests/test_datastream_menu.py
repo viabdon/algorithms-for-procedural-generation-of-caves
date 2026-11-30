@@ -1,4 +1,4 @@
-"""Terminal preparation menu uses the same reproducible CLI for each run."""
+"""Verifica que o menu usa a mesma CLI reprodutível em cada execução."""
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path

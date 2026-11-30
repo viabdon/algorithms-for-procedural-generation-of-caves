@@ -1,4 +1,4 @@
-"""Launch the terminal menu with python -m cavegen."""
+"""Abre o menu de terminal com `uv run --locked poe menu`."""
 
 from cavegen.menu import main
 

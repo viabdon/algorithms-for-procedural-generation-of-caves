@@ -9,7 +9,7 @@ import pandas as pd
 def summarize(input_csv: str | Path, output_csv: str | Path) -> None:
     df = pd.read_csv(input_csv)
     # Nomes de recurso vindos de profiling.resource_tracker. A filtragem abaixo
-    # ignora coluna ausente em silencio, entao um nome errado aqui nao quebra o
+    # ignora coluna ausente em silencio, então um nome errado aqui não quebra o
     # resumo: ele apenas sai sem a metrica, que e pior. Manter em sincronia.
     numeric = [
         "duration_seconds",

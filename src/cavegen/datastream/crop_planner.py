@@ -1,4 +1,7 @@
-"""Propose and extract gallery crops from a point cloud and its centreline."""
+"""Planeja e extrai recortes de galeria a partir da nuvem e da linha central.
+
+Veja docs/planejamento-recortes-voxelizacao.md.
+"""
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -29,7 +32,7 @@ CENTRELINE_MODES = ("racine", "existing", "random_walk")
 
 
 class _Sample:
-    """Keep a uniform, bounded sample by retaining the smallest random keys."""
+    """Mantém uma amostra uniforme de tamanho limitado pelas menores chaves aleatórias."""
 
     def __init__(self, limit: int, columns: int = 4):
         self.limit = limit
@@ -91,7 +94,7 @@ class _SectionProbe:
 def _allocate(passages: list[Passage], count: int, size: float, selection: list[int] | None = None):
     limits = []
     for path in passages:
-        # Keep a section margin from junctions; end sections can use samples on both sides.
+        # Deixa margem das junções. Cortes nas pontas podem usar amostras dos dois lados.
         length = path.stations[-1]
         limits.append((size * (3 if path.junctions[0] else 1),
                        length - size * (3 if path.junctions[1] else 1)))
@@ -108,7 +111,7 @@ def _allocate(passages: list[Passage], count: int, size: float, selection: list[
         allocation[selected] = 1
         usable[allocation == 0] = -np.inf
     for _ in range(count - int(allocation.sum())):
-        # Prioritize the longest current interval, with shorter-than-eight-voxel proposals excluded.
+        # Subdivide primeiro o maior intervalo e descarta propostas menores que oito voxels.
         score = usable / np.maximum(allocation, 1)
         score[usable < (allocation + 1) * 8 * size] = -np.inf
         owner = int(np.argmax(score))
@@ -147,8 +150,8 @@ def _fit_contour(uv: np.ndarray, size: float, connected: bool) -> tuple[np.ndarr
         radii = _angular_radii(uv, size)
         return radii, _has_angular_support(radii)
 
-    # Link neighbouring occupied cells of the section plane. A detached cluster
-    # must not supply radii for the wall loop surrounding the centreline.
+    # Liga as células ocupadas vizinhas no plano do corte.
+    # Grupos isolados ficam fora do cálculo dos raios da parede que cerca a linha central.
     cells, inverse = np.unique(np.floor(uv / (2 * size)), axis=0, return_inverse=True)
     pairs = cKDTree(cells).query_pairs(1, p=np.inf, output_type="ndarray")
     adjacency = csr_matrix((np.ones(len(pairs), dtype=bool), (pairs[:, 0], pairs[:, 1])),
@@ -158,7 +161,7 @@ def _fit_contour(uv: np.ndarray, size: float, connected: bool) -> tuple[np.ndarr
     radii_by_component = [_angular_radii(uv[point_labels == i], size) for i in range(count)]
     supported = [radii for radii in radii_by_component if _has_angular_support(radii)]
     if supported:
-        # Leave an ambiguous section unclosed, even if each wall has full coverage.
+        # Mantém seções ambíguas abertas mesmo quando cada parede tem cobertura completa.
         return supported[0], len(supported) == 1
     return max(radii_by_component, key=lambda radii: np.count_nonzero(np.isfinite(radii))), False
 
@@ -357,7 +360,7 @@ def _record_config(window, spec, path, size, source_origin):
 
 
 def read_plan_config(config: Path) -> dict:
-    """Load the plan and fill defaults shared by the menu and planner."""
+    """Lê o plano e preenche os valores padrão usados pelo menu e pelo planejador."""
     spec = json.loads(config.read_text(encoding="utf-8"))
     if not isinstance(spec, dict):
         raise ValueError("A configuração do planejamento deve ser um objeto JSON.")
@@ -463,7 +466,7 @@ def propose_crops(
     centreline_mode: str | None = None,
     progress: Callable[[str, int], None] | None = None,
 ) -> dict:
-    """Extract candidate PLYs from an estimated, supplied or refined centreline."""
+    """Extrai PLYs candidatos de uma linha central calculada, fornecida ou refinada."""
     spec = read_plan_config(config)
     size = float(spec["voxel_size"])
     if output is None:

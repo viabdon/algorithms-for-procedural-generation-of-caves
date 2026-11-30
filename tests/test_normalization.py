@@ -1,4 +1,4 @@
-"""Test spatial normalization from XYZ points to ZYX voxel indices."""
+"""Testa a conversão de pontos XYZ para índices ZYX."""
 
 from __future__ import annotations
 
@@ -10,10 +10,10 @@ from cavegen.core.normalization import normalize_xyz_to_zyx_indices
 
 
 class XYZNormalizationTests(unittest.TestCase):
-    """Verify spatial mapping, boundary behavior, and input validation."""
+    """Verifica o mapeamento, as bordas da grade e a validação de entradas."""
 
     def test_maps_box_extremes_to_zyx_grid_indices(self) -> None:
-        """Map known XYZ extrema to the corresponding ZYX volume corners."""
+        """Mapeia extremos XYZ conhecidos aos cantos ZYX correspondentes."""
         points = np.array(((0, 0, 0), (10, 5, 2)), dtype=np.float32)
         minimum = np.array((0, 0, 0), dtype=np.float32)
         maximum = np.array((10, 5, 2), dtype=np.float32)
@@ -24,7 +24,7 @@ class XYZNormalizationTests(unittest.TestCase):
         self.assertEqual(indices.dtype, np.intp)
 
     def test_preserves_proportions_and_centers_unused_space(self) -> None:
-        """Use one scale and center a smaller source axis inside the grid."""
+        """Verifica a escala comum e a centralização do eixo mais curto."""
         points = np.array(((0, 0, 0), (10, 2, 0)), dtype=np.float32)
         minimum = np.array((0, 0, 0), dtype=np.float32)
         maximum = np.array((10, 2, 0), dtype=np.float32)
@@ -34,7 +34,7 @@ class XYZNormalizationTests(unittest.TestCase):
         np.testing.assert_array_equal(indices, np.array(((5, 4, 0), (5, 6, 10))))
 
     def test_places_degenerate_axes_at_grid_center(self) -> None:
-        """Place a flat source axis at the center of its target dimension."""
+        """Posiciona um eixo sem extensão no centro do eixo correspondente da grade."""
         points = np.array(((0, 7, 0), (10, 7, 2)), dtype=np.float32)
         minimum = np.array((0, 7, 0), dtype=np.float32)
         maximum = np.array((10, 7, 2), dtype=np.float32)
@@ -44,7 +44,7 @@ class XYZNormalizationTests(unittest.TestCase):
         np.testing.assert_array_equal(indices, np.array(((0, 4, 0), (2, 4, 10))))
 
     def test_returns_empty_indices_and_rejects_invalid_input(self) -> None:
-        """Keep valid empty batches empty and reject violated contracts."""
+        """Preserva lotes vazios válidos e rejeita entradas incompatíveis."""
         minimum = np.zeros(3, dtype=np.float32)
         maximum = np.ones(3, dtype=np.float32)
         empty = normalize_xyz_to_zyx_indices(np.empty((0, 3), dtype=np.float32), minimum, maximum, (2, 2, 2))

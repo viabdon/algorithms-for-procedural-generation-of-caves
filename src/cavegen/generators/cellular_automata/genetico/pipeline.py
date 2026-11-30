@@ -1,20 +1,6 @@
-"""O fluxo inteiro do GA do CA, etapa por etapa.
+"""Executa as etapas de campos, busca e relatório do CA.
 
-    1_entrada/     as grades de superfície das cavernas reais, 64³ (você põe aqui)
-        │  etapa 2, campos.py: o SDF de cada grade, com log x2 e sem limiar
-    2_campos/      um campo por caverna: o peso do CA (o alvo da nota é ele + o acréscimo)
-        │  etapa 3, busca.py: o GA (ou a busca aleatória de controle) nos campos
-        │  etapa 4, resultados.py: a lista legível e as figuras
-    3_resultados/  ga_NNN.npz, ga_NNN_melhores.md e ga_NNN_relatorio.html
-
-    uv run --locked poe ga
-    uv run --locked poe ga --cavernas elaphes
-    uv run --locked poe ga --orcamento 40 --forcar
-
-Sem --cavernas, usa todas as cavernas da entrada. Os campos que faltam ou
-estão desatualizados são refeitos antes da busca, e os em dia são
-reaproveitados (--forcar refaz todos). Cada etapa também roda sozinha, pelo
-próprio módulo (campos, busca, resultados).
+Use `uv run --locked poe ga --help`. Veja o README deste pacote.
 """
 from __future__ import annotations
 

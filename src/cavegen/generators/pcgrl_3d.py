@@ -4,10 +4,10 @@ from cavegen.core.volume import Volume3D
 
 
 class PCGRL3DGenerator:
-    """Placeholder for the PCGRL inference wrapper.
+    """Reserva a interface de inferência do PCGRL.
 
-    The training environment should start small and expose rewards for connectivity,
-    target open ratio and penalties for isolated components.
+    O ambiente de treino deve medir conectividade, proporção de ar e componentes isolados. Veja
+    docs/plano-redes-neurais.md.
     """
 
     def __init__(self, checkpoint_path: str | None = None) -> None:

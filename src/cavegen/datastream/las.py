@@ -1,8 +1,8 @@
-"""Stream uncompressed LAS point clouds with their stored coordinate transform.
+"""Lê nuvens LAS sem compressão e aplica a transformação registrada no arquivo.
 
-Global coordinates follow the pipeline's float32 XYZ contract by default.
-An optional origin enables local float64 decoding for georeferenced crops.
-No CRS reprojection or classification filter is applied.
+Por padrão retorna XYZ global em float32. Com uma origem, retorna coordenadas locais em float64.
+
+Preserva o sistema de coordenadas e as classes do arquivo.
 """
 
 from collections.abc import Iterator
@@ -27,7 +27,7 @@ def _validate_header(header: laspy.LasHeader, source: Path) -> None:
 
 
 def read_las_metadata(path: str | Path) -> dict[str, object]:
-    """Describe the LAS coordinate decoding recorded alongside derived grids."""
+    """Descreve a transformação LAS registrada junto à grade derivada."""
     source = Path(path)
     try:
         with laspy.open(source, read_evlrs=False) as reader:
@@ -52,13 +52,11 @@ def iter_las_xyz(
     *,
     origin_xyz: np.ndarray | None = None,
 ) -> Iterator[np.ndarray]:
-    """Yield independent finite XYZ batches of at most batch_size points.
+    """Gera lotes de até batch_size pontos XYZ finitos a partir dos formatos LAS 1.0 a 1.4 aceitos pelo
+    laspy.
 
-    LAS 1.0–1.4 point formats supported by laspy are read in chunks; only the
-    current chunk is retained. Truncated point records and invalid transforms
-    are rejected. When an origin is supplied, return local float64 coordinates
-    by subtracting it from the LAS offset before adding the scaled integers.
-    Otherwise return global float32 coordinates.
+    Com origem, subtrai-a do deslocamento antes de somar os inteiros escalados. O resultado é
+    local em float64 ou global em float32.
     """
     if (isinstance(batch_size, bool) or not isinstance(batch_size, (int, np.integer))
             or batch_size <= 0):

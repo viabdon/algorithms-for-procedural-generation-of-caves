@@ -1,23 +1,6 @@
-"""
-    Figuras do experimento, no estilo dos plots da random_walk_points.
+"""Plota a progressão ou o volume final do CA com geodos.
 
-    progressao: uma figura só, com um controle deslizante que passa pelas etapas.
-        A câmera fica onde você deixou, então dá para girar e ir avançando.
-        1. geodos: a casca de cada geodo do primeiro CA e o centro dele.
-        2. sources e targets: a divisão e as ligações iniciais.
-        3. veio central: a linha do topo até o fundo, com o resto apagado.
-        4. tudo conectado: os veios soltos ligados ao veio central.
-        5. túneis: geodos e túneis escavados, o volume que vira o peso.
-        6. segundo CA: a caverna final.
-    final: a caverna final, borda translúcida e interno opaco.
-
-    Os volumes aparecem só pela casca (os voxels de borda), para a figura não
-    ficar pesada nem esconder as linhas.
-
-    Eixos como nos outros plots: x é o x, y é o z e z é o y (a altura), para o
-    que está em cima no algoritmo aparecer em cima na figura.
-
-    uv run --locked poe plot-ca-geodos <resultado> [progressao|final]
+Veja src/cavegen/tools/ca_geodes/README.md para as camadas e como gerar a figura.
 """
 import sys
 from pathlib import Path

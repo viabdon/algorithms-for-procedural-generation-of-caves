@@ -1,4 +1,7 @@
-"""Estimate a centreline from point batches by Laplacian contraction and MST."""
+"""Estima a linha central em lotes por contração laplaciana e árvore geradora mínima.
+
+Veja docs/preparacao-volumes.md.
+"""
 
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
@@ -33,7 +36,7 @@ class ExtractionSettings:
 
 
 def first_point_per_cell(xyz: np.ndarray, spacing: float) -> np.ndarray:
-    """Keep the first input point from each occupied cell on a fixed grid."""
+    """Mantém o primeiro ponto de cada célula ocupada da grade fixa."""
     _, first = np.unique(np.floor(xyz / spacing), axis=0, return_index=True)
     return xyz[np.sort(first)]
 
@@ -84,7 +87,7 @@ def _contract(points, settings, laplacian):
                 break
             attraction = np.clip(attraction * np.sqrt(initial_mass / mass), 0.1, 1024)
             weight = np.clip(weight * 2.0, 0.1, 2048)
-        # Solve the normal equations of ||w L X||² + ||W (X - points)||².
+        # Resolve as equações normais da energia de contração e atração aos pontos.
         attraction_sq = attraction**2
         system = weight**2 * (operator.T @ operator) + diags(attraction_sq)
         points = spsolve(system.tocsc(), attraction_sq[:, None] * points)
@@ -124,10 +127,7 @@ def estimate_centreline(
     *,
     source_offset: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict]:
-    """Return XYZ nodes, indexed edges and provenance for batches of finite XYZ points.
-
-    Pass the original XYZ offset when batches were translated upstream.
-    """
+    """Retorna nós XYZ, arestas por índice e proveniência a partir de lotes XYZ finitos."""
     offset = np.zeros(3) if source_offset is None else np.asarray(source_offset, dtype=np.float64)
     if offset.shape != (3,) or not np.isfinite(offset).all():
         raise ValueError("A origem da linha central deve ter três coordenadas XYZ finitas.")

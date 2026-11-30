@@ -1,4 +1,4 @@
-"""Behavioral tests for candidate interiors inferred by flood fill."""
+"""Testa os interiores candidatos obtidos por flood fill."""
 import unittest
 import numpy as np
 from cavegen.core.surface_filling import (

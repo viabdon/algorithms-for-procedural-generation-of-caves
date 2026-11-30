@@ -1,4 +1,4 @@
-"""Write compact gallery diagnostics and replay the independent flood-fill checks."""
+"""Grava diagnósticos da galeria e repete a checagem independente de flood fill."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def _seed_state(classification: np.ndarray, seed: tuple[int, int, int]) -> str:
 
 
 def audit_junction_axes(surface, caps, air, axes):
-    """Classify the saved samples along each branch and report runs outside the air."""
+    """Classifica as amostras salvas por ramo e informa os trechos fora do ar."""
     barrier = surface | caps.any(axis=0)
     outside = classify_surface_by_flood_fill(barrier) == EXTERIOR
     evidence = []
@@ -88,7 +88,8 @@ def audit_flood_fill(
     auxiliary: np.ndarray | None = None,
     require_cap_contact: bool = False,
 ) -> list[dict]:
-    """Flood from the grid boundary, independently of the repair search from the seed."""
+    """Executa flood fill a partir da borda, independentemente da busca de reparo iniciada na semente.
+    """
     original = surface | caps.any(axis=0)
     original_classification = classify_surface_by_flood_fill(original)
     original_state = _seed_state(original_classification, seed)
@@ -214,7 +215,7 @@ def write_report(
     folder: Path, crop: GalleryCrop, record: dict, checks: list[dict], *,
     outcome: str, leak: dict | None = None, error: str | None = None,
 ) -> None:
-    """Publish small tabular evidence. Reusable local plotting data stays in NPZ."""
+    """Grava evidências tabulares compactas. Os dados das prévias ficam em NPZ."""
     folder.mkdir()
     comparison = leak["point_comparison"] if leak is not None else {}
     raw_origin = crop.origin_xyz + np.array(crop.config.get("source_origin_xyz", [0, 0, 0]))
@@ -280,7 +281,7 @@ def write_failed_report(crop: GalleryCrop, record: dict, checks: list[dict], **d
 
 
 def find_report(path: Path) -> Path | None:
-    """Resolve a result, an attempt or a report file, including legacy JSON."""
+    """Localiza o relatório a partir de um resultado, uma tentativa ou um JSON antigo."""
     if path.is_file() and path.suffix == ".json":
         return path
     if path.is_file() and path.suffix == ".csv":
@@ -306,7 +307,7 @@ def find_report(path: Path) -> Path | None:
 
 
 def replay_checks(folder: Path) -> Path:
-    """Verify the saved masks and air without rescanning the point clouds."""
+    """Verifica máscaras e ar salvos sem reler a nuvem de pontos."""
     surface, _ = load_surface_npz(folder / "surface.npz")
     interior = load_volume_npz(folder / "interior.npz")
     with np.load(folder / "masks.npz", allow_pickle=False) as masks:

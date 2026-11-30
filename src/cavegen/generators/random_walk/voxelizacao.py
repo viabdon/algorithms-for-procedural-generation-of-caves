@@ -1,31 +1,7 @@
-"""
-    Voxeliza os caminhos do random walk numa grade cúbica (depth, height, width).
+"""Escava os caminhos do Random Walk em uma grade ZYX.
 
-    No projeto base o caminho vira uma malha: um tubo de raio radius com
-    segments lados em volta de cada trecho. Aqui o tubo é escavado direto na
-    grade: todo voxel cujo centro fica a até raio do trecho entre dois pontos
-    seguidos vira vazio (uma cápsula por trecho). Com segments = 6 o tubo do
-    original é um hexágono; a cápsula é a versão redonda dele.
-
-    Eixos: a Unity tem y para cima, então depth = z, height = y e width = x
-    da Unity. A caverna inteira é encaixada na grade com a mesma escala nos
-    três eixos e centralizada, com MARGEM voxels de folga em volta.
-
-    Raio: RAIO_PADRAO voxels, escolhido para o 64³. Encaixando a caverna
-    inteira no cubo, o radius da cena (7) vira 0,2 a 0,3 voxel e o túnel some
-    abaixo do tamanho do voxel; com 1,5 a caverna fica com a ordem de grandeza
-    de vazios do Elaphes e com um pouco de interno.
-    Com "proporcional" no lugar do raio, vale o radius convertido pela escala,
-    com o mínimo de meia diagonal do voxel (√3/2): com ele todo ponto do
-    caminho tem um centro de voxel ao alcance e o caminho não se parte.
-
-    Classificação auxiliar, nos mesmos códigos da inundação de cavegen/tools/flood_fill:
-    0: fora da caverna (rocha).
-    1: borda, vazio que encosta em rocha por alguma face.
-    2: interno, vazio que não encosta em rocha.
-    Fora da grade conta como rocha.
-
-    uv run --locked poe voxelizar-rw [seed] [lado] [raio|proporcional]
+Escava os voxels dentro de um raio fixo ou proporcional ao tamanho da cena. Veja
+docs/random-walk.md.
 """
 import sys
 from itertools import pairwise

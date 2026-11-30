@@ -2,11 +2,7 @@ from __future__ import annotations
 
 
 def detect_torch_device() -> str:
-    """Return 'cuda', 'mps' or 'cpu'. ROCm builds of PyTorch also report CUDA APIs.
-
-    PyTorch exposes AMD/ROCm devices through the CUDA-compatible API surface. For the
-    project code this is useful: generation/training code can remain backend-agnostic.
-    """
+    """Retorna 'cuda', 'mps' ou 'cpu'. No PyTorch, GPUs AMD com ROCm também usam a API CUDA."""
     try:
         import torch
     except ImportError:

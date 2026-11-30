@@ -1,4 +1,4 @@
-"""Contracts for scaled, streamed LAS coordinates, independent of private layout."""
+"""Testa a leitura LAS em lotes e a aplicação da escala às coordenadas."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest

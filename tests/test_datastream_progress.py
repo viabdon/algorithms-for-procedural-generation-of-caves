@@ -1,4 +1,4 @@
-"""Point milestones are independent of source format and batch boundaries."""
+"""Testa os marcos de progresso com diferentes formatos e tamanhos de lote."""
 import unittest
 import numpy as np
 from cavegen.datastream.progress import report_point_progress
@@ -15,7 +15,7 @@ class PointProgressTests(unittest.TestCase):
 
     def test_default_million_interval(self):
         counts = []
-        # No coordinate storage is needed to exercise point-count milestones.
+        # A contagem de pontos dispensa guardar as coordenadas.
         list(report_point_progress([np.empty((2000001, 0))], 1000000, counts.append))
         self.assertEqual(counts, [1000000, 2000000])
 

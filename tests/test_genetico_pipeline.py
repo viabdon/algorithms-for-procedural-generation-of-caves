@@ -1,6 +1,6 @@
 """Confere o pipeline do GA do CA: entrada, campos, busca, resultados e figuras.
 
-    uv run python -m unittest tests/test_genetico_pipeline.py -v
+    uv run --locked --extra test poe test-um tests/test_genetico_pipeline.py
 """
 import contextlib
 import copy

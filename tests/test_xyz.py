@@ -1,4 +1,4 @@
-"""Public contracts for streamed XYZ text clouds and format selection."""
+"""Testa o leitor de nuvens XYZ de texto em lotes e a seleção do formato."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest

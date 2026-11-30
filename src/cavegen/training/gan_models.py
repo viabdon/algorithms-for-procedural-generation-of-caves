@@ -1,4 +1,4 @@
-"""Small dense 3D GAN: resize-convolution generator and global discriminator."""
+"""Define uma GAN 3D densa com gerador convolucional e discriminador global."""
 
 from __future__ import annotations
 
@@ -32,7 +32,9 @@ class ModelConfig:
 
 
 class Generator3D(nn.Module):
-    """z -> 4^3 features -> repeated nearest resize + Conv3d -> one channel."""
+    """Expande z para uma grade 4³ e alterna redimensionamento por vizinho mais próximo e convolução 3D
+    até um canal.
+    """
 
     def __init__(self, config: ModelConfig) -> None:
         super().__init__()
@@ -61,7 +63,7 @@ class Generator3D(nn.Module):
 
 
 class Discriminator3D(nn.Module):
-    """One real/fake logit per whole volume. No batch-dependent normalization."""
+    """Retorna um logit de real ou gerado por volume, sem normalização dependente do lote."""
 
     def __init__(self, config: ModelConfig) -> None:
         super().__init__()
@@ -92,7 +94,7 @@ def initialize(module: nn.Module) -> None:
 
 
 def latent_for_seed(seed: int, latent_dim: int) -> torch.Tensor:
-    """CPU-local RNG: seed meaning is independent of batch size and CUDA RNG state."""
+    """Sorteia em um gerador local na CPU para que o lote e o estado da CUDA não alterem a semente."""
     if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed < 2**63:
         raise ValueError("Inference seed must be an integer in [0, 2**63)")
     return torch.randn(1, latent_dim, generator=torch.Generator(device="cpu").manual_seed(seed))

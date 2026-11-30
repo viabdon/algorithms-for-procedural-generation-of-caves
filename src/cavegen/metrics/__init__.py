@@ -1,4 +1,4 @@
-"""Public structural evaluation API for generated boolean cave volumes."""
+"""Expõe métricas estruturais para volumes booleanos de caverna."""
 
 from cavegen.metrics.structural import StructuralMetrics, evaluate_structure
 

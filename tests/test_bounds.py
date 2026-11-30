@@ -1,4 +1,4 @@
-"""Test exact XYZ bounds calculated from incremental point batches."""
+"""Testa os limites XYZ exatos calculados a partir de lotes de pontos."""
 
 from __future__ import annotations
 
@@ -10,10 +10,10 @@ from cavegen.datastream.bounds import calculate_xyz_bounds
 
 
 class XYZBoundsTests(unittest.TestCase):
-    """Verify global extrema and input validation for XYZ bounds."""
+    """Verifica os extremos globais e a validação das entradas XYZ."""
 
     def test_combines_extrema_from_multiple_batches(self) -> None:
-        """Return float32 extrema while ignoring an empty valid batch."""
+        """Verifica que os extremos saem em float32 e que um lote vazio válido é ignorado."""
         batches = [
             np.array([[2, -1, 5], [0, 4, 3]], dtype=np.float32),
             np.empty((0, 3), dtype=np.float32),
@@ -28,7 +28,7 @@ class XYZBoundsTests(unittest.TestCase):
         self.assertEqual(maximum.dtype, np.float32)
 
     def test_rejects_empty_or_invalid_batches(self) -> None:
-        """Reject streams without points and batches that violate the contract."""
+        """Verifica a rejeição de fluxos sem pontos e lotes inválidos."""
         cases = [
             ([], ValueError, "no points"),
             (["not an array"], TypeError, "expected np.ndarray"),

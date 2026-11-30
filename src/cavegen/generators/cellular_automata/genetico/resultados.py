@@ -1,19 +1,6 @@
-"""Etapa 4 do pipeline do GA: os resultados de uma execução, para ler sem Python.
+"""Lê a execução salva e grava o resumo Markdown e o relatório HTML.
 
-    3_resultados/ga_NNN.npz             registro completo da execução (gravado na etapa 3)
-    3_resultados/ga_NNN_melhores.md     os N melhores parâmetros, numa tabela de texto
-    3_resultados/ga_NNN_relatorio.html  as figuras e a mesma tabela, no navegador
-
-Os dois relatórios saem do npz, e a tabela dos dois sai de uma função só
-(tabela_dos_melhores). Esta etapa também imprime o resumo da execução no
-terminal, então dá para rever uma execução antiga sem escrever código:
-
-    uv run --locked poe ga-resultados          # a última
-    uv run --locked poe ga-resultados ga_012
-    uv run --locked poe ga-resultados 12 --comparar 13
-
---comparar põe a curva da melhor nota de outra execução (a busca aleatória de
-controle, por exemplo) na mesma figura.
+Use `uv run --locked poe ga-resultados --help`. Veja o README deste pacote.
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Launch the point-cloud preparation menu independently of the benchmark."""
+"""Abre o menu de preparação de nuvens e recortes."""
 
 from cavegen.datastream.menu import main
 

@@ -1,4 +1,4 @@
-"""Test persistence dedicated to observed-surface voxel grids."""
+"""Testa a gravação e leitura das grades de superfície observada."""
 
 from __future__ import annotations
 
@@ -12,10 +12,10 @@ from cavegen.datastream.surface_io import load_surface_npz, save_surface_npz
 
 
 class SurfaceIOTests(unittest.TestCase):
-    """Verify surface archives preserve their distinct data contract."""
+    """Verifica as convenções próprias dos arquivos de superfície."""
 
     def test_round_trips_surface_grid_and_metadata(self) -> None:
-        """Restore boolean surface data and reproduction metadata unchanged."""
+        """Confere que a leitura preserva a grade booleana de superfície e os metadados."""
         surface = np.array([[[True, False], [False, True]]])
         metadata = {
             "semantic": "true_means_observed_surface",
@@ -32,7 +32,7 @@ class SurfaceIOTests(unittest.TestCase):
         self.assertEqual(restored_metadata, metadata)
 
     def test_rejects_non_3d_surface_grid_and_wrong_archive_kind(self) -> None:
-        """Reject invalid data and archives that do not use the surface format."""
+        """Verifica a rejeição de dados inválidos e arquivos fora do formato de superfície."""
         with TemporaryDirectory() as directory:
             path = Path(directory) / "not_surface.npz"
             with self.assertRaisesRegex(ValueError, "3D"):

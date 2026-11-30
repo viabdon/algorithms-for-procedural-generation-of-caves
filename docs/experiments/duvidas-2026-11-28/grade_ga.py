@@ -1,7 +1,7 @@
 """Busca exaustiva do espaco do GA do CA (31 chances x 20 sensibilidades = 620 pontos).
 
 Com a tabela completa, repete o GA e a busca aleatoria com muitas seeds de busca
-sem rodar o CA de novo (a nota e deterministica). Grava so na pasta deste script.
+sem rodar o CA de novo (a nota e deterministica). Grava só na pasta deste script.
 """
 import json
 import sys

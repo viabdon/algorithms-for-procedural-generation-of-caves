@@ -29,16 +29,11 @@ def _shape(config: Mapping[str, Any]) -> tuple[int, int, int]:
 
 
 def run(config_path: str | Path, out_csv: str | Path) -> None:
-    """Generate configured volumes and append one structural record per run.
+    """Gera os volumes do YAML e acrescenta uma linha de métricas por execução.
 
-    Parameters
-    ----------
-    config_path
-        YAML configuration; shape defaults to 64 cubed in ZYX. Seeds here
-        are geometric samples. This initial runner has one timing repetition.
-    out_csv
-        Central CSV with the structural-v1 columns. Legacy CSV headers are
-        rejected rather than overwritten. Use one writer at a time.
+    A grade padrão é 64³ em ZYX. Cada seed tem uma única medição de tempo.
+
+    O CSV usa o esquema structural-v1. Use um escritor por vez.
     """
     config = load_yaml(config_path)
     run_configuration(config, out_csv, config_path=str(config_path))
@@ -51,23 +46,10 @@ def run_configuration(
     config_path: str = "interactive",
     on_record: Callable[[dict[str, MetricValue]], None] | None = None,
 ) -> str:
-    """Generate from an in-memory configuration shared by menus and YAML CLI.
+    """Executa a configuração em memória usada pelo menu e pela CLI.
 
-    Parameters
-    ----------
-    config
-        Same shape, seeds, algorithms and outputs mapping as the YAML runner.
-    out_csv
-        Central CSV to append after each completed generation/evaluation.
-    config_path
-        Configuration origin recorded along with effective arguments.
-    on_record
-        Optional progress callback called only after a row has been saved.
-
-    Returns
-    -------
-    str
-        Unique experiment identifier. No temporary YAML is required.
+    Devolve o identificador do experimento. Se informado, on_record recebe cada linha depois de
+    gravada.
     """
     shape = _shape(config)
     seeds = [int(seed) for seed in config.get("seeds", [0])]
@@ -90,8 +72,7 @@ def run_configuration(
             if algorithm not in algorithms:
                 continue
             params = algorithms[algorithm] or {}
-            # Mesma regua do track_resources: comparar algoritmos exige o mesmo
-            # amostrador nos dois lados.
+            # Use o mesmo amostrador de recursos para comparar os algoritmos.
             with ResourceSampler() as sampler:
                 start = perf_counter()
                 volume = generate(shape=shape, seed=seed, **params)

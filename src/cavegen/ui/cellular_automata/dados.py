@@ -129,7 +129,7 @@ def salvar(execucao: Execucao, seeds_dir: Path = SEEDS_DIR,
         Os campos são os mesmos de save_seed_matrix e run_and_save, então o menu e
         o plot leem o arquivo como se ele tivesse saído de lá.
         Devolve (seed_id, result_id).
-        execucao: volume aberto na bancada.
+        execução: volume aberto na bancada.
         seeds_dir, results_dir: pastas de destino.
     """
     seeds_dir, results_dir = Path(seeds_dir), Path(results_dir)

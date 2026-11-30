@@ -1,4 +1,4 @@
-"""Exercise the experimental Indian Tunnel CLI with paths supplied by the caller."""
+"""Testa os caminhos de entrada e saída da CLI do Indian Tunnel."""
 
 import subprocess
 import sys

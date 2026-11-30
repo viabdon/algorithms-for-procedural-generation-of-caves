@@ -1,6 +1,6 @@
 """Dia 9: um tunel mais grosso no RW procedural deixa o CA guiado conectado?
 
-So le o pacote e imprime tabelas; nao grava nada no repositorio.
+Só le o pacote e imprime tabelas; não grava nada no repositorio.
 """
 import numpy as np
 from scipy import ndimage

@@ -1,27 +1,9 @@
-"""
-    Caverna montada a partir dos geodos do CA: cada geodo vira um nó, os nós são
-    ligados pelas regras da random_walk_points com túneis retos, e um segundo CA,
-    guiado pelo SDF de geodos e túneis, aglomera o resultado.
+"""Monta uma rede ligando os geodos do CA com túneis retos.
 
-    Experimento fora da comparação do TCC. O CA, a random_walk_points e o SDF não
-    mudam: daqui só saem as funções deles.
+Cada geodo vira um nó no voxel de maior SDF. Um segundo CA, guiado pelo SDF da rede, refina o
+volume.
 
-    Etapas, com os números do README:
-    1. Sorteia a matriz inicial e roda o primeiro CA, que gera os geodos.
-    2. SDF uma vez na grade inteira, a partir do vazio do CA.
-    3. Cada geodo (componente do vazio, com os buracos fechados que o flood fill
-       achar) vira um nó, no voxel de maior SDF dele.
-    4 a 8. Regras da random_walk_points sobre os centros: divisão em source e
-       target, source até o target mais próximo, veio central e ligação dos
-       soltos. O target que ninguém alcançou fica no volume, só fora da rede.
-    9 a 11. Cada ligação é um túnel reto entre os centros, com o raio indo do
-       raio de um geodo ao do outro.
-    12. SDF cru do volume com geodos e túneis.
-    13. Segundo CA: parte dos geodos com os túneis já escavados, com esse SDF
-        como peso.
-
-    Eixos como na random_walk_points: y é a altura, e o índice [d, h, w] da grade
-    vira o ponto (x, y, z) = (w, h, d).
+Veja src/cavegen/tools/ca_geodes/README.md.
 """
 from dataclasses import dataclass
 

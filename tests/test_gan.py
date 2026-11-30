@@ -1,4 +1,4 @@
-"""GAN contracts verified on synthetic fixtures; no cave reference training."""
+"""Verifica a GAN com dados sintéticos."""
 
 import json
 from pathlib import Path
@@ -155,10 +155,10 @@ def test_reference_loader_enforces_candidate_opt_in_and_geometry(tmp_path):
     shell[4, 4, 4] = False
     save_surface_npz(shell, (tmp_path / row["path"]).with_name("surface.npz"),
                      {**metadata, "kind": "surface_voxels", "semantic": "true_means_observed_surface"})
-    # Audit again to freeze the changed content; it remains unusable for training.
+    # A nova auditoria registra o conteúdo alterado. O dado continua inelegível para treino.
     from cavegen.training.reference_data import audit_references
     bad_splits = make_splits(audit_references(tmp_path))
-    # Archamps is validation in this fold and must be checked too.
+    # Archamps pertence à validação neste fold e também precisa ser verificada.
     cfg = TrainingConfig(model=ModelConfig(16), allow_candidate_proxy=True)
     with pytest.raises(ValueError, match="Insufficient"):
         preflight(tmp_path, bad_splits, "holdout_markovspodmol", cfg)

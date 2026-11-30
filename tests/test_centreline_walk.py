@@ -35,7 +35,9 @@ def _side_distance(xyz):
 
 
 def _cave():
-    """Surface of a straight gallery (r = 1 m) with a narrower branch rising from x = 8 m."""
+    """Monta a superfície de uma galeria reta com raio de 1 m e um ramo mais estreito a partir de x = 8
+    m.
+    """
     main = _tube(np.zeros(3), np.array([1.0, 0, 0]), 16, 1.0)
     side = _tube(SIDE_ORIGIN, SIDE_AXIS, 5, 0.6)
     distance, along = _side_distance(main)
@@ -45,7 +47,7 @@ def _cave():
 
 
 def _guide():
-    """Graph with the junction node pulled 0.78 m towards the branch, as the contraction does."""
+    """Simula o efeito da contração deslocando o nó da junção 0,78 m na direção do ramo."""
     joint = [8.0, 0.5, 0.6]
     nodes = np.array([[1.0, 0, 0], [4.0, 0, 0], joint, [12.0, 0, 0], [15.0, 0, 0],
                       [8.0, 1.8, 2.4], [8.0, 3.0, 4.0]])
@@ -66,7 +68,7 @@ class CentrelineWalkTests(unittest.TestCase):
         cls.result = walk_junction(cls.points, cls.passages, cls.joint, WalkSettings(), reach=6.5)
 
     def test_main_route_stays_centred_instead_of_following_the_displaced_node(self):
-        # Plain counts in 30° sectors only avoided the wall and drifted ~0.5 m off axis.
+        # A contagem simples em setores de 30° se afastava da parede, mas desviava cerca de 0,5 m do eixo.
         main = self.result["principal"]
         self.assertEqual(main.status, "fim_da_rota")
         self.assertLess(np.hypot(main.xyz[:, 1], main.xyz[:, 2]).max(), 0.3)
@@ -154,14 +156,14 @@ class GatherJunctionTests(unittest.TestCase):
             graph = folder / "grafo.npz"
             np.savez(graph, nodes_xyz=np.array([origin, node, node + [3.0, 0, 0]]),
                      edges=np.array([[0, 1], [1, 2]]))
-            # size 0.01 m gives a reach of (50 + 32 + 8) voxels = 0.9 m around the node.
+            # Com voxels de 0,01 m, a soma de 50, 32 e 8 voxels alcança 0,9 m ao redor do nó.
             points_path, meta_path = gather_junction("juncao_x", source, node, root=folder,
                                                      graph=graph, size=0.01)
             points = np.load(points_path)
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
             with self.assertRaises(FileExistsError):
                 gather_junction("juncao_x", source, node, root=folder, graph=graph, size=0.01)
-        # The XYZ text reader parses float32 before translating: ~1e-4 m at these magnitudes.
+        # O leitor XYZ usa float32 antes da translação, com precisão de cerca de 10⁻⁴ m nessa escala.
         np.testing.assert_allclose(points, cloud[:2] - origin, atol=1e-3)
         np.testing.assert_allclose(meta["no_local"], [5.0, 0, 0])
         np.testing.assert_allclose(meta["origem_xyz"], origin)

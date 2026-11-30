@@ -1,30 +1,7 @@
-"""
-    Exporta os grafos de waypoints da cena Unity do projeto base para configs/random_walk/.
+"""Exporta para YAML os pontos de referência e as ligações de uma cena Unity.
 
-    Script de uso único: o gerador lê só os arquivos exportados, sem depender
-    da Unity nem do projeto base. Rodar de novo só para refazer a exportação.
-
-    No projeto base (external/3D-Cave-Generation, commit 7a6c617) cada caverna
-    é um objeto com o componente CaveGenerator. O campo nodes aponta para um
-    objeto cujos filhos são os waypoints, posicionados à mão sobre o modelo FBX
-    da caverna real. Cada waypoint tem um Linker com a lista de waypoints
-    ligados a ele.
-
-    A cena é um YAML da Unity: cada objeto começa em "--- !u!<tipo> &<id>" e
-    se refere aos outros pelo fileID. Os tipos usados aqui são 1 (GameObject),
-    4 (Transform) e 114 (MonoBehaviour, onde ficam o CaveGenerator e o Linker).
-
-    Os objetos nodes ficam na raiz da cena, na origem, sem rotação e com escala
-    1, então a posição local dos waypoints já é a posição no mundo. ler_cena()
-    confere isso em vez de compor as transformações.
-
-    As posições ficam nos eixos da Unity (x, y, z), com y para cima.
-
-    Para baixar o projeto base de novo:
-    git clone --depth 1 https://github.com/freitasga/3D-Cave-Generation external/3D-Cave-Generation
-    rm -rf external/3D-Cave-Generation/.git
-
-    uv run --locked poe importar-cena-rw
+Use `uv run --locked poe importar-cena-rw --help`. Veja docs/random-walk.md para a cena usada e
+sua revisão.
 """
 import argparse
 import re

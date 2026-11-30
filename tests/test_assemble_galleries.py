@@ -1,4 +1,4 @@
-"""The assembly preserves air and rejects disconnected placements."""
+"""Verifica que a montagem preserva o ar e rejeita trechos desconectados."""
 
 import json
 

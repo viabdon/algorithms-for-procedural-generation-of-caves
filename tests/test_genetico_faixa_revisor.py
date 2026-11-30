@@ -6,7 +6,7 @@ que enche a grade aos poucos, a escala das figuras (ordem, marcas, faixa, cor,
 barra de erro, JSON sem constantes), o painel (mediana e colunas) e a leitura das
 execuções antigas, gravadas com o máximo. Grades 16³ e seeds fixas.
 
-    uv run python -m unittest tests/test_genetico_faixa_revisor.py -v
+    uv run --locked --extra test poe test-um tests/test_genetico_faixa_revisor.py
 """
 import contextlib
 import copy

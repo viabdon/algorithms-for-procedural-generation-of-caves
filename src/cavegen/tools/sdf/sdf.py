@@ -1,57 +1,9 @@
-"""
-    Calcula o SDF de uma grade de superfície, com o sinal vindo da inundação, e
-    o manipula de forma reprodutível (limiar e logaritmo).
+"""Calcula um campo de distância com sinal (SDF) a partir da superfície ou do volume do gerador.
 
-    Etapas do SDF base, na ordem:
-    1. Lê a grade de superfície e chama o flood fill (cavegen/tools/flood_fill), que
-       classifica 0 vazio, 1 borda e 2 interno pelo que a água alcança.
-    2. Tira os voxels 2 e binariza: só a borda fica 1. O interno vira 0 junto
-       com o lado de fora, mas a máscara dele é guardada para o passo 4.
-    3. Mede a distância euclidiana de cada voxel até o voxel de borda mais
-       próximo, em unidades de voxel. A borda fica com 0.
-    4. Volta com o sinal pela máscara guardada: interno positivo, externo
-       negativo.
+O campo é positivo no interior, negativo fora e zero na borda. Limiar e compressão logarítmica
+são opcionais.
 
-    A superfície é o próprio voxel de borda, então o zero cai no centro dele e
-    não precisa de correção de meio voxel.
-
-    A distância vem do distance_transform_edt do scipy, que é exato (algoritmo
-    de Maurer et al., 2003). Qualquer EDT exata dá o mesmo resultado, então a
-    implementação do artigo pode entrar no lugar de distancia_ate_borda() sem
-    mudar o resto.
-
-    O sinal segue o combinado neste experimento (interno positivo). O
-    docs/architecture.md usa o inverso (SDF < 0 no VOID), por isso o sinal
-    fica em SINAL_INTERNO, para inverter fácil.
-
-    Manipulação (manipular_sdf, de cavegen.sdf.manipulacao, onde o CA e o GA
-    também a usam), sempre nesta ordem, sem recalcular a distância:
-    1. Limiar: o zero passa para d = limiar. Com limiar -4, o voxel a 4 voxels
-       do lado de fora vira 0 (neutro), a borda vira +4 e o interno sobe junto;
-       além dos 4 voxels o campo continua negativo. É só somar uma constante,
-       porque a distância até a borda não muda. Do lado de fora, o campo
-       deslocado é a distância até a superfície empurrada 4 voxels para fora.
-    2. Logaritmo: comprimir_log (escala * sinal * ln(1 + |x|)), aplicado
-       ao campo já deslocado, para o zero continuar no limiar.
-    O limiar e a escala ficam gravados no npz. Sem os dois, o campo é o SDF base.
-
-    Plot: paleta Tropic do plotly, do verde-azulado (mais negativo) ao rosa
-    (mais positivo), esticada do corte até o máximo. A opacidade sobe em linha
-    reta do corte (transparente) até o valor mais positivo (opaco). Abaixo do
-    corte o voxel nem entra no plot. O corte fica a CORTE_NEGATIVO voxels da
-    borda e passa pela mesma manipulação do campo, então os voxels mostrados são
-    os mesmos com e sem limiar ou log.
-
-    Sem superfície, usa a grade do Elaphes 64³. A entrada também pode ser o
-    resultado de um gerador ou de uma ferramenta, com o volume em "matrix" (True =
-    vazio): os geradores gravam só o volume, e o SDF dele sai daqui. Nesse caso
-    borda e interno não vêm do flood fill, e sim da erosão (classificar, do RW):
-    borda é o vazio que encosta em rocha por face, como pede o
-    docs/architecture.md. Com o flood fill, a rocha cercada de vazio viraria
-    interno e ficaria positiva.
-
-    uv run --locked poe sdf [superficie.npz] [--limiar -4] [--log 2]
-    uv run --locked poe sdf <tool>/results/result_001.npz --log 2
+Veja src/cavegen/tools/sdf/README.md para formatos, unidades e exemplos.
 """
 import argparse
 import hashlib

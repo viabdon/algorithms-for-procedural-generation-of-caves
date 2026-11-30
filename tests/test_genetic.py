@@ -1,6 +1,6 @@
 """Confere o motor do algoritmo genético, a nota sobre o alvo e o avaliador do CA.
 
-    uv run python -m unittest tests/test_genetic.py -v
+    uv run --locked --extra test poe test-um tests/test_genetic.py
 """
 import contextlib
 import io

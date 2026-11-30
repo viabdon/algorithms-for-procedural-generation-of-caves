@@ -6,12 +6,9 @@ from typing import Callable, Iterator
 
 @contextmanager
 def gpu_sampler() -> Iterator[Callable[[], tuple[int, int] | None] | None]:
-    """Open NVML once and yield a reader of (utilization_percent, memory_used_bytes).
+    """Inicializa o NVML uma vez e fornece uma leitura de utilização (%) e memória usada (bytes).
 
-    Yields None when there is no monitorable GPU, so the caller does not have to
-    branch on every read. O NVML e inicializado uma vez e desligado no fim:
-    amostragem continua chama o leitor dezenas de vezes por execucao, e pagar um
-    nvmlInit por leitura custaria caro nesse laco.
+    Retorna None quando não há GPU monitorável. Encerra o NVML ao sair.
     """
     try:
         import pynvml

@@ -1,17 +1,6 @@
-"""
-    Inundação e SDF do Indian Tunnel com as funções de cavegen/tools/sdf.
+"""Classifica o interior do Indian Tunnel e calcula o SDF da grade.
 
-    Mesmas etapas do Elaphes, na ordem:
-    1. Inundação: a água entra pelas bordas da grade e separa 0 vazio,
-       1 borda e 2 interno.
-    2. SDF: binariza a borda, mede a distância euclidiana exata até ela e
-       volta com o sinal (interno positivo, externo negativo, borda 0).
-
-    Cada etapa grava o seu npz e o seu plot, nos formatos de cavegen/tools/sdf. O npz
-    do SDF é o que o pesos.py do CA importa:
-    uv run --locked poe importar-peso-ca indian_tunnel_temp/npz/indian_tunnel_surface_64_sdf.npz
-
-    uv run --locked poe indian-sdf [lado]
+Salva o NPZ e o HTML de cada etapa. Veja indian_tunnel_temp/README.md.
 """
 import argparse
 

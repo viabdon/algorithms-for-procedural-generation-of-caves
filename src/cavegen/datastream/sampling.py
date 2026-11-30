@@ -1,9 +1,4 @@
-"""Select reproducible XYZ point samples with bounded memory.
-
-The functions in this module consume incremental point-cloud batches and keep a
-uniform reservoir sample. They are independent of the source format, so the
-same sampler can be used with the F32 and PLY readers.
-"""
+"""Amostra pontos XYZ de forma reprodutível e com memória limitada."""
 
 from __future__ import annotations
 
@@ -17,30 +12,9 @@ def reservoir_sample_xyz(
     max_points: int,
     seed: int | None,
 ) -> np.ndarray:
-    """Return a reproducible uniform sample of XYZ points from ``batches``.
+    """Retorna uma amostra uniforme em float32 de até max_points pontos dos lotes XYZ.
 
-    Parameters
-    ----------
-    batches
-        Iterable of ``float32`` arrays with shape ``(n_points, 3)``.
-    max_points
-        Maximum number of points retained in memory and returned.
-    seed
-        Seed for the local random generator. Equal input order and seed yield
-        the same sample.
-
-    Returns
-    -------
-    numpy.ndarray
-        A ``float32`` array with shape ``(min(total_points, max_points), 3)``.
-
-    Raises
-    ------
-    ValueError
-        If ``max_points`` is not positive or a batch does not have XYZ shape.
-    TypeError
-        If ``max_points`` or ``seed`` has an invalid type, or a batch is not
-        ``float32``.
+    A mesma ordem dos pontos e a mesma semente produzem a mesma amostra.
     """
     _validate_sampling_arguments(max_points, seed)
 
@@ -65,7 +39,7 @@ def reservoir_sample_xyz(
 
 
 def _validate_sampling_arguments(max_points: int, seed: int | None) -> None:
-    """Validate public sampling arguments before allocating the reservoir."""
+    """Valida os argumentos antes de reservar memória para a amostra."""
     integer_types = (int, np.integer)
 
     if isinstance(max_points, bool) or not isinstance(max_points, integer_types):
@@ -79,7 +53,7 @@ def _validate_sampling_arguments(max_points: int, seed: int | None) -> None:
 
 
 def _validate_xyz_batch(batch: np.ndarray, batch_index: int) -> None:
-    """Ensure a streamed batch follows the XYZ ``float32`` contract."""
+    """Valida a forma e o tipo float32 de um lote XYZ."""
     if not isinstance(batch, np.ndarray):
         raise TypeError(f"Batch {batch_index} must be a numpy.ndarray.")
     if batch.ndim != 2 or batch.shape[1:] != (3,):

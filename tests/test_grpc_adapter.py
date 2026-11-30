@@ -1,4 +1,4 @@
-"""Test lossless raw-byte serialization of boolean voxel volumes."""
+"""Testa a serialização sem perdas de volumes booleanos em bytes."""
 
 from __future__ import annotations
 
@@ -11,10 +11,10 @@ from cavegen.datastream.grpc_adapter import raw_bytes_to_volume, volume_to_raw_b
 
 
 class GrpcAdapterTests(unittest.TestCase):
-    """Verify byte serialization preserves a volume's shape and values."""
+    """Verifica que a serialização preserva as dimensões e os valores do volume."""
 
     def test_round_trips_a_non_byte_aligned_volume(self) -> None:
-        """Preserve all voxels when bit packing leaves unused trailing bits."""
+        """Verifica que os bits excedentes no último byte não alteram os voxels."""
         source = Volume3D(
             np.array(
                 [[[True, False, True], [False, True, False]], [[False, True, True], [True, False, False]]]

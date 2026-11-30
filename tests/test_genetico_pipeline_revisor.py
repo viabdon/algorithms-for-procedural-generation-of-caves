@@ -4,7 +4,7 @@ Cobrem a mudança de lugar (tools/ e optimization/ para dentro do pacote), a
 staleness dos campos, a escolha das cavernas, a rastreabilidade do resultado,
 a reprodutibilidade e os relatórios. Tudo em pastas temporárias e grades 16³.
 
-    uv run python -m unittest tests/test_genetico_pipeline_revisor.py -v
+    uv run --locked --extra test poe test-um tests/test_genetico_pipeline_revisor.py
 """
 import contextlib
 import hashlib

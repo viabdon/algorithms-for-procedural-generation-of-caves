@@ -46,23 +46,12 @@ def contar_transicoes(anterior: np.ndarray, seguinte: np.ndarray) -> tuple[int, 
     return int(np.count_nonzero(seguinte > anterior)), int(np.count_nonzero(seguinte < anterior))
 
 def cellular_automata(matrix: np.ndarray, sensitivity: int, border_treatment: BorderTreatment, iterations: int, progress=None, peso=None, modo_peso: ModoPeso = ModoPeso.COMPLETO) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """
-        Aplica o autômato celular sobre a matriz, repetindo o passo N vezes.
-        Devolve (final, historico, viraram_1, viraram_0).
-        final: matriz depois da última iteração.
-        historico: células vivas em cada passo, começando pela matriz inicial
-                   (passo 0), então tem iterations + 1 valores.
-        viraram_1, viraram_0: células que mudaram em cada iteração. Têm iterations
-                   valores: o primeiro é a mudança do passo 0 para o passo 1. O
-                   histórico sozinho não mostra isso, porque só vê o saldo.
-        matrix: matriz binária inicial.
-        sensitivity: mínimo de vizinhos para a célula virar 1.
-        border_treatment: membro de BorderTreatment, ou a string equivalente.
-        iterations: quantas vezes o passo é repetido.
-        progress: função opcional chamada ao fim de cada passo com (passo, iterations).
-        peso: matriz opcional do mesmo formato, somada à contagem de vizinhos em
-              todo passo (ver aplicar_peso). Sem peso, é o autômato básico.
-        modo_peso: membro de ModoPeso, ou a string equivalente.
+    """Aplica o autômato celular por iterations passos.
+
+    Retorna a matriz final, a contagem de células vivas desde a matriz inicial e as contagens de
+    transição para 1 e para 0.
+
+    O peso opcional é somado à contagem de vizinhos em cada passo.
     """
     border_treatment = BorderTreatment(border_treatment)
     peso = preparar_peso(peso, modo_peso)

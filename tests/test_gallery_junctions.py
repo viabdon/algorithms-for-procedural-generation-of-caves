@@ -1,4 +1,4 @@
-"""Exercise measured junctions through the same fallback used by the menu."""
+"""Testa a busca de junções medida pela mesma rotina de recuperação do menu."""
 
 import csv
 import json

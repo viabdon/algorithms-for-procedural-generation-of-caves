@@ -1,41 +1,8 @@
-"""
-    Random walk sem waypoints à mão: os pontos são sorteados e se organizam em veios.
+"""Gera uma rede de veios por Random Walk entre pontos sorteados.
 
-    Experimento para brincar com a ideia. O pacote do RW (src/cavegen) não muda:
-    daqui só sai a caminhada (caminhar) e a voxelização (voxelizar).
+A rede ganha um veio central descendente. Os veios soltos se ligam a ele antes da voxelização.
 
-    Etapas, com os números da descrição da ideia:
-    1. Sorteia poucos pontos em lugares aleatórios da grade.
-    2. Divide em 50% sources e 50% targets.
-    3. Cada source caminha até o target mais próximo. Dois ou mais podem chegar
-       ao mesmo target (4).
-    5. Quem se conectou vira nó. Target sem source é excluído. Cada conjunto de
-       nós ligados por caminhadas é um veio, ainda independente dos outros.
-    6. O veio central nasce no nó mais alto de todos e desce até o nó mais baixo
-       ligado a ele.
-    7. Dos nós abaixo, escolhe o de menor nota, que soma o ângulo de desvio da
-       vertical e a distância até o nó (ver nota_dos_candidatos). Só pelo ângulo,
-       um nó reto embaixo e lá no fundo sempre ganha e o veio desce quase em
-       linha reta; com a distância, um nó um pouco mais torto e mais perto pode
-       ganhar, e o veio faz mais curvas.
-    8. Só concorre, de cada veio, o nó mais alto entre os que estão abaixo do
-       ponto atual.
-    9. Caminha até o nó escolhido.
-    10. Repete 6 a 9 até não existir nó abaixo. O veio central termina no nó
-        mais baixo de todos.
-    11. De cima para baixo, cada veio ainda solto liga o nó dele mais próximo do
-        veio central ao nó do veio central mais próximo.
-
-    A descida dentro de um veio só anda por nós cada vez mais baixos: um nó de
-    entrada cujo target está acima dele não sobe até o target, ele para ali e
-    procura o próximo nó pelo ângulo. Sem essa regra o caminho voltaria para
-    cima, que é o que a etapa 8 quer evitar.
-
-    As contas são por nó, não por voxel: duas caminhadas que se cruzam no espaço
-    continuam sendo veios separados até a etapa 11 ligar os dois.
-
-    Eixos como no resto do RW: y é a altura, e a voxelização leva (x, y, z) para
-    (depth, height, width) = (z, y, x).
+Veja src/cavegen/tools/random_walk_points/README.md.
 """
 from collections import deque
 from dataclasses import dataclass, field

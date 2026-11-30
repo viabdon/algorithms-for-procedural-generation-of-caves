@@ -1,9 +1,6 @@
-"""Normalize streamed XYZ point batches into voxel-grid indices.
+"""Converte lotes em XYZ para índices da grade em ZYX.
 
-The normalizer maps continuous ``float32`` surface coordinates in XYZ order to
-integer ZYX indices for volumes shaped ``(depth, height, width)``. It uses one
-shared scale and centers the result, preserving the point cloud's proportions
-instead of stretching each coordinate axis independently.
+Uma escala comum preserva as proporções e centraliza a nuvem.
 """
 
 from __future__ import annotations
@@ -17,29 +14,11 @@ def normalize_xyz_to_zyx_indices(
     max_xyz: np.ndarray,
     volume_shape: tuple[int, int, int],
 ) -> np.ndarray:
-    """Map an XYZ batch to valid ZYX indices in a voxel grid.
+    """Mapeia um lote XYZ de float32 para índices inteiros ZYX.
 
-    Parameters
-    ----------
-    xyz_batch
-        Finite ``float32`` coordinates with shape ``(N, 3)`` in XYZ order.
-    min_xyz, max_xyz
-        Finite ``float32`` global bounds with shape ``(3,)`` in XYZ order.
-    volume_shape
-        Target volume shape in ``(depth, height, width)`` order. Every
-        dimension must be at least two voxels.
+    Informe os limites globais da nuvem e uma grade com pelo menos dois voxels em cada eixo.
 
-    Returns
-    -------
-    numpy.ndarray
-        Integer indices with shape ``(N, 3)`` in ZYX order, suitable for
-        ``volume[indices[:, 0], indices[:, 1], indices[:, 2]]``.
-
-    Notes
-    -----
-    A single scale preserves spatial proportions. Remaining space is divided
-    equally around the cloud. A degenerate source axis is placed at the center
-    of its target axis.
+    Um eixo sem extensão é posicionado no centro da grade.
     """
 
     _validate_xyz_batch(xyz_batch)
@@ -51,31 +30,29 @@ def normalize_xyz_to_zyx_indices(
     if xyz_batch.shape[0] == 0:
         return np.empty((0, 3), dtype=np.intp)
 
-    # Convert the volume's ZYX shape to XYZ spans, whose last valid indices
-    # are respectively width - 1, height - 1, and depth - 1.
+    # Converte as dimensões ZYX nos últimos índices válidos em XYZ.
     depth, height, width = volume_shape
     target_span_xyz = np.array((width - 1, height - 1, depth - 1), dtype=np.float32)
     source_span_xyz = max_xyz - min_xyz
     non_degenerate = source_span_xyz > 0
 
-    # Choose one scale from the axes that have an extent, avoiding distortion.
+    # Calcula uma escala comum usando os eixos com extensão.
     if np.any(non_degenerate):
         scale = np.min(target_span_xyz[non_degenerate] / source_span_xyz[non_degenerate])
     else:
         scale = np.float32(0.0)
 
-    # Translate the global minimum to zero, scale it, then center the cloud.
+    # Desloca o mínimo para zero, aplica a escala e centraliza a nuvem.
     padding_xyz = (target_span_xyz - source_span_xyz * scale) / np.float32(2.0)
     grid_xyz = (xyz_batch - min_xyz) * scale + padding_xyz
 
-    # A flat source axis has no geometric extent, so place every point from
-    # that axis at the center of its corresponding grid dimension.
+    # Posiciona eixos sem extensão no centro da dimensão correspondente.
     for axis, has_extent in enumerate(non_degenerate):
         if not has_extent:
             grid_center = target_span_xyz[axis] / np.float32(2.0)
             grid_xyz[:, axis] = grid_center
 
-    # Round to voxel indices and clip boundary-rounding imprecision safely.
+    # Arredonda e limita os índices às bordas da grade.
     indices_xyz = np.rint(grid_xyz).astype(np.intp)
     np.clip(
         a=indices_xyz,
@@ -84,12 +61,12 @@ def normalize_xyz_to_zyx_indices(
         out=indices_xyz,
     )
 
-    # NumPy volumes use ZYX indexing, while the source coordinates are XYZ.
+    # As coordenadas chegam em XYZ. Os índices da grade saem em ZYX.
     return indices_xyz[:, (2, 1, 0)]
 
 
 def _validate_xyz_batch(xyz_batch: np.ndarray) -> None:
-    """Validate one finite XYZ ``float32`` batch."""
+    """Valida um lote XYZ de float32 com coordenadas finitas."""
 
     if not isinstance(xyz_batch, np.ndarray):
         raise TypeError("xyz_batch must be a numpy.ndarray.")
@@ -102,7 +79,7 @@ def _validate_xyz_batch(xyz_batch: np.ndarray) -> None:
 
 
 def _validate_bounds(min_xyz: np.ndarray, max_xyz: np.ndarray) -> None:
-    """Validate finite ordered XYZ bounds."""
+    """Valida limites XYZ finitos e ordenados."""
 
     for name, bound in (("min_xyz", min_xyz), ("max_xyz", max_xyz)):
         if not isinstance(bound, np.ndarray):
@@ -119,7 +96,7 @@ def _validate_bounds(min_xyz: np.ndarray, max_xyz: np.ndarray) -> None:
 
 
 def _validate_volume_shape(volume_shape: tuple[int, int, int]) -> None:
-    """Validate a non-degenerate volume shape in ZYX order."""
+    """Valida as dimensões da grade em ZYX."""
 
     if len(volume_shape) != 3:
         raise ValueError(f"volume_shape must have three dimensions, got {volume_shape}.")

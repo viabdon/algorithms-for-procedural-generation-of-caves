@@ -1,4 +1,4 @@
-"""Test the streamed PLY-to-surface-voxel integration."""
+"""Testa a voxelização em lotes a partir de um PLY."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ from cavegen.datastream.reference_preprocessing import load_xyz_bounds, voxelize
 
 
 class ReferencePreprocessingTests(unittest.TestCase):
-    """Verify persisted bounds and the incremental PLY preprocessing flow."""
+    """Verifica os limites salvos e o pré-processamento de PLY em lotes."""
 
     def test_loads_bounds_and_voxelizes_ascii_ply_in_batches(self) -> None:
-        """Compose PLY reading, XYZ normalization, and ZYX surface marking."""
+        """Integra leitura PLY, normalização XYZ e marcação da superfície em ZYX."""
         header = (
             b"ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\n"
             b"property float y\nproperty float z\nend_header\n"
@@ -43,7 +43,7 @@ class ReferencePreprocessingTests(unittest.TestCase):
         np.testing.assert_array_equal(surface, expected)
 
     def test_rejects_malformed_bounds_metadata(self) -> None:
-        """Reject missing, malformed, and unordered XYZ bounds before reading PLY."""
+        """Verifica que limites XYZ ausentes, inválidos ou fora de ordem impedem a leitura do PLY."""
         cases = (
             ({"min_xyz": [0, 0, 0]}, "must define"),
             ({"min_xyz": [0, 0], "max_xyz": [1, 1, 1]}, "shape"),
@@ -59,7 +59,7 @@ class ReferencePreprocessingTests(unittest.TestCase):
                         load_xyz_bounds(bounds_path)
 
     def test_reports_cumulative_vertices_at_requested_intervals(self) -> None:
-        """Report only after streamed batches cross each configured interval."""
+        """Confere que cada aviso sai após o lote ultrapassar o intervalo configurado."""
         header = (
             b"ply\nformat ascii 1.0\nelement vertex 5\nproperty float x\n"
             b"property float y\nproperty float z\nend_header\n"

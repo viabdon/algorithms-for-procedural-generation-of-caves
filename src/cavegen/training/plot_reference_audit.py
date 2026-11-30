@@ -1,4 +1,4 @@
-"""Visual inspection of observed surfaces versus flood-fill candidate interiors."""
+"""Exibe as paredes observadas e os interiores candidatos do flood fill."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def plot_audit(root: str | Path, audit: dict, output: str | Path) -> None:
     for row, record in enumerate(records):
         air, _, _ = read_reference(Path(root) / record["path"])
         surface, _, _ = read_reference((Path(root) / record["path"]).parent / "surface.npz")
-        # Each projection displays every occupied voxel along the suppressed axis.
+        # Cada projeção marca os voxels ocupados ao longo do eixo descartado.
         for col, axis in enumerate((0, 1, 2)):
             projection = surface.any(axis=axis).astype(np.uint8)
             projection[air.any(axis=axis)] = 2

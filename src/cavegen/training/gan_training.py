@@ -1,4 +1,7 @@
-"""Explicit GAN optimization, validation and resumable Colab checkpoints."""
+"""Implementa treino, validação e retomada de checkpoints da GAN no Colab.
+
+Veja notebooks/colab/README.md.
+"""
 
 from __future__ import annotations
 
@@ -73,7 +76,7 @@ class TrainingConfig:
 
 
 def augment_yaw(x: torch.Tensor) -> torch.Tensor:
-    """Differentiable yaw rotations; preserve vertical Z and binary labels."""
+    """Aplica rotações diferenciáveis em torno de Z e preserva os rótulos binários."""
     turns = torch.randint(4, (len(x),), device="cpu").tolist()
     return torch.stack([torch.rot90(sample, turn, dims=(-2, -1))
                         for sample, turn in zip(x, turns)])
@@ -91,7 +94,10 @@ def finite_optimizer_step(loss: torch.Tensor, model: nn.Module,
 
 
 class GANTrainer:
-    """1 D + 1 G step, non-saturating logistic loss with lazy real-data R1."""
+    """Executa um passo do discriminador e um do gerador com perda logística não saturante.
+
+    Aplica a regularização R1 periódica aos dados reais.
+    """
 
     def __init__(self, config: TrainingConfig, device: str = "cpu") -> None:
         self.config, self.device = config, torch.device(device)
@@ -110,11 +116,11 @@ class GANTrainer:
     def _input(self, field: torch.Tensor, sigma: float) -> torch.Tensor:
         if self.config.yaw_augmentation:
             field = augment_yaw(field)
-        # Same augmentation/noise distribution for real and fake; no clamping.
+        # Usa as mesmas distribuições de transformações e ruído nos volumes reais e gerados, sem truncar valores.
         return field + sigma * torch.randn_like(field) if sigma > 0 else field
 
     def optimization_step(self, real: torch.Tensor) -> dict:
-        """Public single-step contract; local tests use synthetic fixtures only."""
+        """Expõe um passo de treino usado pelos testes com dados sintéticos."""
         cfg = self.config
         real = real.to(self.device)
         if not torch.isfinite(real).all():
@@ -215,7 +221,7 @@ def environment_record(device: torch.device) -> dict:
 
 
 def preflight(root: str | Path, splits: dict, fold: str, config: TrainingConfig) -> dict:
-    """No model execution. Rejects the current almost-empty reference interiors."""
+    """Valida as referências antes de executar o modelo e rejeita interiores quase vazios."""
     datasets = {split: ReferenceDataset(root, splits, fold, split, config.model,
                                        allow_candidate_proxy=config.allow_candidate_proxy)
                 for split in ("train", "validation", "test")}
@@ -228,7 +234,7 @@ def preflight(root: str | Path, splits: dict, fold: str, config: TrainingConfig)
 
 def train(root: str | Path, splits: dict, fold: str, config: TrainingConfig,
           output: str | Path, *, resume: bool = False, device: str | None = None) -> Path:
-    """Explicit opt-in; never called by imports or the notebook's default cells."""
+    """Executa o treino quando solicitado explicitamente."""
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     checked = preflight(root, splits, fold, config)
     if config.require_cuda and device.type != "cuda":
@@ -273,7 +279,7 @@ def train(root: str | Path, splits: dict, fold: str, config: TrainingConfig,
             if trainer.elapsed_seconds >= config.max_minutes * 60:
                 status = "time_budget"
                 break
-            # Sampling with replacement; augmented samples remain the same source caves.
+            # Amostra com reposição. As transformações mantêm a identidade da caverna de origem.
             indices = torch.randint(len(datasets["train"]), (config.batch_size,)).tolist()
             real = torch.stack([datasets["train"][i] for i in indices])
             record = trainer.optimization_step(real)
@@ -306,7 +312,7 @@ def train(root: str | Path, splits: dict, fold: str, config: TrainingConfig,
         stopped_error = error
     finally:
         trainer.elapsed_seconds = previous_elapsed + time.monotonic() - clock_start
-        # A failed step can partially update D; only resume the last completed checkpoint.
+        # Uma falha pode deixar o discriminador parcialmente atualizado. Retome do último checkpoint completo.
         if status != "stopped":
             save_checkpoint(output / "latest.pt", trainer.checkpoint(provenance))
         (output / "status.json").write_text(json.dumps({"status": status, "failure": failure,

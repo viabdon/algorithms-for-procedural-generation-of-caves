@@ -1,4 +1,4 @@
-"""Cellular automaton used by the structural benchmark and generation menu."""
+"""Contém o autômato celular usado pelo benchmark estrutural e pelo menu de geração."""
 
 import numpy as np
 
@@ -15,7 +15,7 @@ def generate_cellular_automata(
     threshold_open_neighbors: int = 13,
     keep_border_solid: bool = True,
 ) -> Volume3D:
-    """Generate the benchmark baseline with the historical 26-neighbor rule."""
+    """Gera o volume de referência do benchmark com a regra histórica de 26 vizinhos."""
     if not 0.0 <= initial_open_probability <= 1.0:
         raise ValueError("initial_open_probability must be between 0 and 1.")
     if iterations < 0:
@@ -27,7 +27,7 @@ def generate_cellular_automata(
     if keep_border_solid:
         _close_border(volume)
     for _ in range(iterations):
-        # The shared counter includes the center. The benchmark counts neighbors only.
+        # A contagem compartilhada inclui a célula central. Subtraia-a para contar só os vizinhos.
         neighbors = neighbor_counts(volume, BorderTreatment.ZEROS) - volume
         volume = neighbors >= threshold_open_neighbors
         if keep_border_solid:

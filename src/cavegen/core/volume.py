@@ -8,11 +8,9 @@ import numpy as np
 
 @dataclass(slots=True)
 class Volume3D:
-    """Boolean 3D cave volume.
+    """Representa um volume booleano de caverna em três dimensões.
 
-    Convention:
-        True  -> open cave space
-        False -> solid/closed space
+    True indica ar e False indica rocha.
     """
 
     data: np.ndarray

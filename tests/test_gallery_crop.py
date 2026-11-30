@@ -1,4 +1,4 @@
-"""Prepare a synthetic gallery through the same JSON and menu used locally."""
+"""Prepara uma galeria sintética pelos mesmos JSON e menu usados localmente."""
 
 import csv
 import json
@@ -111,7 +111,7 @@ def test_crop_outputs_and_selection_are_independent_of_batch_size(gallery, tmp_p
 @pytest.mark.parametrize("blocked_seed", [False, True])
 def test_small_lateral_gap_is_repaired_without_mutating_observations(gallery, tmp_path, blocked_seed):
     path, spec, source, wall = gallery
-    # A long enough test gallery has both sealed and leaking overlapping probes.
+    # Uma galeria longa o suficiente contém janelas sobrepostas fechadas e com vazamento.
     wall = np.zeros((18, *wall.shape[1:]), dtype=bool)
     wall[2:16, (3, 6), 2:8] = True
     wall[2:16, 3:7, (2, 7)] = True

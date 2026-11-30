@@ -1,4 +1,4 @@
-# Development baseline for the standard grid; final seeds/budget are still pending.
+# Configuração de desenvolvimento na grade padrão. Sementes e orçamento finais estão em aberto.
 experiment_name: baseline_64
 shape: [64, 64, 64]
 seeds: [0, 1, 2, 3, 4]

@@ -1,4 +1,4 @@
-"""Triage unsuccessful crops and batch the measured junction searches by source."""
+"""Faz a triagem de recortes malsucedidos e agrupa a busca de junções por nuvem."""
 
 import argparse
 from collections import defaultdict
@@ -105,7 +105,7 @@ def _gather(context, targets, stage, progress):
 
 
 def attempt_failed_crops(cases, output=None, progress=print, *, recenter_axes=False):
-    """Process (config_path, failure_outcome) pairs without duplicating a junction."""
+    """Processa pares de caminho e motivo de falha sem repetir uma junção."""
     if output is None:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
         output = DEFAULT_ROOT / f"{stamp}-{uuid4().hex[:8]}"
@@ -176,7 +176,7 @@ def attempt_failed_crops(cases, output=None, progress=print, *, recenter_axes=Fa
                                 recenter_axes=recenter_axes,
                             )
                         finally:
-                            del points  # Release the mapping before TemporaryDirectory cleanup on Windows.
+                            del points  # Libera o mapeamento antes de remover a pasta temporária no Windows.
                     else:
                         record, volume = {"resultado": "sem_pontos"}, None
                     record.update(no_xyz=(np.asarray(context.origin) + point).tolist(),

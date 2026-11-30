@@ -1,8 +1,6 @@
-"""Build boolean surface-occupancy grids from streamed ZYX indices.
+"""Monta grades booleanas de superfície a partir de lotes de índices ZYX.
 
-The input indices describe observed surface points. Consequently, ``True`` in
-the returned array means that a voxel intersects the sampled surface; it does
-not mean that the voxel belongs to the cave void used by procedural generators.
+True indica um voxel em que há amostra da parede.
 """
 
 from __future__ import annotations
@@ -16,20 +14,9 @@ def voxelize_surface_zyx(
     index_batches: Iterable[np.ndarray],
     volume_shape: tuple[int, int, int],
 ) -> np.ndarray:
-    """Return a surface-occupancy grid from batches of ZYX indices.
+    """Marca a superfície numa grade booleana a partir de lotes de índices inteiros ZYX.
 
-    Parameters
-    ----------
-    index_batches
-        Integer arrays with shape ``(N, 3)`` in ZYX order, such as the output
-        of :func:`cavegen.core.normalization.normalize_xyz_to_zyx_indices`.
-    volume_shape
-        Shape of the returned grid in ``(depth, height, width)`` order.
-
-    Returns
-    -------
-    numpy.ndarray
-        Boolean grid in which ``True`` marks a sampled surface voxel.
+    Cada lote tem formato (N, 3), como a saída de normalize_xyz_to_zyx_indices.
     """
 
     _validate_volume_shape(volume_shape)
@@ -40,7 +27,7 @@ def voxelize_surface_zyx(
         if indices_zyx.shape[0] == 0:
             continue
 
-        # Advanced indexing marks every normalized surface coordinate at once.
+        # Marca os voxels do lote de uma vez por indexação avançada.
         surface_voxels[
             indices_zyx[:, 0],
             indices_zyx[:, 1],
@@ -51,7 +38,7 @@ def voxelize_surface_zyx(
 
 
 def _validate_volume_shape(volume_shape: tuple[int, int, int]) -> None:
-    """Validate the positive ZYX shape of a target surface grid."""
+    """Valida as dimensões positivas da grade em ZYX."""
 
     if not isinstance(volume_shape, tuple) or len(volume_shape) != 3:
         raise ValueError("volume_shape must be a tuple with three dimensions.")
@@ -66,7 +53,7 @@ def _validate_index_batch(
     batch_index: int,
     volume_shape: tuple[int, int, int],
 ) -> None:
-    """Validate one batch of in-bounds integer ZYX indices."""
+    """Valida um lote de índices inteiros ZYX dentro da grade."""
 
     if not isinstance(indices_zyx, np.ndarray):
         raise TypeError(f"Batch {batch_index} must be a numpy.ndarray.")

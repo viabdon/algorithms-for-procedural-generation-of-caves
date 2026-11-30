@@ -1,6 +1,6 @@
 """Confere o SDF de cavegen/tools/sdf e as manipulações dele (limiar e logaritmo).
 
-    uv run python -m unittest tests/test_sdf.py -v
+    uv run --locked --extra test poe test-um tests/test_sdf.py
 """
 import tempfile
 import unittest

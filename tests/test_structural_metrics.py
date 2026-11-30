@@ -1,4 +1,4 @@
-"""Verify structural contracts using hand-built caves and independent geometry."""
+"""Testa as métricas estruturais com cavernas sintéticas e geometria conhecida."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from cavegen.metrics.validation import validate_connectivity, validate_spacing, 
 
 
 def reference_distances(data: np.ndarray, spacing: tuple[float, float, float]) -> list[float]:
-    """Compute nearest-solid distances by enumeration, without EDT or padding."""
+    """Calcula por enumeração as distâncias à rocha mais próxima para conferir a EDT."""
     solid = [
         point
         for point in itertools.product(*(range(-1, size + 1) for size in data.shape))
@@ -41,7 +41,7 @@ def reference_distances(data: np.ndarray, spacing: tuple[float, float, float]) -
 
 
 class StructuralValidationTests(unittest.TestCase):
-    """Reject invalid measurement settings, including on degenerate inputs."""
+    """Verifica a rejeição de parâmetros de medida inválidos mesmo em entradas degeneradas."""
 
     def test_rejects_wrong_volume_type_dtype_rank_and_empty_axes(self) -> None:
         cases = [
@@ -94,7 +94,7 @@ class StructuralValidationTests(unittest.TestCase):
 
 
 class ConnectivityMetricTests(unittest.TestCase):
-    """Measure reachable open space under an explicit digital neighborhood."""
+    """Mede o ar alcançável com conectividade explícita."""
 
     def test_face_neighbors_form_one_component(self) -> None:
         data = np.zeros((4, 4, 4), dtype=bool)
@@ -140,7 +140,7 @@ class ConnectivityMetricTests(unittest.TestCase):
 
 
 class DistanceMetricTests(unittest.TestCase):
-    """Check distances in voxel and anisotropic units against known geometry."""
+    """Compara distâncias com espaçamento uniforme e anisotrópico à geometria conhecida."""
 
     def test_open_cube_has_known_center_mean_and_median(self) -> None:
         data = np.zeros((5, 5, 5), dtype=bool)
@@ -176,7 +176,7 @@ class DistanceMetricTests(unittest.TestCase):
                     self.assertAlmostEqual(actual["dt_max"], max(expected))
 
     def test_spacing_follows_zyx_and_euclidean_diagonals(self) -> None:
-        # Open voxel and its immediate solid neighbors: closest face is X at 2.
+        # No voxel de ar cercado por rocha, o vizinho mais próximo fica no eixo X, a 2 unidades.
         data = np.zeros((3, 3, 3), dtype=bool)
         data[1, 1, 1] = True
         self.assertEqual(distance_transform_stats(data, spacing_zyx=(7, 5, 2))["dt_max"], 2.)
@@ -187,7 +187,7 @@ class DistanceMetricTests(unittest.TestCase):
             slab[tuple(section)] = True
             self.assertEqual(distance_transform_stats(slab, spacing_zyx=(7, 5, 2))["dt_max"],
                              expected)
-        # Single internal solid: include the open diagonal, bounded by exterior.
+        # Com uma única rocha interna, considera o ar na diagonal e a borda exterior.
         data = np.ones((5, 5, 5), dtype=bool)
         data[2, 2, 2] = False
         expected = reference_distances(data, (1., 1., 1.))
@@ -202,7 +202,7 @@ class DistanceMetricTests(unittest.TestCase):
 
 
 class StructuralResultTests(unittest.TestCase):
-    """Verify degenerate contracts, repeatability and a flat serialization."""
+    """Verifica casos degenerados, repetibilidade e exportação de métricas escalares."""
 
     def test_all_solid_and_all_open_are_explicitly_degenerate(self) -> None:
         for full, reason in ((False, "no_open_voxels"), (True, "no_solid_voxels")):

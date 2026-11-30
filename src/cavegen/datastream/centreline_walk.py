@@ -1,9 +1,9 @@
-"""Walk a centreline through the point cloud, using the existing graph only as a map.
+"""Estima a linha central a partir da nuvem, guiando o Random Walk pelo grafo existente.
 
-Proposal and rules: docs/auditoria/gan/proposta-linha-central-random-walk.md.
-The walker counts cloud points per sector of a kernel to stay away from the
-walls, follows the graph tangent, avoids side branches near known junctions
-and, in a second pass, walks each pending branch from its checkpoint.
+O caminhante usa setores para se afastar das paredes e percorre os ramos pendentes a partir de
+pontos de retorno.
+
+Veja docs/auditoria/gan/proposta-linha-central-random-walk.md.
 """
 
 from dataclasses import asdict, dataclass, field
@@ -83,7 +83,7 @@ def _unit(vector):
 
 
 def _cap(count, angle):
-    """Fibonacci directions on a spherical cap around +Z."""
+    """Gera direções de Fibonacci numa calota esférica em torno de +Z."""
     i = np.arange(count) + 0.5
     z = 1 - (1 - np.cos(np.radians(angle))) * i / count
     r = np.sqrt(np.clip(1 - z**2, 0, None))
@@ -92,7 +92,7 @@ def _cap(count, angle):
 
 
 def _rotation_to(direction):
-    """Rotation that maps +Z onto `direction`."""
+    """Calcula a rotação que alinha +Z ao vetor direction."""
     z = _unit(np.asarray(direction, dtype=float))
     helper = np.array([1.0, 0, 0]) if abs(z[0]) < 0.9 else np.array([0, 1.0, 0])
     x = _unit(np.cross(helper, z))
@@ -111,14 +111,14 @@ def clip(passage: Passage, length: float) -> Passage:
 
 
 def join(first: Passage, second: Passage) -> Passage:
-    """Concatenate two passages that share first.xyz[-1] == second.xyz[0]."""
+    """Concatena dois ramos quando first.xyz[-1] coincide com second.xyz[0]."""
     xyz = np.vstack((first.xyz, second.xyz[1:]))
     stations = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(xyz, axis=0), axis=1))]
     return Passage(xyz, stations, (first.junctions[0], second.junctions[1]))
 
 
 def direction_from(passage: Passage, probe: float) -> np.ndarray:
-    """Mean outward direction of the first metres, since the graph drifts at the node."""
+    """Calcula a direção média de saída nos primeiros metros, onde o grafo pode desviar perto do nó."""
     return _unit(passage.at(min(probe, passage.stations[-1])) - passage.xyz[0])
 
 
@@ -142,7 +142,7 @@ class _Route:
 
 
 def _sector_share(relative, directions, cos_sector, floor, radius, falloff):
-    """Share of (proximity-weighted) points per sector, 1 for the most crowded one."""
+    """Calcula a concentração de pontos ponderados por proximidade, com valor 1 no setor mais cheio."""
     if not len(relative):
         return np.zeros(len(directions))
     distance = np.linalg.norm(relative, axis=1)
@@ -154,7 +154,7 @@ def _sector_share(relative, directions, cos_sector, floor, radius, falloff):
 
 def walk_route(points, route: Passage, settings: WalkSettings, *, tree=None, start=None,
                heading=None, side_branches=(), visited=None) -> Walk:
-    """Walk from `start` (or the route start) until the projection reaches the route end."""
+    """Caminha a partir de start ou do começo do ramo até que a projeção chegue ao fim."""
     tree = cKDTree(points) if tree is None else tree
     guide = _Route(route)
     rng = numpy_rng(settings.seed)
@@ -175,7 +175,7 @@ def walk_route(points, route: Passage, settings: WalkSettings, *, tree=None, sta
         if station >= guide.length - settings.step / 2:
             status = "fim_da_rota"
             break
-        # The graph is displaced, but not by metres: farther than that, the walker left the cave.
+        # Um desvio de vários metros indica que o caminhante saiu da caverna.
         if np.linalg.norm(position - route.at(station)) > settings.max_graph_distance:
             status = "longe_do_grafo"
             break
@@ -183,7 +183,7 @@ def walk_route(points, route: Passage, settings: WalkSettings, *, tree=None, sta
         directions = cap @ _rotation_to(heading).T
         radius = settings.kernel_radius
         nearby = tree.query_ball_point(position, radius)
-        # Wide galleries: grow the kernel until it sees the walls again.
+        # Em galerias largas, aumenta a região de busca até encontrar as paredes.
         while len(nearby) < settings.wall_min_points and radius < settings.kernel_max_radius:
             radius = min(radius * settings.kernel_growth, settings.kernel_max_radius)
             nearby = tree.query_ball_point(position, radius)
@@ -211,8 +211,8 @@ def walk_route(points, route: Passage, settings: WalkSettings, *, tree=None, sta
                 score -= settings.visited_weight * _sector_share(
                     visited[seen] - position, directions, cos_sector, 1, radius, 0)
         if settings.min_clearance > 0:
-            # Hard rule: a step may not end against the wall. Isolated noise points can
-            # block every candidate; then keep the one with the largest clearance.
+            # Evita terminar o passo junto à parede. Se o ruído bloquear todos os candidatos,
+            # escolhe o de maior distância livre.
             clearance, _ = tree.query(position + settings.step * directions)
             blocked = clearance < settings.min_clearance
             if blocked.all():
@@ -236,7 +236,7 @@ def walk_route(points, route: Passage, settings: WalkSettings, *, tree=None, sta
 
 
 def _centred_start(route: Passage, station, points, tree, size):
-    """Start from the measured centre of the first section, when the slice closes."""
+    """Parte do centro medido da primeira seção quando ela fecha."""
     anchor, candidates = _section_centres(route, station, points, tree, size)
     if anchor is not None:
         return anchor.xyz, "ancora_da_secao"
@@ -247,7 +247,7 @@ def _centred_start(route: Passage, station, points, tree, size):
 
 
 def longest_outward(passages, joint):
-    """Longest graph path leaving `joint` through each incident passage (the graph is a tree)."""
+    """Retorna, para cada ramo ligado a joint, o maior caminho na árvore por esse ramo."""
     ends = {}
     for index, line in enumerate(passages):
         a, b, length = tuple(line.xyz[0]), tuple(line.xyz[-1]), line.stations[-1]
@@ -263,7 +263,9 @@ def longest_outward(passages, joint):
 
 
 def main_pair(lengths, directions, tolerance=0.05):
-    """Pair with the longest path through the node; near ties go to the most collinear pair."""
+    """Escolhe o maior caminho que cruza o nó. Se os comprimentos forem próximos, prefere o par mais
+    alinhado.
+    """
     pairs = [(a, b) for a in lengths for b in lengths if a < b]
     best = max(lengths[a] + lengths[b] for a, b in pairs)
     close = [(a, b) for a, b in pairs if lengths[a] + lengths[b] >= (1 - tolerance) * best]
@@ -271,7 +273,7 @@ def main_pair(lengths, directions, tolerance=0.05):
 
 
 def walk_junction(points, passages, joint, settings: WalkSettings, *, reach=12.0, size=0.16):
-    """First pass along the longest path through the node, second pass on the other branches."""
+    """Percorre primeiro o maior caminho pelo nó e depois os outros ramos."""
     joint = np.asarray(joint, dtype=float)
     local = {}
     for index, line in enumerate(passages):

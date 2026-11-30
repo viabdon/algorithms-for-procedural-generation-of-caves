@@ -1,6 +1,6 @@
 """Dia 5 / Dia 2: o comportamento das celulas vivas depende de quais parametros?
 
-CA basico (sem peso), so em memoria.
+CA basico (sem peso), só em memoria.
 """
 from collections import Counter
 

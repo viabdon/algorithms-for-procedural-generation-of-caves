@@ -78,7 +78,7 @@ __pycache__/
 /src/cavegen/tools/ca_geodes/results/
 /src/cavegen/tools/ca_geodes/plots/
 
-# Keep directory placeholders
+# Arquivos que preservam pastas vazias
 !.gitkeep
 
 # Unity
@@ -90,7 +90,7 @@ __pycache__/
 /unity/Logs/
 /unity/UserSettings/
 
-# OS / IDE
+# Sistema operacional e editor
 .DS_Store
 .vscode/
 .idea/

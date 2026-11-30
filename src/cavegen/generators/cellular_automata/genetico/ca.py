@@ -1,36 +1,7 @@
-"""Cromossomo do CA guiado por SDF, as cavernas e a avaliação de um candidato.
+"""Define os parâmetros do CA guiado por SDF e avalia cada candidato nas cavernas e sementes
+selecionadas.
 
-Genes (limites medidos no Elaphes 64³ em 12/11/2026, ainda com o alvo antigo de
-limiar -3, e chance alargada em 19/11/2026; ver o README do módulo):
-    chance_inicial   [0,2; 0,8]   chance de cada célula da semente nascer vazia, de 0,02
-                                  em 0,02 (por que o passo: ver o README do módulo)
-    sensibilidade    [1, 20]      inteiro; de 18 para cima a caverna sempre morria
-
-Fora do cromossomo, fixos:
-    campo: cada caverna tem um campo só, o SDF dela comprimido com
-           2 · ln(1 + |d|) (escala 2), que é o peso somado aos vizinhos. Ele
-           entra no CA como está: nada o multiplica, comprime ou corta. A escala
-           é fixa por decisão metodológica: quando ela era gene, o GA a subia até
-           o peso passar dos 27 vizinhos possíveis e o CA virava um limiar sobre
-           o SDF (o decalque). Foi 1 de 15/11 a 22/11/2026; passou a 2, a
-           escala dos pesos que o Felipe usa no CA (no Elaphes, de -8,3 a +2,2).
-    alvo: o mesmo campo mais ACRESCIMO_ALVO em todo voxel (desde 22/11/2026).
-          O valor está em aberto: foi 1 em ga_015 e é 1,5 desde ga_016. Com
-          o log x2, +1 deixava positiva só a casca de borda (SDF 0) e aliviava
-          a primeira camada de fora (de -1,39 para -0,39); +1,5 deixa
-          positiva também essa camada (+0,11), e d = -√2 já desconta. Antes,
-          o limiar -3 da ferramenta do SDF somava 3 à distância antes do log
-          e deixava positivo tudo a menos de 3 voxels da parede.
-    iterações: o CA roda sempre MAX_ITERACOES, sem parada antecipada, e a nota é
-               calculada em todo passo. A melhor iteração (pela média das seeds e
-               das cavernas) sai junto com a nota e vale para todas as cavernas.
-    borda: sempre NEAREST (não fecha nem abre a beirada da grade).
-    modo do peso: sempre COMPLETO. É uma escolha do CA, não da busca: o GA e a
-                  busca aleatória usam este mesmo avaliador.
-
-Como nada interrompe o CA, rodar N iterações dá exatamente os N primeiros passos
-de uma execução mais longa: o candidato com N iterações se reproduz, inclusive
-nas seeds reservadas.
+Veja o README deste pacote para os parâmetros, a pontuação e os controles.
 """
 from __future__ import annotations
 

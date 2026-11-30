@@ -11,17 +11,17 @@ from plotly.subplots import make_subplots
 
 from cavegen.datastream.voxel_io import load_volume_npz
 
-# Vista isometrica: elevacao 25 graus, azimute -55 graus.
+# Vista isométrica: elevação de 25 graus e azimute de −55 graus.
 ELEVACAO, AZIMUTE, RAIO = 25.0, -55.0, 1.9
 
 COR_CAIXA = "#ffffff"
 CORES_GIZMO = {"X": "#00e676", "Y": "#2196f3", "Z": "#b388ff"}  # verde, azul, roxo
 
-# Faixa da altura da figura (0 = base, 1 = topo) ocupada pelo grafico de linha.
+# Faixa vertical da figura ocupada pelo gráfico de linhas, de 0 na base a 1 no topo.
 FAIXA_VERTICAL_HISTORICO = (0.2, 0.8)
 
-# Contraste minimo de uma linha contra o fundo preto (WCAG para elementos graficos).
-# As pontas escuras das paletas sumiriam no fundo, entao ficam de fora das linhas.
+# Contraste mínimo da linha no fundo preto segundo a WCAG para elementos gráficos.
+# Exclui as cores da paleta que desaparecem no fundo escuro.
 CONTRASTE_MINIMO_LINHA = 3.0
 
 # Pixels divididos entre os voxels do lado do cubo para achar o tamanho do ponto:
@@ -31,7 +31,7 @@ PIXELS_DO_CUBO = 256
 TAMANHO_PONTO_MIN, TAMANHO_PONTO_MAX = 1.5, 12.0
 
 def camera_isometrica(elevacao=ELEVACAO, azimute=AZIMUTE, raio=RAIO):
-    """Converte elevacao/azimute (convencao matplotlib) para o eye do plotly."""
+    """Converte elevação e azimute do Matplotlib para o ponto de vista do Plotly."""
     e, a = np.radians(elevacao), np.radians(azimute)
     return dict(x=raio * np.cos(e) * np.cos(a),
                 y=raio * np.cos(e) * np.sin(a),
@@ -61,10 +61,9 @@ def _arestas(minimos, maximos):
 
 
 def caixa_wireframe(minimos, maximos, olho):
-    """Caixa branca fina. Arestas do canto mais distante da camera: pontilhadas.
+    """Desenha a caixa delimitadora com linhas finas e pontilha as arestas ocultas.
 
-    O canto oculto e o de menor projecao na direcao da camera; as tres arestas
-    que saem dele sao exatamente as que ficariam escondidas atras do volume.
+    O canto oculto tem a menor projeção na direção da câmera.
     """
     minimos, maximos = np.asarray(minimos, float), np.asarray(maximos, float)
     centro = (minimos + maximos) / 2
@@ -96,7 +95,7 @@ def caixa_wireframe(minimos, maximos, olho):
 
 
 def gizmo_eixos(minimos, maximos):
-    """Tres setas curtas saindo de um ponto comum, no canto inferior esquerdo."""
+    """Desenha três setas curtas com origem comum no canto inferior esquerdo."""
     minimos, maximos = np.asarray(minimos, float), np.asarray(maximos, float)
     extensao = float(np.max(maximos - minimos))
     comprimento = 0.18 * extensao
@@ -228,8 +227,7 @@ def adicionar_historico(figura, historico, total_celulas, viraram_1=None, virara
     )
     figura.update_xaxes(eixo, title_text="iterações", tickformat="d",
                         dtick=max(1, int(np.ceil(passos.size / 10))), row=1, col=2)
-    # O painel ocupa so a faixa central da altura: na altura toda da figura a
-    # linha ficava alta e estreita demais ao lado do 3D.
+    # Centraliza o painel para evitar um gráfico alto e estreito junto ao 3D.
     figura.update_yaxes(eixo, title_text="celulas" if com_transicoes else "celulas vivas",
                         tickformat=",d", domain=list(FAIXA_VERTICAL_HISTORICO), row=1, col=2)
 
@@ -298,8 +296,7 @@ def figura_volumetrica(x, y, z, valores, titulo, minimos=None, maximos=None,
         escala_ponto: multiplicador do tamanho padrão do ponto (ver tamanho_do_ponto).
     """
     x, y, z, valores = (np.asarray(v) for v in (x, y, z, valores))
-    # Sem limites explicitos o plotly normaliza pelo min/max dos proprios dados,
-    # o que muda a leitura da cor de um resultado para outro.
+    # Fixa os limites de cor para manter a mesma escala entre resultados.
     limites_cor = limites_cor if limites_cor is not None else (None, None)
     minimos = np.asarray(minimos if minimos is not None
                         else [x.min() - 0.5, y.min() - 0.5, z.min() - 0.5], float)

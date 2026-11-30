@@ -1,4 +1,4 @@
-"""Interactive terminal entry point for generation and structural experiments."""
+"""Oferece geração e avaliação estrutural de volumes pelo terminal."""
 
 from __future__ import annotations
 
@@ -251,22 +251,12 @@ def run_menu(
     csv_path: str | Path = "results/csv/experiments.csv",
     volumes_dir: str | Path = "results/volumes",
 ) -> None:
-    """Run the reusable terminal loop until explicit exit or end of input.
+    """Executa o menu até a saída ou o fim da entrada.
 
-    Parameters
-    ----------
-    input_fn, output_fn
-        Text input/output functions, injectable for terminal-independent tests.
-    csv_path, volumes_dir
-        Initial session destinations, editable through option 5. Opening the
-        menu or consulting results does not create files. Paths are relative
-        to the working directory unless explicitly absolute. The Poe task runs from the project root.
+    A opção 5 muda o CSV e a pasta de volumes da sessão. Os caminhos relativos partem da pasta
+    de trabalho.
 
-    Notes
-    -----
-    Expected file/input errors return to the menu. Ctrl+C or :voltar cancel
-    the current operation; EOF exits cleanly even inside a prompt. Completed
-    rows remain saved if a later operation is interrupted.
+    Ctrl+C e :voltar cancelam a ação. As linhas concluídas permanecem salvas.
     """
     session = _Session(Path(csv_path), Path(volumes_dir), input_fn, output_fn)
     actions = {
@@ -300,7 +290,7 @@ def run_menu(
 
 
 def main() -> None:
-    """Open the terminal menu using standard input and output."""
+    """Abre o menu com a entrada e a saída padrão do terminal."""
     run_menu()
 
 

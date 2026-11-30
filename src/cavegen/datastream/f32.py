@@ -1,20 +1,7 @@
-"""Read fixed-record ``.f32`` point clouds incrementally.
+"""Lê nuvens F32 em lotes. Cada ponto tem sete float32: XYZ, refletância NIR e RGB.
 
-Each record contains seven ``float32`` attributes in this order::
-
-    x, y, z, nir_reflectance, red, green, blue
-
-The module validates that the file size is compatible with this layout and
-opens the data through :class:`numpy.memmap` in read-only mode. This avoids
-loading an entire point cloud into memory. ``iter_f32_xyz`` yields only the XYZ
-coordinates in bounded ``float32`` batches, which are suitable for subsequent
-normalization and voxelization passes.
-
-Notes
------
-The input represents sampled surface points, not a boolean cave-void volume.
-Voxelization must therefore preserve this distinction and document any later
-surface-to-void conversion.
+O arquivo é mapeado em modo somente leitura. Os lotes retornam apenas XYZ da superfície
+observada.
 """
 
 from __future__ import annotations
@@ -48,7 +35,7 @@ XYZ_COLUMNS = [COL_X_INDEX, COL_Y_INDEX, COL_Z_INDEX]
 RGB_COLUMNS = [COL_R_INDEX, COL_G_INDEX, COL_B_INDEX]
 
 def count_f32_points(path: str | Path) -> int:
-    """Validate an .f32 file layout and return its record count."""
+    """Valida o tamanho do F32 e retorna o número de pontos."""
 
     file_path: Path = Path(path)
 
@@ -60,33 +47,32 @@ def count_f32_points(path: str | Path) -> int:
 
     file_byte_size: int = file_path.stat().st_size
 
-    # If the size of the file is NOT a multiple of the bytesize we need for
-    # np.memmap() to work:
+    # O tamanho do arquivo deve ser múltiplo do tamanho de um registro.
 
     if (file_byte_size % BYTES_PER_POINT != 0):
         raise ValueError(f"The file found on the path: {file_path}, has a size of {file_byte_size} Bytes, which isn't a multiple of {BYTES_PER_POINT} as it is expected.")
 
-    # Using specifically // to get an int!!!
+    # A divisão inteira retorna a quantidade de registros.
     points_amount: int = file_byte_size // BYTES_PER_POINT
     return points_amount
 
 def open_f32_records(path: str | Path) -> np.memmap:
-    """Open validated records with shape (n_points, 7), read-only."""
+    """Mapeia os registros validados em modo somente leitura, no formato (n_points, 7)."""
 
-    # Calls upon the function to validate and return the ammount of points in a .f32 file.
+    # Valida o arquivo e obtém a quantidade de pontos.
     points_amount: int = count_f32_points(path)
 
 
     if points_amount == 0:
         raise ValueError(f"Cannot memory-map an empty .f32 file: {path}")
 
-    # Uses np.memmap() to create accessible data without running out of memory.
+    # Mapeia os dados com np.memmap sem carregar a nuvem inteira.
     memmapped_data = np.memmap(path, dtype=np.float32, mode='r', shape=(points_amount,ATTRIBUTES_PER_POINT))
 
     return memmapped_data
 
 def iter_f32_xyz(path: str | Path, batch_size: int) -> Iterator[np.ndarray]:
-    """Yield float32 XYZ batches with shape (batch_size, 3)."""
+    """Gera lotes XYZ de float32 com até batch_size pontos."""
 
     if isinstance(batch_size, bool) or not isinstance(batch_size, (int, np.integer)):
         raise TypeError("batch_size must be an integer.")
@@ -96,7 +82,6 @@ def iter_f32_xyz(path: str | Path, batch_size: int) -> Iterator[np.ndarray]:
     records = open_f32_records(path)
     points_amount: int = records.shape[0]
 
-    # Iterating through each batch
     for start in range(0, points_amount, batch_size):
         stop = min(start + batch_size, points_amount)
         xyz = records[start:stop, XYZ_COLUMNS]

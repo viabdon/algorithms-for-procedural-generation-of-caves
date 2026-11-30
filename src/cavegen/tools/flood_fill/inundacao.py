@@ -1,27 +1,6 @@
-"""
-    Separa borda e interno da caverna por inundação.
+"""Classifica a superfície e o interior de uma grade por flood fill externo.
 
-    A água entra pelas bordas da grade e se espalha pelos vazios de face em
-    face, sem atravessar voxel cheio (binary_fill_holes, conectividade 6). O
-    vazio que a água não alcança é buraco fechado.
-
-    Classificação:
-    0: vazio, o que a água alcança (não é plotado).
-    1: borda, cheio que encosta na água por alguma face (inundável).
-    2: interno, tudo o que a água não alcança e não é borda: os cheios que não
-       encostam na água e os buracos fechados.
-
-    A borda fica no 1 de propósito: no plot ela sai translúcida e deixa ver o
-    interno, que sai opaco.
-
-    Fora da grade conta como água, então voxel cheio na borda da grade é 1.
-
-    É uma ferramenta à parte: inundar() e classificar_por_inundacao() servem a
-    qualquer grade booleana, e o SDF (cavegen/tools/sdf) chama as duas para decidir o
-    sinal. O script grava a classificação e o plot de uma grade de superfície
-    (o npz com "surface_voxels"); sem argumento, a do Elaphes 64³.
-
-    uv run --locked poe inundar [superficie.npz]
+A busca por faces começa fora da grade. Veja src/cavegen/tools/flood_fill/README.md.
 """
 import argparse
 from pathlib import Path

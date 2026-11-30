@@ -1,4 +1,4 @@
-"""Exercise centreline estimation independently of the point-cloud format."""
+"""Testa a estimação da linha central sem depender do formato da nuvem."""
 
 from importlib.util import find_spec
 import unittest

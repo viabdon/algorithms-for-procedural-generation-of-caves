@@ -1,4 +1,7 @@
-"""Localize leaks in a voxelized gallery and test supported, localized repairs."""
+"""Localiza vazamentos e testa reparos locais sustentados pelos dados.
+
+Veja docs/preparacao-volumes.md para as evidências e regras de aceitação.
+"""
 
 from __future__ import annotations
 
@@ -40,7 +43,7 @@ def touches_boundary(mask: np.ndarray) -> bool:
 
 
 def seed_component(barrier: np.ndarray, seed: tuple[int, int, int]) -> tuple[str, np.ndarray]:
-    """Flood through six faces from the seed and test contact with the exterior."""
+    """Propaga a busca por faces a partir da semente e verifica se ela alcança o exterior."""
     component = np.zeros_like(barrier)
     if barrier[seed]:
         return "seed_blocked", component
@@ -115,7 +118,7 @@ def _scan_context(crop: GalleryCrop) -> ScanContext:
             graph.resolve(), raw_source, offset,
         )
     except (OSError, KeyError, TypeError, ValueError, IndexError):
-        # Legacy or manual crops can still be diagnosed in their own frame.
+        # Recortes antigos ou manuais podem ser analisados no próprio referencial.
         points = np.stack([
             crop.sections[0].point,
             np.asarray(crop.config["seed_xyz"]) - crop.origin_xyz,
@@ -129,7 +132,7 @@ def _scan_context(crop: GalleryCrop) -> ScanContext:
 
 
 class _WindowScan:
-    """Run overlapping probes and refine leaky intervals one voxel at a time."""
+    """Testa janelas sobrepostas e refina intervalos com vazamento de voxel em voxel."""
 
     def __init__(self, crop: GalleryCrop, surface: np.ndarray, passage: Passage):
         self.crop = crop
@@ -167,7 +170,7 @@ class _WindowScan:
         spine = self.points[start:end + 1]
         tolerance = self.crop.voxel_size
         if np.any((spine - lo) @ forward < -tolerance) or np.any((spine - hi) @ backward > tolerance):
-            return None  # A transverse plane would cut the tested centreline again.
+            return None  # Um plano transversal cortaria novamente a linha central em teste.
         return self._plane(lo, forward), self._plane(hi, backward)
 
     def _barrier(self, start, end):
@@ -235,7 +238,7 @@ def _enclosed_seeds(interior, caps, candidates):
 
 
 def recover_seed(crop: GalleryCrop, surface: np.ndarray, caps: np.ndarray, radius: int):
-    """Find a nearby enclosed seed, or a leaky seed supported by a sealed local window."""
+    """Busca uma semente próxima que feche ou uma semente com fuga sustentada por uma janela fechada."""
     center = np.array(crop.seed_zyx)
     axes = [np.arange(max(0, i - radius), min(n, i + radius + 1))
             for i, n in zip(crop.seed_zyx, surface.shape)]
@@ -318,7 +321,7 @@ def _shifted_caps(crop, surface, caps):
 
 
 def _point_evidence(source, offset, crop, region, slices, *, check_selection=False):
-    """Count points in relevant bins and keep a bounded example near the focus."""
+    """Conta pontos nas células relevantes e mantém uma amostra limitada perto do foco."""
     counts = np.zeros(crop.shape_zyx, dtype=np.int64)
     selected = np.zeros_like(counts) if check_selection else None
     shown = []
@@ -365,7 +368,7 @@ def _pair_support(mask, indices):
 
 
 def _look_for_patch(barrier, possible, support, seed, protected_seeds):
-    """Block a supported voxel on each escaping path, then verify and minimize the patch."""
+    """Bloqueia um voxel com evidência em cada trajeto de fuga e depois verifica e reduz o reparo."""
     repair = np.zeros_like(barrier)
     chosen = []
     for _ in range(MAX_PATCH_VOXELS):
@@ -398,7 +401,7 @@ def analyze_leak(
     crop: GalleryCrop, surface: np.ndarray, caps: np.ndarray, *,
     progress: Callable[[str], None] | None = None,
 ) -> LeakAnalysis:
-    """Diagnose a leak and return a patch only if the full gallery seals."""
+    """Diagnostica o vazamento e retorna um reparo apenas se a galeria inteira fechar."""
     barrier = surface | caps.any(axis=0)
     context = _scan_context(crop)
     scan = _WindowScan(crop, surface, context.passage)
@@ -414,7 +417,7 @@ def analyze_leak(
             paths_mask[tuple(np.asarray(path["voxels_zyx"]).T)] = True
     near_wall = binary_dilation(surface, structure=NEIGHBOURHOOD)
     candidates = binary_dilation(paths_mask, structure=NEIGHBOURHOOD) & near_wall & ~barrier
-    # Preserve pre-existing enclosed voids, the original seed and a collar at the grid edge.
+    # Preserva vazios já fechados, a semente original e uma faixa junto à borda da grade.
     candidates &= classify_surface_by_flood_fill(barrier) != INTERIOR
     candidates[crop.seed_zyx] = False
     for axis in range(3):
@@ -428,7 +431,7 @@ def analyze_leak(
     interpolated = closing[idx] & ((wall_pairs >= 2) | (seam[idx] & (wall_pairs >= 1) & (barrier_pairs >= 2)))
 
     if len(indices):
-        # Prefer plausible gaps on the route before choosing a compact inspection region.
+        # Prioriza lacunas plausíveis no trajeto antes de escolher uma região compacta para inspeção.
         scores = 10 * interpolated + 3 * paths_mask[idx] + wall_pairs
         focus = indices[int(scores.argmax())]
     else:
@@ -458,7 +461,7 @@ def analyze_leak(
             raw_status = "unavailable"
             raw_error = str(error)
 
-    # Only original points inside the configured crop can support a direct restoration.
+    # A restauração direta só usa evidência de pontos originais dentro do recorte.
     measured = raw_selected[idx] >= MIN_RAW_POINTS if raw_selected is not None else np.zeros(len(indices), bool)
     xyz = (indices[:, ::-1] + 0.5) * crop.voxel_size
     inside_selection = np.all((xyz >= crop.selection_min_local) & (xyz < crop.selection_max_local), axis=1)

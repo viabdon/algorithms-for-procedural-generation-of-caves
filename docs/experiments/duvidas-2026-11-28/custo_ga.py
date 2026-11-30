@@ -1,4 +1,4 @@
-"""GA x aleatoria contando so as avaliacoes unicas (as que rodam o CA), e o otimo da grade."""
+"""GA x aleatoria contando só as avaliacoes unicas (as que rodam o CA), e o otimo da grade."""
 import json
 from itertools import combinations
 from pathlib import Path

@@ -1,18 +1,9 @@
-"""Read PLY vertex coordinates incrementally.
+"""Lê coordenadas de vértices PLY em lotes de float32.
 
-PLY files begin with an ASCII header that declares their encoding, elements,
-and properties. This module reads that header without loading the payload, then
-yields XYZ vertex batches as ``float32`` arrays with shape ``(n_points, 3)``.
+Vértices devem ser o primeiro elemento e ter propriedades escalares. O formato binário usa
+memmap e o ASCII é lido linha a linha.
 
-Binary PLY files use a structured, read-only :class:`numpy.memmap`. ASCII PLY
-files are streamed line by line. Both paths keep memory bounded by the selected
-batch size.
-
-Notes
------
-Only scalar vertex properties are supported. Vertex data must be the first PLY
-element, so its binary payload starts immediately after the header. Faces and
-later elements are intentionally not read.
+Veja docs/preparacao-volumes.md.
 """
 
 from __future__ import annotations
@@ -47,24 +38,7 @@ _XYZ_PROPERTY_NAMES = ("x", "y", "z")
 
 
 def read_ply_header(path: str | Path) -> PlyHeader:
-    """Read and validate a PLY header without reading its payload.
-
-    Parameters
-    ----------
-    path:
-        Path to a PLY file.
-
-    Returns
-    -------
-    PlyHeader
-        Encoding, vertex layout, vertex count, and payload byte offset.
-
-    Raises
-    ------
-    FileNotFoundError
-        If ``path`` does not exist.
-    ValueError
-        If the path is not a file or the PLY header is unsupported or invalid.
+    """Valida o cabeçalho PLY e retorna formato, propriedades, contagem e posição inicial dos vértices.
     """
     file_path = Path(path)
     if not file_path.exists():
@@ -126,26 +100,9 @@ def read_ply_header(path: str | Path) -> PlyHeader:
 
 
 def iter_ply_xyz(path: str | Path, batch_size: int) -> Iterator[np.ndarray]:
-    """Yield ``float32`` XYZ vertex batches from a PLY file.
+    """Gera lotes XYZ em float32 de até batch_size vértices.
 
-    Parameters
-    ----------
-    path:
-        Path to a validated ASCII or binary PLY file.
-    batch_size:
-        Maximum number of vertices in each yielded batch. Must be positive.
-
-    Yields
-    ------
-    numpy.ndarray
-        Coordinate array with dtype ``float32`` and shape ``(n_points, 3)``,
-        where ``0 < n_points <= batch_size``.
-
-    Raises
-    ------
-    ValueError
-        If ``batch_size`` is invalid, the file has no vertices, or vertex data
-        is malformed or contains non-finite coordinates.
+    Rejeita tamanho de lote inválido, arquivo sem vértices ou coordenadas inválidas.
     """
     if isinstance(batch_size, bool) or not isinstance(batch_size, (int, np.integer)):
         raise ValueError(f"batch_size must be a positive integer, got {batch_size!r}.")
@@ -163,7 +120,7 @@ def iter_ply_xyz(path: str | Path, batch_size: int) -> Iterator[np.ndarray]:
 
 
 def _read_header_line(file: object, file_path: Path) -> str:
-    """Read one ASCII PLY header line or raise an informative error."""
+    """Lê uma linha ASCII do cabeçalho ou informa o erro de leitura."""
     raw_line = file.readline()
     if raw_line == b"":
         raise ValueError(f"Invalid PLY file {file_path}: header ended before 'end_header'.")
@@ -174,14 +131,14 @@ def _read_header_line(file: object, file_path: Path) -> str:
 
 
 def _parse_format(fields: list[str], file_path: Path) -> PlyFormat:
-    """Validate a PLY ``format`` declaration and return its encoding."""
+    """Valida a declaração format do PLY e retorna sua codificação."""
     if len(fields) != 3 or fields[2] != "1.0" or fields[1] not in _SUPPORTED_FORMATS:
         raise ValueError(f"Unsupported PLY format declaration in {file_path}: {' '.join(fields)!r}.")
     return fields[1]  # type: ignore[return-value]
 
 
 def _parse_element(fields: list[str], file_path: Path) -> tuple[str, int]:
-    """Validate an ``element`` declaration and return its name and count."""
+    """Valida uma declaração element e retorna o nome e a contagem."""
     if len(fields) != 3:
         raise ValueError(f"Invalid element declaration in {file_path}: {' '.join(fields)!r}.")
     try:
@@ -194,7 +151,7 @@ def _parse_element(fields: list[str], file_path: Path) -> tuple[str, int]:
 
 
 def _parse_vertex_property(fields: list[str], file_path: Path) -> PlyProperty:
-    """Validate and describe one scalar property of the vertex element."""
+    """Valida e descreve uma propriedade escalar do vértice."""
     if len(fields) >= 2 and fields[1] == "list":
         raise ValueError(f"Unsupported PLY file {file_path}: vertex list properties are not supported.")
     if len(fields) != 3:
@@ -205,7 +162,7 @@ def _parse_vertex_property(fields: list[str], file_path: Path) -> PlyProperty:
 
 
 def _validate_vertex_properties(properties: list[PlyProperty], file_path: Path) -> None:
-    """Ensure that vertex properties are unique and include XYZ coordinates."""
+    """Confere se as propriedades são distintas e incluem as coordenadas XYZ."""
     names = [property_.name for property_ in properties]
     if len(set(names)) != len(names):
         raise ValueError(f"Invalid PLY file {file_path}: duplicate vertex property names.")
@@ -215,7 +172,7 @@ def _validate_vertex_properties(properties: list[PlyProperty], file_path: Path) 
 
 
 def _iter_ascii_xyz(path: Path, header: PlyHeader, batch_size: int) -> Iterator[np.ndarray]:
-    """Stream ASCII vertex records and yield their XYZ coordinates in batches."""
+    """Lê vértices ASCII linha a linha e retorna as coordenadas XYZ em lotes."""
     property_count = len(header.vertex_properties)
     xyz_indices = [
         next(index for index, property_ in enumerate(header.vertex_properties) if property_.name == name)
@@ -246,7 +203,7 @@ def _iter_ascii_xyz(path: Path, header: PlyHeader, batch_size: int) -> Iterator[
 
 
 def _iter_binary_xyz(path: Path, header: PlyHeader, batch_size: int) -> Iterator[np.ndarray]:
-    """Memory-map binary vertex records and yield XYZ coordinates in batches."""
+    """Mapeia os vértices binários e retorna as coordenadas XYZ em lotes."""
     dtype = _vertex_dtype(header)
     records = np.memmap(
         path,
@@ -267,7 +224,7 @@ def _iter_binary_xyz(path: Path, header: PlyHeader, batch_size: int) -> Iterator
 
 
 def _vertex_dtype(header: PlyHeader) -> np.dtype:
-    """Build the structured NumPy dtype declared by a binary PLY header."""
+    """Monta o dtype estruturado do NumPy descrito no cabeçalho do PLY binário."""
     byte_order = "<" if header.format == "binary_little_endian" else ">"
     fields = [
         (property_.name, f"{byte_order}{_PLY_TYPE_CODES[property_.type_name]}")
@@ -277,6 +234,6 @@ def _vertex_dtype(header: PlyHeader) -> np.dtype:
 
 
 def _validate_finite_coordinates(xyz_batch: np.ndarray, path: Path) -> None:
-    """Reject batches containing NaN or infinite XYZ coordinates."""
+    """Rejeita lotes com NaN ou infinito nas coordenadas XYZ."""
     if not np.isfinite(xyz_batch).all():
         raise ValueError(f"PLY file contains non-finite XYZ coordinates: {path}")

@@ -1,4 +1,4 @@
-"""Test the callable entry point for one reference voxelization pass."""
+"""Testa a função que executa uma voxelização de referência."""
 
 from __future__ import annotations
 
@@ -19,10 +19,10 @@ from cavegen.datastream.voxel_io import load_volume_npz
 
 
 class ReferenceVoxelizationRunnerTests(unittest.TestCase):
-    """Verify that the runner delegates to the streamed PLY preprocessing flow."""
+    """Verifica o uso do pré-processamento incremental de PLY na voxelização."""
 
     def test_runs_a_small_ply_without_persisting_the_surface_grid(self) -> None:
-        """Return the expected surface grid from command-independent arguments."""
+        """Confere a grade de superfície obtida pela função, sem passar pela CLI."""
         header = (
             b"ply\nformat ascii 1.0\nelement vertex 2\nproperty float x\n"
             b"property float y\nproperty float z\nend_header\n"
@@ -43,7 +43,7 @@ class ReferenceVoxelizationRunnerTests(unittest.TestCase):
         np.testing.assert_array_equal(surface, expected)
 
     def test_xyz_command_computes_bounds_and_matches_ply_grid(self) -> None:
-        """Voxelize XYZ without a pre-existing bounds file; preserve provenance."""
+        """Voxeliza XYZ sem limites pré-calculados e verifica a proveniência."""
         with TemporaryDirectory() as directory:
             root = Path(directory)
             xyz = root / "cloud.xyz"
@@ -66,7 +66,7 @@ class ReferenceVoxelizationRunnerTests(unittest.TestCase):
             self.assertEqual(metadata["semantic"], "true_means_observed_surface")
             np.testing.assert_array_equal(surface, np.eye(2, dtype=bool)[:, :, None]
                                           & np.eye(2, dtype=bool)[None, :, :])
-            # Reusing the computed bounds must produce the same grid.
+            # Reusar os limites calculados deve produzir a mesma grade.
             np.testing.assert_array_equal(run(xyz, bounds_path, (2, 2, 2), 2), surface)
 
     def test_xyz_command_exports_separate_flood_filled_candidate(self):
@@ -148,7 +148,7 @@ class ReferenceVoxelizationRunnerTests(unittest.TestCase):
                 main(["--input", "missing.xyz", "--output", "same.npz", *extra])
 
     def test_command_saves_surface_archive_with_reproduction_metadata(self) -> None:
-        """Write the surface grid and its source/normalization context to NPZ."""
+        """Confere o NPZ de superfície com os registros de origem e normalização."""
         header = (
             b"ply\nformat ascii 1.0\nelement vertex 2\nproperty float x\n"
             b"property float y\nproperty float z\nend_header\n"

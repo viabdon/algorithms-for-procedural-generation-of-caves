@@ -1,4 +1,4 @@
-"""Audit a selection of voxelized galleries for an explicit GAN proxy run."""
+"""Audita galerias voxelizadas para um experimento com ar candidato na GAN."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def _check_air(path: Path, data: np.ndarray, metadata: dict) -> list[str]:
 def audit_gallery_references(
     root: str | Path, plans: list[str], *, resolution: int, voxel_size: float, fit_air_grid: bool = False,
 ) -> dict:
-    """Verify save artifacts and retain members of one native grid and scale."""
+    """Confere as evidências salvas e mantém recortes com a mesma grade nativa e escala."""
     if resolution <= 0 or not np.isfinite(voxel_size) or voxel_size <= 0:
         raise ValueError("Resolution and voxel size must be positive")
     root = Path(root).resolve()

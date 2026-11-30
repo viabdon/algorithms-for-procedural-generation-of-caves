@@ -1,4 +1,7 @@
-"""Distributional comparison and copy/collapse diagnostics for unpaired 3D caves."""
+"""Compara distribuições de cavernas sem pares e avalia cópia e colapso da GAN.
+
+Veja docs/relatorios/guia-intuitivo-gan-piloto.md.
+"""
 
 from __future__ import annotations
 
@@ -21,7 +24,7 @@ def describe_volume(data: np.ndarray) -> dict:
 
 
 def pattern_histogram(data: np.ndarray) -> np.ndarray:
-    """All 2x2x2 binary patterns, no wrapping, ZYX bit order, no subsampling."""
+    """Conta todos os padrões binários 2×2×2, com bits em ZYX e sem cruzar bordas."""
     if data.dtype != np.bool_ or data.ndim != 3 or min(data.shape) < 2:
         raise ValueError("Pattern histogram requires a boolean grid with sides >=2")
     windows = np.lib.stride_tricks.sliding_window_view(data, (2, 2, 2))
@@ -33,10 +36,10 @@ def pattern_histogram(data: np.ndarray) -> np.ndarray:
 
 def compare_distributions(generated: list[np.ndarray], references: list[np.ndarray],
                           train: list[np.ndarray]) -> dict:
-    """Selection score uses validation only; scaling uses training references only.
+    """Calcula a pontuação de seleção na validação, com escala definida pelas referências de treino.
 
-    Undefined EDT in a degenerate volume is set to zero for the score, with
-    degeneration reported separately. The scalar is a project heuristic.
+    Para o cálculo, EDT ausente em volume degenerado vale zero. O relatório contabiliza a
+    degeneração separadamente.
     """
     if not generated or not references or not train:
         raise ValueError("Generated, target and training sets must be nonempty")
@@ -55,8 +58,8 @@ def compare_distributions(generated: list[np.ndarray], references: list[np.ndarr
     scale = np.maximum(t.std(0), SCALE_FLOORS)
     distances = {key: float(wasserstein_distance(g[:, i], r[:, i]) / scale[i])
                  for i, key in enumerate(FEATURES)}
-    # Smooth probabilities equally regardless of the number of generated samples.
-    # Natural log; JS divergence in [0, ln 2].
+    # Aplica a mesma suavização às probabilidades, qualquer que seja o número de amostras.
+    # Com logaritmo natural, a divergência de Jensen–Shannon vai de 0 a ln(2).
     gh = sum((pattern_histogram(v) for v in generated))
     rh = sum((pattern_histogram(v) for v in references))
     gh, rh = gh / gh.sum() + 1e-6, rh / rh.sum() + 1e-6
@@ -65,7 +68,7 @@ def compare_distributions(generated: list[np.ndarray], references: list[np.ndarr
     train_hashes = {voxel_hash(v) for v in train}
     degenerate_fraction = sum(x["is_degenerate"] for x in records) / len(records)
     nearest = [min(float(np.mean(v != ref)) for ref in train) for v in generated]
-    # Deterministic first 64 samples; all unordered pairs. Diagnostic, not a quality score.
+    # Compara todos os pares distintos entre as primeiras 64 amostras para o diagnóstico.
     subset = generated[:64]
     pairwise = [float(np.mean(subset[i] != subset[j])) for i in range(len(subset))
                 for j in range(i)]

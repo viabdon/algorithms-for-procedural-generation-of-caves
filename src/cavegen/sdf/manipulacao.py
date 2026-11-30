@@ -1,14 +1,6 @@
-"""Manipulações de um SDF pronto: deslocar o zero e comprimir com logaritmo.
+"""Desloca o zero e comprime um SDF antes de usá-lo como peso ou alvo.
 
-São transformações do campo, não do gerador: o SDF é calculado em
-cavegen/tools/sdf e pode ser manipulado antes de virar peso do CA ou alvo do
-algoritmo genético. Ficam aqui, e não junto do cálculo, porque o CA e o GA
-também as usam; vieram para cá quando a ferramenta do SDF ainda ficava fora
-do pacote (tools/, até 22/11/2026).
-
-As duas só crescem, então a ordem dos voxels não muda. Quando as duas entram,
-a ordem é fixa (manipular_sdf): deslocar e depois comprimir, para o zero
-continuar no limiar.
+As duas operações preservam a ordem dos voxels. Veja o README de src/cavegen/tools/sdf.
 """
 import numpy as np
 
@@ -42,17 +34,10 @@ def manipular_sdf(sdf: np.ndarray, limiar: float = 0.0,
     return campo
 
 def comprimir_log(sdf: np.ndarray, escala: float) -> np.ndarray:
-    """
-        Aplica escala * sinal(d) * ln(1 + |d|) ao SDF pronto. O ln(d) sozinho não
-        serve: não existe para d negativo (o externo) e vai a menos infinito em
-        d = 0 (a borda). Por isso ele recebe só a distância |d|, o sinal volta no
-        fim, e o 1 + leva a borda a ln(1) = 0. A compressão faz a distância
-        grande pesar pouco mais que a pequena: no Elaphes, o voxel mais distante
-        (d = -63,16) vale -4,16 em vez de -63,16, só 6 vezes o d = -1 (-0,69).
-        sdf: campo com sinal, em voxels.
-        escala: multiplicador do logaritmo, finito e maior que 0. A ferramenta
-                aceita qualquer escala; o GA do CA usa sempre 2, fixa por decisão
-                metodológica (ver o README do GA).
+    """Comprime o SDF com escala × sinal(d) × ln(1 + abs(d)).
+
+    A fórmula preserva o sinal e o zero e reduz o peso de grandes distâncias. A escala deve ser
+    finita e positiva.
     """
     # NaN passaria por um "escala <= 0" e zeraria o volume do CA sem nenhum erro.
     if not np.isfinite(escala) or escala <= 0:

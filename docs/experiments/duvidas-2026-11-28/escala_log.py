@@ -1,6 +1,6 @@
 """SDF cru x log escala 1 x log escala 2 como peso do CA, no Elaphes (peso_001).
 
-So em memoria.
+Só em memoria.
 """
 import numpy as np
 from scipy import ndimage

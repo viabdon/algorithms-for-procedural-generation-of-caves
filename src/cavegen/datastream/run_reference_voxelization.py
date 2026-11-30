@@ -1,8 +1,4 @@
-"""Run one reproducible point-cloud surface-voxelization pass from the command line.
-
-The resulting surface grid is saved as a surface-specific NPZ archive, keeping
-its meaning separate from a cave ``Volume3D`` where ``True`` means open space.
-"""
+"""Voxeliza a superfície de uma nuvem e grava uma grade NPZ pela linha de comando."""
 
 from __future__ import annotations
 
@@ -38,7 +34,7 @@ from cavegen.datastream.voxel_io import save_volume_npz
 
 
 def format_shell_command(command: list[str]) -> str:
-    """Format the command for PowerShell on Windows and POSIX shells elsewhere."""
+    """Formata o comando para PowerShell no Windows e para shells POSIX nos demais sistemas."""
     if sys.platform == "win32":
         quoted = ["'" + argument.replace("'", "''") + "'" for argument in command]
         return "& " + " ".join(quoted)
@@ -46,12 +42,12 @@ def format_shell_command(command: list[str]) -> str:
 
 
 def voxelization_command(arguments: list[str]) -> list[str]:
-    """Return the documented CLI command for replaying a voxelization."""
+    """Monta o comando de terminal para repetir a voxelização."""
     return ["uv", "run", "--locked", "poe", "voxelizar", *arguments]
 
 
 def display_path(path: Path) -> str:
-    """Show paths inside the working directory relative to it."""
+    """Exibe caminhos internos em relação à pasta de trabalho."""
     path = Path(os.path.abspath(path))
     cwd = Path.cwd()
     return path.relative_to(cwd).as_posix() if path.is_relative_to(cwd) else str(path)
@@ -64,10 +60,9 @@ def run(
     batch_size: int,
     progress_every: int | None = None,
 ) -> np.ndarray:
-    """Voxelize a point-cloud surface with persisted bounds and return its ZYX grid.
+    """Voxeliza a nuvem com limites já registrados e retorna a grade ZYX.
 
-    When ``progress_every`` is set, print cumulative processed-vertex counts
-    as the streamed coordinate batches cross each interval.
+    Quando solicitado, imprime o progresso acumulado ao atingir cada marco de pontos.
     """
 
     return voxelize_point_cloud_surface(
@@ -81,7 +76,7 @@ def run(
 
 
 def _parse_arguments(argv: list[str] | None = None) -> argparse.Namespace:
-    """Parse command-line paths and resource parameters for one voxelization."""
+    """Lê os caminhos e parâmetros da voxelização informados no terminal."""
 
     parser = argparse.ArgumentParser(
         description="Voxelize a PLY/XYZ/F32/LAS reference surface incrementally and save it as NPZ."
@@ -133,7 +128,7 @@ def _parse_arguments(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def _print_summary(surface_voxels: np.ndarray, elapsed_seconds: float, report_slices: bool) -> None:
-    """Print occupancy statistics for a completed surface-voxelization pass."""
+    """Exibe as estatísticas de ocupação da superfície voxelizada."""
 
     occupied = int(surface_voxels.sum())
     total = surface_voxels.size
@@ -150,7 +145,7 @@ def _build_metadata(
     bounds_path: str | Path,
     volume_shape: tuple[int, int, int],
 ) -> dict[str, object]:
-    """Describe the source and normalization convention of one surface grid."""
+    """Descreve a origem e a convenção de normalização da grade."""
 
     min_xyz, max_xyz = load_xyz_bounds(bounds_path)
     return {
@@ -176,7 +171,7 @@ def _build_metadata(
 
 
 def main(argv: list[str] | None = None) -> None:
-    """Execute a point-cloud surface-voxelization pass requested through CLI arguments."""
+    """Executa a voxelização pedida pela linha de comando."""
 
     arguments = list(sys.argv[1:] if argv is None else argv)
     args = _parse_arguments(arguments)

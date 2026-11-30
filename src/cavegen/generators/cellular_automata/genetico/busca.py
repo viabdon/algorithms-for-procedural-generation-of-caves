@@ -1,27 +1,6 @@
-"""Etapa 3 do pipeline do GA: a busca (GA ou busca aleatória de controle) nos campos.
+"""Executa a busca genética ou aleatória nos campos já preparados.
 
-    uv run --locked poe ga-busca                    # GA
-    uv run --locked poe ga-busca --metodo aleatoria
-    uv run --locked poe ga-busca --cavernas elaphes
-    uv run --locked poe ga-busca --orcamento 100 --seed 2
-
-Lê os campos de 2_campos/ (etapa 2, campos.py) e grava 3_resultados/ga_NNN.npz.
-Sem --cavernas, usa todas as cavernas de 1_entrada/; um nome escolhe uma delas,
-e o campo dela precisa estar em dia com a grade (senão, rode a etapa 2). Um
-caminho .npz é um campo usado como está. O fluxo inteiro, com a etapa 2 antes e
-os relatórios da etapa 4 depois, é o pipeline.py.
-
-Cada caverna tem um campo só, o SDF dela com 2 · ln(1 + |d|) (escala 2) e
-sem limiar, que é o peso do CA; o alvo da nota é ele mais ACRESCIMO_ALVO
-(1,5, valor em aberto) em todo voxel. O peso entra no CA exatamente como está no arquivo. O resultado grava, por caverna, a grade de entrada e o sha256
-dela, o arquivo e o sha256 do campo e a versão do cálculo do SDF (`cavernas`).
-
-No fim, mostra a lista dos melhores parâmetros (--top, padrão 10), ordenada
-pela média das notas entre as cavernas: cada combinação uma vez só, com a nota
-de cada caverna, o mínimo, o máximo e o desvio entre elas, nas sementes de
-ajuste e nas reservadas. O npz guarda a configuração inteira, todas as
-avaliações, essa lista e a nota da cópia pura de cada caverna; o consumo de
-recursos da busca inteira vai para a planilha do track_resources.
+Use `uv run --locked poe ga-busca --help`. Veja o README deste pacote para as etapas e opções.
 """
 from __future__ import annotations
 

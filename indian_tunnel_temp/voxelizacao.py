@@ -1,24 +1,9 @@
-"""
-    Voxeliza a superfície do Indian Tunnel (NASA) numa grade cúbica (depth, height, width).
+"""Voxeliza em lotes a superfície do Indian Tunnel da NASA.
 
-    O .f32 é uma nuvem de pontos da superfície do tubo de lava: 7 float32 por
-    ponto (x, y, z, NIR, R, G, B), lidos aos lotes por memmap. Igual ao
-    Elaphes, cada voxel com algum ponto vira superfície (1); o vazio da
-    caverna só sai depois, na inundação.
+Gira a nuvem para alinhar a vertical à altura da grade ZYX e mantém a maior componente de
+superfície.
 
-    Etapas:
-    1. Limites globais da nuvem inteira, gravados em data/params para não
-       reler os 3 GB a cada rodada.
-    2. Giro (x, y, z) -> (x, z, -y): aqui o z é a vertical (15 m de extensão,
-       contra 76 e 170 m), e a normalização manda o 2º eixo para o height.
-       Assim a altura fica no height como no Elaphes, e o giro é uma rotação
-       de 90° em torno do x (sem espelhar a caverna).
-    3. Normalização com escala única e centralizada (a mesma do Elaphes) e
-       marcação dos voxels.
-    4. Só a maior componente (vizinhança de 26) fica: o resto é ponto solto
-       longe do túnel, como o outlier que foi zerado à mão no Elaphes.
-
-    uv run --locked poe indian-voxelizar [lado]
+Veja indian_tunnel_temp/README.md.
 """
 import argparse
 import hashlib

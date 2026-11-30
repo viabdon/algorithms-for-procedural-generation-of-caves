@@ -1,7 +1,6 @@
-"""Infer enclosed regions of a voxelized surface by exterior flood fill.
+"""Identifica regiões cercadas pela superfície com flood fill externo.
 
-This is a topological classification, not evidence that the scan encloses cave
-air. Unobserved gaps and open entrances let the exterior reach the cavity.
+Aberturas e lacunas permitem que o exterior alcance a cavidade. Veja docs/preparacao-volumes.md.
 """
 
 import numpy as np
@@ -14,12 +13,10 @@ INTERIOR = 2
 
 
 def classify_surface_by_flood_fill(surface: np.ndarray) -> np.ndarray:
-    """Return uint8 labels: 0 exterior, 1 observed surface, 2 enclosed void.
+    """Retorna rótulos uint8: 0 para exterior, 1 para superfície observada e 2 para vazio cercado.
 
-    Exterior propagation uses six face neighbors, with outside the array
-    treated as exterior. Observed voxels stay surface even in thick walls;
-    only unobserved, enclosed voxels are interior. No dilation, smoothing or
-    entrance closure is applied, and the input is never modified.
+    A busca parte de fora da grade e avança por faces. A entrada e os voxels observados são
+    preservados.
     """
     if not isinstance(surface, np.ndarray):
         raise TypeError("surface must be a numpy.ndarray.")

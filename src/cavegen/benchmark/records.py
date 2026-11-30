@@ -1,4 +1,4 @@
-"""Incrementally persist experiment rows with one stable CSV header."""
+"""Acrescenta registros de experimentos a um CSV de cabeçalho fixo."""
 
 from __future__ import annotations
 
@@ -22,19 +22,9 @@ from cavegen.metrics.validation import Connectivity, SpacingZYX
 
 
 def create_experiment_context(name: str, config_path: str) -> dict[str, str]:
-    """Capture execution identity and software versions once per experiment.
+    """Registra a identidade e as versões de software uma vez por experimento.
 
-    Parameters
-    ----------
-    name
-        Human-readable experiment label.
-    config_path
-        YAML source path or explicit interactive/evaluation origin label.
-
-    Returns
-    -------
-    dict
-        Ordered context shared by generation and structural reevaluation.
+    name é o rótulo do experimento. config_path identifica o YAML ou a origem da sessão.
     """
     try:
         revision = subprocess.check_output(
@@ -74,28 +64,12 @@ def make_experiment_record(
     rss_sample_count: int = 0,
     rss_sampling_interval_seconds: float | None = None,
 ) -> dict[str, MetricValue]:
-    """Evaluate a volume and build one row using the existing CSV schema.
+    """Avalia um Volume3D de ar conhecido e monta uma linha no esquema structural-v1.
 
-    Parameters
-    ----------
-    volume
-        Known open-space Volume3D, never an observed-surface grid.
-    context
-        Context returned by create_experiment_context.
-    algorithm, seed, volume_path, parameters
-        Source identity, archived volume and effective parameters/provenance.
-    variant
-        baseline for generation; structural_evaluation for existing archives.
-    connectivity, spacing_zyx
-        Explicit structural measurement settings.
-    elapsed_seconds, peak_rss_bytes, rss_sample_count, rss_sampling_interval_seconds
-        Generation measurements when available. Reevaluation leaves timing
-        and RSS absent; its evaluation cost is not reported as generation.
+    Use baseline para geração e structural_evaluation para reavaliação. Tempo e RSS são
+    registrados apenas para a geração, quando disponíveis.
 
-    Returns
-    -------
-    dict
-        Stable scalar columns compatible with the initial structural-v1 CSV.
+    Veja docs/metricas-estruturais.md.
     """
     row: dict[str, MetricValue] = {
         "run_id": uuid4().hex,
@@ -119,27 +93,10 @@ def make_experiment_record(
 
 
 def append_experiment_record(path: str | Path, record: Mapping[str, MetricValue]) -> None:
-    """Append a completed execution without replacing earlier experiment rows.
+    """Acrescenta uma linha sem substituir registros anteriores.
 
-    Parameters
-    ----------
-    path
-        Central CSV destination, used by one sequential writer at a time.
-    record
-        Flat scalar columns including a nonempty run_id. Column names/order
-        must match an existing header; duplicate run identifiers are rejected.
-
-    Raises
-    ------
-    ValueError
-        For missing identity, incompatible headers or duplicate run_id. The
-        file is validated before writing, so these errors preserve its bytes.
-
-    Notes
-    -----
-    None is written as an empty cell, never as zero. This is an append-only
-    sequential CSV writer, not a concurrent database or crash recovery log.
-    Identity scanning is incremental and retains no previous rows in RAM.
+    Valida o cabeçalho e rejeita run_id ausente ou duplicado antes de escrever. None vira uma
+    célula vazia. Use um escritor por vez.
     """
     if not isinstance(record.get("run_id"), str) or not record["run_id"]:
         raise ValueError(f"Experiment record for {path} requires a nonempty run_id.")

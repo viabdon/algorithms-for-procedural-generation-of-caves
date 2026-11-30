@@ -1,18 +1,6 @@
-"""
-    Figuras do experimento, no estilo dos plots do CA e do RW.
+"""Plota a progressão da rede de veios ou a grade voxelizada.
 
-    progressao: uma figura só, com um controle deslizante que passa pelas etapas.
-        A câmera fica onde você deixou, então dá para girar e ir avançando.
-        1. pontos: os sorteados, divididos em source e target.
-        2. conectados: as caminhadas iniciais, com os targets excluídos marcados.
-        3. veio central: a linha do topo até o fundo, com o resto apagado.
-        4. tudo conectado: os veios soltos ligados ao veio central.
-    classificacao: a grade escavada, borda translúcida e interno opaco.
-
-    Eixos como nos outros plots: x é o x, y é o z e z é o y (a altura), para o
-    que está em cima no algoritmo aparecer em cima na figura.
-
-    uv run --locked poe plot-rw-pontos <resultado> [progressao|classificacao]
+Veja src/cavegen/tools/random_walk_points/README.md para as opções.
 """
 import sys
 from pathlib import Path

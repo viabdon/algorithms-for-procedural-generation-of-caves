@@ -1,4 +1,4 @@
-"""Verify incremental experiment persistence with real generator outputs."""
+"""Testa a gravação incremental com resultados reais dos geradores."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from cavegen.profiling.resource_tracker import INTERVALO_PADRAO
 
 
 class ExperimentRecordTests(unittest.TestCase):
-    """Preserve rows, identity, schema and missing-value semantics."""
+    """Verifica a preservação das linhas, da identidade, do esquema e dos valores ausentes."""
 
     def test_appends_degenerate_and_valid_results_under_one_header(self) -> None:
         with TemporaryDirectory() as directory:
@@ -104,7 +104,7 @@ class ExperimentRecordTests(unittest.TestCase):
                                               load_volume_npz(second["volume_path"]).data)
 
     def test_generation_defaults_and_missing_config_shape_use_64_cubed(self) -> None:
-        # Cheap generation exercises actual defaults, not signature inspection.
+        # Uma geração pequena confirma os padrões efetivos.
         self.assertEqual(generate_random_walk(seed=0, caverna="example").shape, (64, 64, 64))
         self.assertEqual(generate_cellular_automata(seed=0, iterations=0).shape, (64, 64, 64))
         with TemporaryDirectory() as directory:

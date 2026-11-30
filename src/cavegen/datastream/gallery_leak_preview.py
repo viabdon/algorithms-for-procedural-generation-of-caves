@@ -1,4 +1,4 @@
-"""Show local voxel bins, an escape route and sampled points from a leak report."""
+"""Exibe a grade local, um trajeto de fuga e amostras de pontos do diagnóstico."""
 
 from pathlib import Path
 import csv
@@ -10,7 +10,7 @@ from cavegen.datastream.gallery_reports import PREVIEW_FILE
 
 
 def write_leak_preview(report_path: Path) -> Path:
-    """Export local orthogonal slices with individually toggleable evidence layers."""
+    """Grava fatias ortogonais com camadas de evidência que podem ser ligadas separadamente."""
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
 

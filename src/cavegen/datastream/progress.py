@@ -1,4 +1,4 @@
-"""Report point-count milestones while preserving streamed batches."""
+"""Notifica os marcos de leitura e preserva os lotes originais."""
 
 from collections.abc import Callable, Iterable, Iterator
 
@@ -10,11 +10,7 @@ def report_point_progress(
     every: int | None = None,
     callback: Callable[[int], None] | None = None,
 ) -> Iterator[np.ndarray]:
-    """Report each crossed milestone, including multiple milestones per batch.
-
-    Callbacks receive milestone counts, not batch-end counts. Notifications
-    happen at batch boundaries, after those points have been read.
-    """
+    """Notifica cada marco ultrapassado ao terminar um lote, mesmo quando o lote cruza vários marcos."""
     if every is not None:
         if isinstance(every, bool) or not isinstance(every, (int, np.integer)) or every <= 0:
             raise ValueError("progress_every must be a positive integer when provided.")

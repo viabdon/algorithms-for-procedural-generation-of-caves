@@ -1,4 +1,4 @@
-"""Evaluate a frozen checkpoint on arbitrary inference seeds and a reserved cave."""
+"""Avalia um checkpoint fixo com sementes de inferência e cavernas reservadas."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def evaluate_checkpoint(checkpoint: str | Path, root: str | Path, splits: dict,
     if generator.provenance["splits_id"] != splits["splits_id"]:
         raise ValueError("Checkpoint and evaluation partitions differ")
     fold = generator.provenance["fold"]
-    # The checkpoint records whether candidate air was explicitly permitted.
+    # O checkpoint informa se o uso de ar candidato foi autorizado.
     import torch
     checkpoint_data = torch.load(checkpoint, map_location="cpu", weights_only=True)
     allow_candidate = checkpoint_data["config"]["allow_candidate_proxy"]
@@ -68,7 +68,7 @@ def evaluate_checkpoint(checkpoint: str | Path, root: str | Path, splits: dict,
             recoded = encode_volume(air, generator.config)
             field_errors.append(float(np.abs(recoded - field).mean()))
     result = compare_distributions(generated, datasets["test"].arrays, datasets["train"].arrays)
-    # Same sample count as GAN; copying is an explicit control, not a learned method.
+    # O controle copia o mesmo número de amostras gerado pela GAN.
     copy_control = [datasets["train"].arrays[i % len(datasets["train"])] for i in range(len(seeds))]
     copy_report = compare_distributions(copy_control, datasets["test"].arrays, datasets["train"].arrays)
     solid_report = compare_distributions([np.zeros_like(generated[0]) for _ in seeds],

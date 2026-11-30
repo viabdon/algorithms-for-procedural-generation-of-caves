@@ -1,19 +1,7 @@
-"""Etapa 2 do pipeline do GA: o campo de cada caverna da entrada.
+"""Gera ou atualiza o campo SDF de cada caverna da entrada.
 
-    1_entrada/<nome>_surface_64.npz  ->  2_campos/<nome>_surface_64_sdf_log2.npz
-
-O campo é o SDF da grade de superfície comprimido com 2 · ln(1 + |d|) (log de
-escala 2, o mesmo `--log 2` usado nos pesos do CA), sem limiar. É um arquivo só
-por caverna: ele é o peso que guia o CA, e o alvo da nota é ele mais o
-acréscimo do alvo (ca.ACRESCIMO_ALVO). Quem calcula é a ferramenta do SDF
-(cavegen.tools.sdf.sdf.gravar_campo); nada do cálculo é refeito aqui.
-
-Um campo é refeito quando falta, quando a grade da entrada mudou (o sha256
-dela fica gravado no campo) ou quando a versão do cálculo do SDF mudou
-(VERSAO_SDF); senão é reaproveitado. --forcar refaz todos os escolhidos.
-
-    uv run --locked poe ga-campos
-    uv run --locked poe ga-campos --forcar
+Use `uv run --locked poe ga-campos`. Veja o README deste pacote para formatos, hashes e
+reutilização.
 """
 from __future__ import annotations
 

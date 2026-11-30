@@ -1,4 +1,4 @@
-"""Bundle code and small voxel artifacts for a private Colab upload, without training."""
+"""Empacota o código e os voxels de referência para envio privado ao Colab."""
 
 from __future__ import annotations
 

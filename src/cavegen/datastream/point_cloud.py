@@ -1,4 +1,4 @@
-"""Select a streaming coordinate reader by point-cloud extension."""
+"""Escolhe o leitor de pontos em lotes pela extensão do arquivo."""
 
 from collections.abc import Iterator
 from pathlib import Path
@@ -14,7 +14,7 @@ from cavegen.datastream.xyz import iter_xyz_xyz
 def iter_point_cloud_xyz(
     path: str | Path, batch_size: int, *, origin_xyz: np.ndarray | None = None
 ) -> Iterator[np.ndarray]:
-    """Read XYZ batches, optionally translated to a local float64 frame."""
+    """Gera lotes XYZ e, se houver origem, usa coordenadas locais em float64."""
     readers = {".ply": iter_ply_xyz, ".xyz": iter_xyz_xyz, ".f32": iter_f32_xyz,
                ".las": iter_las_xyz}
     suffix = Path(path).suffix.lower()

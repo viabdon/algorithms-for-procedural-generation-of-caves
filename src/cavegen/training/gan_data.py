@@ -1,4 +1,4 @@
-"""Explicit occupancy/TSDF representations and integrity-checked partition loading."""
+"""Define as representações de ocupação e TSDF e valida as partições antes de carregá-las."""
 
 from __future__ import annotations
 
@@ -18,10 +18,9 @@ from cavegen.training.reference_data import (
 
 
 def encode_volume(data: np.ndarray, config: ModelConfig) -> np.ndarray:
-    """TSDF has no zero-valued air centers: sign recovers every input voxel.
+    """Calcula o TSDF com distâncias entre centros de voxels.
 
-    Outside the grid is solid. Distances are center-to-center in voxel units;
-    this is a discrete signed distance surrogate, not a continuous surface SDF.
+    O sinal recupera a máscara de entrada. A região fora da grade é sólida.
     """
     if data.dtype != np.bool_ or data.shape != (config.resolution,) * 3:
         raise ValueError("Expected boolean air at configured model resolution")
@@ -45,7 +44,7 @@ def decode_volume(field: np.ndarray, config: ModelConfig, threshold: float = 0.5
 
 
 class ReferenceDataset(Dataset):
-    """Only the requested cave partition is materialized; no on-load augmentation."""
+    """Carrega apenas a partição solicitada, com os volumes originais."""
 
     def __init__(self, root: str | Path, splits: dict, fold: str, split: str,
                  config: ModelConfig, *, allow_candidate_proxy: bool = False) -> None:

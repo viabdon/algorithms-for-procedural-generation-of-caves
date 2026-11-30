@@ -1,9 +1,6 @@
-"""Voxelize a point-cloud reference surface without loading its point cloud at once.
+"""Voxeliza a superfície da nuvem em lotes com os limites registrados em JSON.
 
-This module connects the point-cloud readers with the format-independent normalization
-and surface-voxelization steps. Bounds are read from the JSON artifact produced
-by :mod:`cavegen.datastream.bounds`; the resulting boolean array uses the
-surface convention, where ``True`` marks an observed surface voxel.
+Na grade resultante True indica superfície observada.
 """
 
 from __future__ import annotations
@@ -21,11 +18,7 @@ from cavegen.datastream.progress import report_point_progress
 
 
 def load_xyz_bounds(path: str | Path) -> tuple[np.ndarray, np.ndarray]:
-    """Load and validate ``min_xyz`` and ``max_xyz`` from a bounds JSON file.
-
-    The returned arrays use ``float32`` and XYZ coordinate order, matching the
-    contract of :func:`normalize_xyz_to_zyx_indices`.
-    """
+    """Lê e valida min_xyz e max_xyz em XYZ e float32."""
 
     bounds_path = Path(path)
     try:
@@ -60,34 +53,12 @@ def voxelize_point_cloud_surface(
     progress_every: int | None = None,
     progress_callback: Callable[[int], None] | None = None,
 ) -> np.ndarray:
-    """Return a surface grid generated incrementally from a PLY, XYZ, F32 or LAS file.
+    """Gera a grade de superfície de um PLY, XYZ, F32 ou LAS em lotes.
 
-    Each XYZ batch is normalized with the persisted global bounds and is
-    immediately consumed by the voxelizer. Memory therefore holds only one
-    coordinate batch, one index batch, and the target boolean grid.
+    Os limites globais do JSON normalizam cada lote. A memória guarda um lote de coordenadas,
+    seus índices e a grade ZYX.
 
-    Parameters
-    ----------
-    source_path
-        Source path accepted by :func:`iter_point_cloud_xyz`.
-    bounds_path
-        JSON file containing the complete-cloud ``min_xyz`` and ``max_xyz``.
-    volume_shape
-        Target grid shape in ``(depth, height, width)`` order.
-    batch_size
-        Maximum number of points read at a time.
-    progress_every
-        Report each crossed point-count milestone at batch boundaries. ``None`` disables
-        progress reporting.
-    progress_callback
-        Function that receives the milestone number of processed points.
-        It is required when ``progress_every`` is set.
-
-    Returns
-    -------
-    numpy.ndarray
-        Boolean ``(depth, height, width)`` surface-occupancy grid. ``True``
-        means an observed surface voxel, not an open cave voxel.
+    progress_callback recebe os marcos de contagem quando progress_every está definido.
     """
 
     min_xyz, max_xyz = load_xyz_bounds(bounds_path)
@@ -113,7 +84,7 @@ def voxelize_ply_surface(
     progress_every: int | None = None,
     progress_callback: Callable[[int], None] | None = None,
 ) -> np.ndarray:
-    """Backward-compatible PLY entry point for surface voxelization."""
+    """Mantém a entrada PLY usada pelas chamadas anteriores."""
     return voxelize_point_cloud_surface(
         ply_path, bounds_path, volume_shape, batch_size, progress_every, progress_callback
     )

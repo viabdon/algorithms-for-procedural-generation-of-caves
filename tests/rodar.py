@@ -1,12 +1,7 @@
-"""Roda a suíte unittest com um relatório fácil de ler no terminal.
+"""Roda a suíte unittest com um relatório de terminal.
 
-Mostra uma linha por módulo, junta os problemas no fim com o motivo e o arquivo
-de cada um e fecha com um quadro dizendo se passou. Os testes são os mesmos do
-unittest, então `python -m unittest discover -s tests` continua valendo.
-
-    uv run poe test                                  # suíte completa
-    uv run poe test tests/test_volume.py             # um módulo
-    uv run poe test --detalhe                        # cada teste e o traceback inteiro
+Use `uv run --locked poe test-relatorio --detalhe`. Para a suíte completa, que inclui testes
+pytest, veja README.md.
 """
 
 from __future__ import annotations

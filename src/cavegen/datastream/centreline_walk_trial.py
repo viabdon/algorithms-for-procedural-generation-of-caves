@@ -1,10 +1,8 @@
-"""Trial of the random-walk centreline on one junction, with metrics and a Plotly preview.
+"""Testa o Random Walk em uma junção e salva métricas e uma prévia Plotly.
 
-Example (the first run also cuts the cloud box around the node given in source XYZ):
-    uv run --locked poe ensaio-linha-rw --juncao juncao_003 \
-        --nuvem data/raw/CascadeDeMotiers/MainGallery/pointclouds/CLOUD.las \
-        --no 2537657.327 1195235.534 775.26 \
-        --recortes data/processed/experiments/linha_central_rw/cascade_las5cm_16cm_rev/recortes
+Na primeira execução, informe --nuvem e --no em XYZ original para recortar a região.
+
+Veja docs/auditoria/gan/proposta-linha-central-random-walk.md.
 """
 
 import argparse
@@ -34,9 +32,9 @@ BUTTON_LABELS = {"nuvem": "nuvem", "recortes": "recortes", "tampas": "tampas",
 
 def gather_junction(name, source, node_xyz, *, root=DEFAULT_ROOT, graph=DEFAULT_GRAPH,
                     size=0.16, batch_size=262_144):
-    """Save the cloud box around a node, with the same reach as the junction search.
+    """Recorta a nuvem ao redor do nó com o alcance da busca de junções.
 
-    Points are translated to the graph's first node, the origin used by the crop planner.
+    Translada os pontos para o primeiro nó do grafo, origem usada no planejamento.
     """
     root = Path(root)
     points_path, meta_path = root / f"{name}_pontos.npy", root / f"{name}.json"
@@ -63,7 +61,7 @@ def gather_junction(name, source, node_xyz, *, root=DEFAULT_ROOT, graph=DEFAULT_
 
 
 def line_metrics(xyz, tree, wall, size):
-    """Wall voxels crossed (same rule as the junction search) and clearance to the cloud."""
+    """Conta voxels de parede cruzados e mede a distância livre à nuvem."""
     stations = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(xyz, axis=0), axis=1))]
     along = np.r_[np.arange(0, stations[-1], 0.05), stations[-1]]
     samples = np.stack([np.interp(along, stations, axis) for axis in xyz.T], axis=-1)
@@ -78,7 +76,7 @@ def line_metrics(xyz, tree, wall, size):
 
 
 def _nearby_crops(recortes, local, joint, reach, lines):
-    """Crops of the incident branches whose cut stations fall within reach of the node."""
+    """Seleciona os recortes dos ramos cujos cortes estão ao alcance da junção."""
     found = []
     if recortes is None:
         return found
@@ -97,7 +95,7 @@ def _nearby_crops(recortes, local, joint, reach, lines):
 
 
 def write_preview(output, title, points, result, joint, crops, max_points=150_000):
-    """Same layers and show/hide buttons as the crop preview, plus the walked centreline."""
+    """Gera uma prévia com as camadas do recorte e a linha central refinada."""
     import plotly.graph_objects as go
     from plotly.colors import qualitative
 

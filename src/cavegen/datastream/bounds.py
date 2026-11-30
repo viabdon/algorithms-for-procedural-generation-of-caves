@@ -1,10 +1,4 @@
-"""Compute exact spatial bounds from incremental XYZ point batches.
-
-This module will consume validated ``float32`` arrays with shape ``(N, 3)``
-and return the global minimum and maximum coordinates without retaining the
-full point cloud in memory. It is intentionally independent of the F32 and
-PLY readers so either source can provide the batches.
-"""
+"""Calcula os limites exatos de uma nuvem em lotes XYZ sem armazená-la inteira."""
 
 from __future__ import annotations
 
@@ -14,11 +8,7 @@ import numpy as np
 
 
 def calculate_xyz_bounds(batches: Iterable[np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
-    """Return global XYZ minimum and maximum from point batches.
-
-    Each batch must have dtype ``float32``, shape ``(N, 3)``, and finite
-    coordinates.
-    """
+    """Retorna os mínimos e máximos em XYZ a partir de lotes float32 finitos de formato (N, 3)."""
 
     global_min = np.full(3, np.inf, dtype=np.float32)
     global_max = np.full(3, -np.inf, dtype=np.float32)
@@ -40,7 +30,7 @@ def calculate_xyz_bounds(batches: Iterable[np.ndarray]) -> tuple[np.ndarray, np.
         if not np.isfinite(batch).all():
             raise ValueError("The batch has non-finite coordinates!")
 
-        ## Skipping if there are no lines
+        # Ignora linhas vazias.
         if batch.shape[0] == 0:
             continue
 

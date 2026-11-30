@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class GAN3DGenerator:
-    """Seeded checkpoint inference; load torch only when a GAN is requested."""
+    """Gera volumes de um checkpoint a partir das sementes informadas. Carrega o PyTorch sob demanda."""
 
     def __init__(self, checkpoint_path: str | Path, *, device: str = "cpu",
                  threshold: float | None = None) -> None:

@@ -1,4 +1,4 @@
-"""Measured transverse sections and a bounded search between fixed centreline anchors."""
+"""Mede seções transversais e busca uma passagem entre âncoras fixas da linha central."""
 
 from dataclasses import dataclass
 
@@ -70,7 +70,7 @@ def _section_centres(line, station, points, tree, size):
 
 
 def _paths(layers, wall, size):
-    """Keep the two lowest-cost distinct region sequences per vertex."""
+    """Mantém as duas sequências distintas de regiões de menor custo por vértice."""
     scores = [[(0., (0,), (0,))]]
     for previous, current in zip(layers, layers[1:]):
         next_scores = []
@@ -95,7 +95,7 @@ def _paths(layers, wall, size):
 
 
 def recenter_passage(line, tip, points, wall, size, *, tree=None):
-    """Return a locally repaired passage or keep the original when support is ambiguous."""
+    """Repara a passagem localmente ou preserva a original quando as evidências são ambíguas."""
     length = line.stations[-1]
     extent = min(length, MAX_DISTANCE * size)
     distance = np.unique(np.r_[np.arange(0, extent, size), extent])

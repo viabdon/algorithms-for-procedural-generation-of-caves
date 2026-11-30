@@ -1,6 +1,6 @@
 """Confere as regras da caverna montada a partir dos geodos do CA (cavegen/tools/ca_geodes).
 
-    uv run python -m unittest tests/test_ca_geodes.py -v
+    uv run --locked --extra test poe test-um tests/test_ca_geodes.py
 """
 import tempfile
 import unittest

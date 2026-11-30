@@ -1,5 +1,5 @@
 # Exportado de SampleScene.unity (projeto base, commit 7a6c617) por
-# uv run python -m cavegen.generators.random_walk.exportar_cena
+# uv run --locked poe importar-cena-rw
 # Não editar à mão: refazer a exportação.
 caverna: Upper Long Churns
 origem: {projeto: 'https://github.com/freitasga/3D-Cave-Generation', commit: 7a6c617,

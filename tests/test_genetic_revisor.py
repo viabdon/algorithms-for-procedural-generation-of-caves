@@ -1,6 +1,6 @@
 """Testes adversariais do revisor para o GA do CA guiado por SDF e a borda NEAREST.
 
-    uv run python -m unittest tests/test_genetic_revisor.py -v
+    uv run --locked --extra test poe test-um tests/test_genetic_revisor.py
 """
 import contextlib
 import io

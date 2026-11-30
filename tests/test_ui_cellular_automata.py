@@ -156,7 +156,7 @@ class FigurasTests(unittest.TestCase):
         self.assertFalse(visiveis[1:-1, 1:-1, 1:-1].any())
 
     def test_fatia_deixa_a_altura_em_pe_nos_cortes_verticais(self) -> None:
-        matriz = np.zeros((4, 5, 6))  # (depth, height, width)
+        matriz = np.zeros((4, 5, 6))  # Ordem dos eixos: profundidade, altura, largura.
         self.assertEqual(fatia(matriz, "altura", 0).shape, (4, 6))
         self.assertEqual(fatia(matriz, "profundidade", 0).shape, (5, 6))
         self.assertEqual(fatia(matriz, "largura", 0).shape, (5, 4))

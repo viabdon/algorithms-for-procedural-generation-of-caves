@@ -10,21 +10,10 @@ _STRUCTURE_26 = ndimage.generate_binary_structure(rank=3, connectivity=3)
 
 
 def connected_components(volume: np.ndarray, connectivity: int = 6) -> tuple[np.ndarray, int]:
-    """Label open components using face or face/edge/corner adjacency.
+    """Rotula os componentes de ar e retorna a grade de rótulos e a contagem.
 
-    Parameters
-    ----------
-    volume
-        Nonempty bool[D,H,W] array; True means open space.
-    connectivity
-        6 joins faces only; 26 also joins edges and corners. No periodic wrap.
-
-    Returns
-    -------
-    labeled : numpy.ndarray
-        Integer ZYX labels; zero denotes solid voxels.
-    count : int
-        Number of open components, including isolated single voxels.
+    Conectividade 6 une faces. Conectividade 26 inclui arestas e cantos. O rótulo 0 indica
+    rocha.
     """
     volume = validate_volume(volume)
     connectivity = validate_connectivity(connectivity)
@@ -34,20 +23,9 @@ def connected_components(volume: np.ndarray, connectivity: int = 6) -> tuple[np.
 
 
 def largest_component(volume: np.ndarray, connectivity: int = 6) -> np.ndarray:
-    """Return the largest open component as a boolean mask.
+    """Retorna a máscara do maior componente de ar.
 
-    Parameters
-    ----------
-    volume
-        Nonempty boolean ZYX volume.
-    connectivity
-        Integer 6 or 26, with the same meaning as in connected_components.
-
-    Returns
-    -------
-    numpy.ndarray
-        An all-False mask for all-solid inputs. Ties select the first label
-        in array traversal order, making repeated evaluation deterministic.
+    Em empate usa o primeiro rótulo. Uma grade de rocha produz uma máscara vazia.
     """
     labeled, count = connected_components(volume, connectivity=connectivity)
     if count == 0:
@@ -59,20 +37,7 @@ def largest_component(volume: np.ndarray, connectivity: int = 6) -> np.ndarray:
 
 
 def largest_component_ratio(volume: np.ndarray, connectivity: int = 6) -> float:
-    """Return largest-component size divided by total open voxels.
-
-    Parameters
-    ----------
-    volume
-        Nonempty boolean ZYX volume.
-    connectivity
-        Integer 6 or 26.
-
-    Returns
-    -------
-    float
-        Fraction in [0, 1]; zero by convention when no open voxels exist.
-    """
+    """Retorna a fração dos voxels de ar no maior componente, ou zero se não houver ar."""
     volume_bool = validate_volume(volume)
     connectivity = validate_connectivity(connectivity)
     open_voxels = int(volume_bool.sum())

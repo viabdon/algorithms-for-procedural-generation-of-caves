@@ -1,4 +1,7 @@
-"""Bounded search for measured junction volumes with one cap per incident branch."""
+"""Busca um volume de junção fechado com uma tampa medida por ramo incidente.
+
+Veja docs/planejamento-recortes-voxelizacao.md.
+"""
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -27,7 +30,7 @@ from cavegen.datastream.surface_io import save_surface_npz
 from cavegen.datastream.voxel_io import save_volume_npz
 from cavegen.tools.planar_caps import polygons_intersect, raster_cap_voxels, vertices_xyz
 
-# Stations and bounds in voxels, independent of survey scale.
+# As estações e margens são medidas em voxels para independer da escala do levantamento.
 MIN_STATION, MAX_STATION, STRIDE = 8, 50, 4
 SHORT_MIN_STATION, TIP_MARGIN = 3, 2
 CONTEXT, PADDING = 32, 8
@@ -52,7 +55,7 @@ def _indices(xyz, size):
 
 
 def _measure_points(points, index, size):
-    """Project and index the cloud in batches, preserving source point order."""
+    """Projeta e indexa a nuvem em lotes, preservando a ordem original dos pontos."""
     owners = np.empty(len(points), dtype=np.intp)
     along = np.empty(len(points))
     occupied = set()
@@ -89,7 +92,7 @@ def _candidate(branch, tip, distance, line, points, along, wall_keys, size, tole
     if frame is None:
         return None, "tangente"
     point, direction, u = frame
-    # Only locally assigned observations can estimate this branch's rim.
+    # Estima o contorno do ramo apenas com os pontos atribuídos a ele na vizinhança.
     local = points[abs(along - station) <= 4 * size] - point
     local = local[abs(local @ direction) <= 2 * size]
     uv = local @ np.column_stack((u, np.cross(direction, u)))
@@ -103,7 +106,7 @@ def _candidate(branch, tip, distance, line, points, along, wall_keys, size, tole
     _set_boundary(boundary, station, frame, radii, True)
     config = _section(boundary, end=tip == 0)
     section = parse_section(config, np.zeros(3))
-    # Check the short measured approach, before introducing any caps into the lattice.
+    # Verifica o trecho medido de aproximação antes de inserir tampas na grade.
     steps = np.linspace(max(0, distance - 2 * size), distance, 9)
     approach = line.at(steps if tip == 0 else length - steps)
     crossing = (approach[-1] - section.point) @ section.uv_basis
@@ -149,7 +152,7 @@ def _combinations(candidates, size, tolerance):
             for item in group:
                 index = ids[id(item)]
                 if all(pair(*sorted((other, index))) for other in selected):
-                    # For a short branch there is more room to separate the caps farther from the node.
+                    # Em ramos curtos, há mais espaço para separar as tampas longe do nó.
                     distance_score = item.distance if item.distance >= MIN_STATION * size else -item.distance
                     expanded.append((score + distance_score, (*selected, index)))
         beams = sorted(expanded)[:BEAM_WIDTH]
@@ -196,7 +199,7 @@ def _trial(points, cuts, joint, size, tolerance, diagnose):
     status, air = seed_component(barrier, seed)
     adjacent = binary_dilation(air) if status == "sealed" else None
     if status != "sealed" or not all((adjacent & cap).any() for cap in caps):
-        # A free voxel in the measured neighbourhood must reach all the same exits.
+        # Um voxel livre na vizinhança medida deve alcançar todas as mesmas saídas.
         nearby = np.argwhere(~barrier[tuple(slice(i - 4, i + 5) for i in seed)]) + np.array(seed) - 4
         distance = np.sum((nearby - seed) ** 2, axis=1)
         near = distance <= 16
@@ -216,7 +219,7 @@ def _trial(points, cuts, joint, size, tolerance, diagnose):
             route = _escape_path(barrier, seed)
             if route:
                 xyz = (np.asarray(route)[:, ::-1] + lower[::-1] + .5) * size
-                # Attribute a seam only when a route crosses the corresponding outward plane.
+                # Associa o vazamento à junção quando o trajeto cruza o plano de saída correspondente.
                 for cut in cuts:
                     signed = (xyz - cut.section.point) @ cut.section.normal
                     if np.any(signed < -tolerance):
@@ -231,7 +234,7 @@ def _trial(points, cuts, joint, size, tolerance, diagnose):
         samples = _indices(cut.curve, size) - lower
         distances = np.linspace(0, cut.distance, len(samples))
         terminal = cap[tuple(samples.T)] & (distances >= cut.distance - 2 * size)
-        # Only omit the continuous terminal run on this branch's own cap.
+        # Ignora apenas o trecho final contínuo na própria tampa do ramo.
         keep = ~np.logical_and.accumulate(terminal[::-1])[::-1]
         axes.append({"ramo": cut.branch + 1, "voxels_zyx": samples[keep].tolist(),
                      "distancias_m": distances[keep].tolist()})
@@ -301,7 +304,7 @@ def _solve_measured(points, lines, joint, incident, size, owners, along, wall_ke
 
 
 def solve_junction(points, lines, index, joint, incident, size, *, recenter_axes=False):
-    """Try measured caps first; optionally retry with locally recentered axes."""
+    """Testa primeiro as tampas medidas. Se solicitado, repete com eixos recentrados."""
     measurement = _measure_points(points, index, size)
     baseline, volume = _solve_measured(points, lines, joint, incident, size, *measurement)
     if not recenter_axes:

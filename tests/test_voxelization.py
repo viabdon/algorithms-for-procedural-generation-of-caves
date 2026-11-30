@@ -1,4 +1,4 @@
-"""Test incremental surface voxelization from ZYX point-index batches."""
+"""Testa a voxelização incremental de superfície a partir de lotes de índices ZYX."""
 
 from __future__ import annotations
 
@@ -10,10 +10,10 @@ from cavegen.core.voxelization import voxelize_surface_zyx
 
 
 class SurfaceVoxelizationTests(unittest.TestCase):
-    """Verify surface marking, batching, and index validation."""
+    """Verifica a marcação de superfície, os lotes e a validação de índices."""
 
     def test_marks_surface_points_from_multiple_batches(self) -> None:
-        """Mark ZYX coordinates once even when a point is repeated."""
+        """Marca um voxel ZYX uma única vez mesmo quando o ponto se repete."""
         batches = [
             np.array(((0, 1, 2), (2, 0, 1)), dtype=np.intp),
             np.empty((0, 3), dtype=np.intp),
@@ -31,7 +31,9 @@ class SurfaceVoxelizationTests(unittest.TestCase):
         self.assertEqual(surface.shape, (3, 4, 5))
 
     def test_returns_empty_surface_and_rejects_invalid_indices(self) -> None:
-        """Return an empty grid for no points and reject invalid index batches."""
+        """Verifica que entradas sem pontos produzem uma grade vazia e que índices inválidos são
+        rejeitados.
+        """
         surface = voxelize_surface_zyx([], volume_shape=(2, 2, 2))
         self.assertFalse(surface.any())
 

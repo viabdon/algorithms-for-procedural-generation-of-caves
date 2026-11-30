@@ -1,19 +1,4 @@
-"""Mostra no terminal o andamento da busca, etapa por etapa.
-
-O Painel é o observador que o motor (algoritmo.py) chama a cada candidato e a
-cada geração. Ele só imprime: nada do que faz muda a busca nem o resultado.
-
-    [2/4] 🧬 Busca genética: 400 candidatos, população 20
-      🧬 geração  0 |  20/400 | 🏆 melhor +0.577 (chance_inicial=0.3 sensibilidade=9) | ...
-      candidato 47/400 · geração 3 · chance_inicial=0.56 sensibilidade=13 -> +0.612
-
-A linha do candidato é reescrita no lugar (só num terminal de verdade); as
-linhas de geração ficam, para dar para ver a evolução.
-
-Cores e emojis só aparecem num terminal que aceita os dois. Fora dele (saída
-indo para arquivo, testes) ou com a variável NO_COLOR definida, o texto sai
-puro, sem códigos de cor.
-"""
+"""Mostra o progresso da busca no terminal, com etapa, avaliações e melhores candidatos."""
 from __future__ import annotations
 
 import io

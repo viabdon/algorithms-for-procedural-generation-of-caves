@@ -1,6 +1,6 @@
 """Confere as regras do Random Walk com pontos sorteados (cavegen/tools/random_walk_points).
 
-    uv run python -m unittest tests/test_random_walk_points.py -v
+    uv run --locked --extra test poe test-um tests/test_random_walk_points.py
 """
 import tempfile
 import unittest
