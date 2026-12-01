@@ -1,12 +1,10 @@
 # CaveGen TCC — Algoritmos de Geração Procedural de Cavernas 3D
 
-> **Estado em 27/11/2026.** As GANs de ocupação e SDF foram treinadas e
-> avaliadas em Colab no fold cárstico, com uma semente de treino por
-> variante. O benchmark estrutural usa o CA básico de 26 vizinhos.
-> Felipe registrou uma proposta de linha central por Random Walk para
-> investigar o fechamento de recortes em bifurcações. [Linha do tempo](docs/relatorios/linha-do-tempo-do-tcc.md) ·
-> [Guia do piloto](docs/relatorios/guia-intuitivo-gan-piloto.md) ·
-> [Roadmap](docs/roadmap.md)
+> **Benchmark de encerramento, 30/11/2026.** A avaliação reuniu 1.283 saídas
+> dos clássicos, das GANs e dos controles. Foram verificados seis treinos
+> na T4, três por representação. [Resultados e reprodução](docs/relatorios/benchmark-final.md) ·
+> [Tabelas para o artigo](docs/relatorios/benchmark-final-tabelas.md) ·
+> [Linha do tempo](docs/relatorios/linha-do-tempo-do-tcc.md)
 
 Repositório do Trabalho de Conclusão de Curso **"Algoritmos de Geração Procedural de Cavernas: Uma Comparação Holística"**.
 
@@ -608,13 +606,7 @@ ajuda. APIs Python e scripts de plotagem não compartilham essas mesmas flags.
    experimentais compatíveis. Repetir a seed reproduz a geometria sob a mesma
    implementação/versões; IDs, timestamps, tempos e RSS podem variar.
 
-O baseline `64³` atual permite reproduzir o pipeline de desenvolvimento.
-Sementes finais, repetições de desempenho, orçamento de ajuste e inventário
-completo de hardware ainda precisam ser fechados antes da coleta científica
-final. O monitor atual registra tempo e RSS amostrado; CPU/GPU/VRAM ainda
-exigem padronização adicional. A suíte tem uma falha F32 conhecida no Windows
-por `memmap` aberto durante a limpeza do teste, detalhada em
-[métricas estruturais](docs/metricas-estruturais.md#memória-e-verificação).
+O baseline de desenvolvimento usa 64³. O benchmark de encerramento tem protocolo, sementes, orçamento de ajuste, repetições e plataformas documentados. [Comandos da coleta final](docs/relatorios/benchmark-final.md#reprodução)
 
 Datasets reais não são necessários para gerar/avaliar os baselines sintéticos.
 Para reproduzir diagnósticos de superfície, fornecer os arquivos externos e
@@ -624,15 +616,7 @@ ser transferidos separadamente quando necessários à reprodução.
 
 ## Roadmap resumido
 
-1. Felipe finaliza a integração dos clássicos, passa à coleta de métricas e
-   consolida a tabela comparativa com rastreabilidade por execução.
-2. Pablo repete o piloto da GAN com as sementes de treino 29 e 43 e
-   prepara a avaliação de memorização, diversidade e generalização.
-   PCGRL e PCGARL têm etapas próprias no [plano neural](docs/plano-redes-neurais.md).
-3. A dupla acorda métricas, seeds, orçamento, hardware e esquema comum antes
-   da coleta final, separando custo de treino, ajuste e geração.
-4. Parsing adicional e ajuste evolutivo seguem o
-   [roadmap](docs/roadmap.md), conforme disponibilidade e prioridades.
+A coleta comparativa está concluída. PCGRL, PCGARL e o ajuste genético do Random Walk ficaram como extensões. [Roadmap](docs/roadmap.md) · [Plano neural](docs/plano-redes-neurais.md)
 
 ## Observação sobre benchmarks
 

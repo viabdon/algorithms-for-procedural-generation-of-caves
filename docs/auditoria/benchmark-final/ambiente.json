@@ -1,0 +1,16 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 12,
+  "physical_cpus": 6,
+  "ram_bytes": 25657737216,
+  "python": "3.14.7",
+  "numpy": "2.5.0",
+  "scipy": "1.18.0",
+  "psutil": "7.2.2",
+  "commit": "333e22e0bf941120a5f5c5b22614df43365d526e",
+  "protocol_sha256": "c824d4925bafe663f2d861a280af292b08fb48db7ddea9e2370a12b51256e85e",
+  "config_sha256": "9b0b44b9aa967038e0fe799df0185f317af5f9e33bcbe0f51cd5bbce86cc7afb",
+  "runner_sha256": "724c5a4ee8ef7c2b6e2ff318fe474962ffc03ec702b9877de22903aa2a25e433",
+  "splits_id": "ce425f62ff3f72536975da26ae4425549c94852174c2528a6b11bd4f8860b75b"
+}

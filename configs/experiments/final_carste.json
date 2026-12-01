@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fold": "holdout_carste",
+  "splits": "docs/auditoria/gan/holdout_carste/splits.json",
+  "splits_id": "ce425f62ff3f72536975da26ae4425549c94852174c2528a6b11bd4f8860b75b",
+  "reference_root": "data/processed",
+  "shape_zyx": [64, 64, 64],
+  "voxel_size_m": 0.16,
+  "free_seeds": [0, 63],
+  "conditioned_seeds": [0, 1, 2, 3, 4],
+  "repeat_seed": 0,
+  "extra_measurements": 2,
+  "train_seeds_gan": [17, 29, 43],
+  "archived_bundle": "data/processed/gan_colab_holdout_carste.zip",
+  "archived_bundle_sha256": "0f26da74dff7735961aa4e0327dd47e2a78b0df366ea7db546a336cb0b8e2b43",
+  "archived_code_sha256": "e89f4c2ade22a8cb833bfd8b18eaa06081236b8b440dd0d1aa0dba56ecf88a08",
+  "ca26": {"initial_open_probability": 0.45, "iterations": 5, "threshold_open_neighbors": 13, "keep_border_solid": true},
+  "rw_scene": {"caverna": "knotlow_cavern", "raio_voxels": 1.5},
+  "search": {"seed": 1729, "budget": 24, "population": 6, "max_steps": 8, "train_per_cave": 2, "train_seeds": [101, 102], "finalists": 3, "validation_seeds": [201, 202]},
+  "game": {"min_component_size": 64, "min_radius_voxels": 2, "good_yield": 0.8, "acceptable_yield": 0.5, "good_seconds": 1, "acceptable_seconds": 5, "good_unique": 0.95, "acceptable_unique": 0.8},
+  "karst": {"good_copy_score_ratio": 1, "acceptable_copy_score_ratio": 2, "acceptable_failure_rate": 0.1}
+}

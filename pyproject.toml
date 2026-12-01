@@ -88,6 +88,10 @@ menu-dados = { cmd = "python -m cavegen.datastream", help = "Menu de preparaçã
 menu-rw-pontos = { cmd = "python -m cavegen.tools.random_walk_points.menu", help = "Menu do Random Walk com pontos sorteados" }
 menu-ca-geodos = { cmd = "python -m cavegen.tools.ca_geodes.menu", help = "Menu do CA com geodos" }
 benchmark = { cmd = "python -m cavegen.benchmark.run_generation_benchmark", help = "Gera volumes e mede métricas estruturais" }
+benchmark-final-cpu = { cmd = "python -m cavegen.benchmark.final_cpu", help = "Executa a coleta clássica do benchmark final em CPU" }
+benchmark-final-hibridos = { cmd = "python -m cavegen.benchmark.final_hybrid", help = "Executa o complemento de Random Walk, SDF e CA em CPU" }
+benchmark-final-relatorio = { cmd = "python -m cavegen.benchmark.final_report", help = "Audita as saídas e consolida os CSVs do benchmark final" }
+benchmark-final-tabelas = { cmd = "python -m cavegen.benchmark.final_tables", help = "Gera as tabelas Markdown e LaTeX para o artigo" }
 benchmark-iou = { cmd = "python -m cavegen.benchmark.run_iou_benchmark", help = "Calcula IoU de volumes alinhados" }
 resumir-benchmark = { cmd = "python -m cavegen.benchmark.summarize_results", help = "Resume um CSV legado do benchmark" }
 voxelizar = { cmd = "python -u -m cavegen.datastream.run_reference_voxelization", help = "Voxeliza uma nuvem inteira, com flood fill opcional" }

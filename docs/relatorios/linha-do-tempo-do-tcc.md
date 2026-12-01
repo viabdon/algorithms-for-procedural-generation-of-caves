@@ -139,7 +139,15 @@ A implementação de Felipe entrou em `feat/neural-models` pela PR #4. A Datastr
 
 Racine fechou **52 recortes** e o eixo refinado fechou **51** após o fluxo de reparo. A triagem para a GAN aceitou **43** e **42**, respectivamente. Ambos produziram **22 candidatos de treino**, ante os 29 já usados no piloto. O Random Walk recuperou dois recortes de Cascade e permitiu fechar a **junção 003**, mantendo a 023 vedada. Os três recortes perdidos na comparação vazaram com o eixo refinado e foram classificados como passagens ambíguas, condição que bloqueia a intervenção. [Resultados, critérios e prévias por par](comparacao-linha-central-holdout-carste.md)
 
-A dupla combinou reunir a frente neural e as contribuições de Felipe na `main` antes do benchmark comparativo final. A execução conjunta permanece pendente. As medições do piloto da GAN e do catálogo de recortes servem de referência para essa etapa. [Roadmap](../roadmap.md)
+A dupla reuniu a frente neural e as contribuições de Felipe na `main`. O piloto da GAN e o catálogo de recortes serviram de referência para a etapa final.
+
+## 30 de novembro · benchmark de encerramento do TCC
+
+O benchmark encerra o trabalho experimental que coube no prazo do TCC. Foram consolidadas **1.283 saídas**, com 771 dos clássicos em CPU, 384 das duas GANs em Colab T4 e 128 dos controles de cópia e grade sólida. Os seis treinos cobriram as sementes 17, 29 e 43 e as 36 repetições reproduziram os hashes originais. [Protocolo](benchmark-final-protocolo.md) · [Dados e reprodução](../auditoria/benchmark-final/README.md)
+
+Para jogos, o Random Walk de pontos entregou 64/64 moldes brutos em cada raio. Após a limpeza, a GAN de ocupação entregou 192/192 moldes úteis e a SDF-GAN, 191/192. Em carste, as medianas de escore foram 1,712 para ocupação e 1,865 para SDF, com faixas sobrepostas. Os CAs ajustados marcaram como ar cerca de 98% da parede medida na saída mediana. Avaliar a precisão de reconstrução exige um alvo independente. [Relatório](benchmark-final.md) · [Tabelas](benchmark-final-tabelas.md)
+
+**PCGRL e PCGARL ficaram sem implementação experimental.** A interface do PCGRL ficou reservada. O treinamento de políticas e a validação da recompensa ficaram para trabalhos futuros, junto do ajuste genético do Random Walk e da avaliação da edição humana.
 
 ## Como os artigos entraram nas decisões
 

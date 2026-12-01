@@ -43,6 +43,7 @@ __pycache__/
 /results/figures/*
 # Execuções da GAN. Os registros compactos ficam em docs/auditoria/gan.
 /results/gans/
+/results/benchmark_final/
 /results/meshes/*
 /results/optimization/*
 /results/profiling/*

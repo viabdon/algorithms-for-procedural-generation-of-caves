@@ -13,6 +13,10 @@ disponíveis nos caminhos registrados no manifesto de galerias.
 
 ## Preparar e abrir
 
+Para o benchmark final, abra [benchmark-final-t4.ipynb](benchmark-final-t4.ipynb) com GPU T4 e use o ZIP congelado em `data/processed/gan_colab_holdout_carste.zip`.
+
+Na extensão Colab do VS Code, use **Upload to Colab** no menu do ZIP no Explorer. Informe o caminho remoto em `BUNDLE_PATH` e defina `BROWSER_TRANSFERS=False`. Monte o Drive para gravar os ZIPs em uma pasta persistente indicada em `RESULTS_DIR`. [Guia de reprodução](../../docs/relatorios/benchmark-final.md#reprodução)
+
 Na raiz do projeto, empacote os 52 recortes auditados:
 
 ```bash

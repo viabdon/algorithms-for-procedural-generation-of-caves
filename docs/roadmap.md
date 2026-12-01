@@ -1,12 +1,6 @@
 # Roadmap do TCC
 
-**Atualizado em 28/11/2026.** O piloto da GAN a 16 cm usa o fold
-`holdout_carste`, com 29 recortes de treino, oito de validação e 15 de
-teste. Ocupação e SDF concluíram a rodada da semente 17 em Colab. O
-próximo marco é repetir com as sementes de treino 29 e 43 e avaliar
-quase cópias e cobertura de formas. A avaliação de Indian Tunnel fica
-separada. [Linha do tempo](relatorios/linha-do-tempo-do-tcc.md) ·
-[Plano de avaliação](relatorios/guia-intuitivo-gan-piloto.md#plano-de-avaliação)
+**Atualizado em 30/11/2026.** O benchmark de encerramento comparou os clássicos em CPU e as duas GANs em Colab T4. A auditoria verificou seis treinos no fold cárstico. A generalização em novas cavernas e a transferência para Indian Tunnel ficaram como extensões. [Benchmark final](relatorios/benchmark-final.md) · [Linha do tempo](relatorios/linha-do-tempo-do-tcc.md)
 
 A decisão de retorno ao pipeline de volumes gerados permanece vigente: não há
 interior real validado do Elaphes, logo SDF real e IoU volumétrica contra o
@@ -84,9 +78,8 @@ registram os limites e os experimentos preservados.
   recorte e as falhas remanescentes. [Histórico](auditoria/gan/historico-voxelizacao.md)
 - [x] Executar o preflight de `holdout_carste` e registrar os checkpoints
   das duas variantes, escolhidos em Markov Spodmol. [Auditoria da semente 17](auditoria/gan/holdout_carste/piloto-semente-17.json)
-- [ ] Repetir ocupação e SDF com sementes 29 e 43 e executar os
-  diagnósticos de quase cópias, diversidade e cobertura. Reservar novas
-  cavernas para avaliar generalização.
+- [x] Repetir ocupação e SDF com sementes 29 e 43 e medir diversidade, cópias exatas e distância ao treino. [Resultados](relatorios/benchmark-final.md)
+- [ ] Avaliar a cobertura de formas e a generalização em novas cavernas.
 - [ ] Definir estado, ações, transições, recompensa, término e orçamento do
   PCGRL; validar ambiente pequeno e política aleatória antes do treinamento.
 - [x] Auditar os dados atuais de GAN e definir folds por caverna, registrando
@@ -98,8 +91,7 @@ registram os limites e os experimentos preservados.
   primeiro passo completo no ambiente usado pelo piloto.
 - [ ] Confirmar o significado de PCGARL e definir gerador, adversário, objetivo,
   avaliação de alcançabilidade e custo antes de implementá-lo.
-- [ ] Comparar os clássicos e as GANs sob o contrato comum, explicitando
-  condições, procedência das guias, sementes e hardware.
+- [x] Comparar os clássicos e as GANs sob o protocolo final, com registro das guias, sementes e plataformas. [Tabelas comparativas](relatorios/benchmark-final-tabelas.md)
 - [ ] Acordar com Felipe como registrar seeds de treino/geração, dataset,
   checkpoint, backend e métricas, sem preencher metadados desconhecidos com zero.
 

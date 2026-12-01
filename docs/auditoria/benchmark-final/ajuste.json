@@ -1,0 +1,607 @@
+{
+  "train": [
+    "reference_sections/archamps/PostEtroiture/holdout_indian_tunnel/piloto_2mm_6_trechos_revisao_tampas/ramo_001_002/64x64x64/interior.npz",
+    "reference_sections/archamps/PostEtroiture/holdout_indian_tunnel/piloto_2mm_6_trechos_revisao_tampas/ramo_001_003/64x64x64/interior.npz",
+    "reference_sections/cascadedemotiers/MainGallery/holdout_indian_tunnel/contornos_16cm/ramo_016_002/64x64x64/interior.npz",
+    "reference_sections/cascadedemotiers/MainGallery/holdout_indian_tunnel/contornos_16cm/ramo_027_002/64x64x64/interior.npz"
+  ],
+  "validation": [
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_011_003/64x64x64/interior.npz",
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_011_004/64x64x64/interior.npz",
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_011_005/64x64x64/interior.npz",
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_003/64x64x64/interior.npz",
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_004/64x64x64/interior.npz",
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_005/64x64x64/interior.npz",
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_010/64x64x64/interior.npz",
+    "reference_sections/markovspodmol/MainGallery/holdout_indian_tunnel/las5cm_16cm_rev/ramo_017_014/64x64x64/interior.npz"
+  ],
+  "prepare_s": 0.5664606000063941,
+  "strategies": {
+    "ga": {
+      "fit_s": 7.751834299997427,
+      "validation_s": 1.614274799998384,
+      "cached": 8,
+      "requests": [
+        {
+          "order": 0,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.66,
+            "sensibilidade": 1
+          },
+          "score": -28.411522995309518,
+          "steps": 1
+        },
+        {
+          "order": 1,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 4
+          },
+          "score": -17.76253886224061,
+          "steps": 1
+        },
+        {
+          "order": 2,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.62,
+            "sensibilidade": 6
+          },
+          "score": -26.692307812900207,
+          "steps": 1
+        },
+        {
+          "order": 3,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.24,
+            "sensibilidade": 12
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 4,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.52,
+            "sensibilidade": 17
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 5,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.48,
+            "sensibilidade": 20
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 6,
+          "generation": 1,
+          "genes": {
+            "chance_inicial": 0.62,
+            "sensibilidade": 6
+          },
+          "score": -26.692307812900207,
+          "steps": 1
+        },
+        {
+          "order": 7,
+          "generation": 1,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 6
+          },
+          "score": -9.276801185599595,
+          "steps": 2
+        },
+        {
+          "order": 8,
+          "generation": 1,
+          "genes": {
+            "chance_inicial": 0.62,
+            "sensibilidade": 4
+          },
+          "score": -28.05846099754465,
+          "steps": 1
+        },
+        {
+          "order": 9,
+          "generation": 1,
+          "genes": {
+            "chance_inicial": 0.36,
+            "sensibilidade": 4
+          },
+          "score": -10.997241383446696,
+          "steps": 1
+        },
+        {
+          "order": 10,
+          "generation": 2,
+          "genes": {
+            "chance_inicial": 0.36,
+            "sensibilidade": 4
+          },
+          "score": -10.997241383446696,
+          "steps": 1
+        },
+        {
+          "order": 11,
+          "generation": 2,
+          "genes": {
+            "chance_inicial": 0.36,
+            "sensibilidade": 6
+          },
+          "score": -2.423912431897067,
+          "steps": 3
+        },
+        {
+          "order": 12,
+          "generation": 2,
+          "genes": {
+            "chance_inicial": 0.36,
+            "sensibilidade": 4
+          },
+          "score": -10.997241383446696,
+          "steps": 1
+        },
+        {
+          "order": 13,
+          "generation": 2,
+          "genes": {
+            "chance_inicial": 0.4,
+            "sensibilidade": 6
+          },
+          "score": -6.440844459545239,
+          "steps": 3
+        },
+        {
+          "order": 14,
+          "generation": 3,
+          "genes": {
+            "chance_inicial": 0.34,
+            "sensibilidade": 8
+          },
+          "score": 0.795583293083922,
+          "steps": 4
+        },
+        {
+          "order": 15,
+          "generation": 3,
+          "genes": {
+            "chance_inicial": 0.4,
+            "sensibilidade": 4
+          },
+          "score": -15.577701556588348,
+          "steps": 1
+        },
+        {
+          "order": 16,
+          "generation": 3,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 6
+          },
+          "score": -9.276801185599595,
+          "steps": 2
+        },
+        {
+          "order": 17,
+          "generation": 3,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 6
+          },
+          "score": -9.276801185599595,
+          "steps": 2
+        },
+        {
+          "order": 18,
+          "generation": 4,
+          "genes": {
+            "chance_inicial": 0.36,
+            "sensibilidade": 6
+          },
+          "score": -2.423912431897067,
+          "steps": 3
+        },
+        {
+          "order": 19,
+          "generation": 4,
+          "genes": {
+            "chance_inicial": 0.3,
+            "sensibilidade": 8
+          },
+          "score": 0.9440174124018235,
+          "steps": 4
+        },
+        {
+          "order": 20,
+          "generation": 4,
+          "genes": {
+            "chance_inicial": 0.34,
+            "sensibilidade": 8
+          },
+          "score": 0.795583293083922,
+          "steps": 4
+        },
+        {
+          "order": 21,
+          "generation": 4,
+          "genes": {
+            "chance_inicial": 0.34,
+            "sensibilidade": 7
+          },
+          "score": 0.23475203612175702,
+          "steps": 3
+        },
+        {
+          "order": 22,
+          "generation": 5,
+          "genes": {
+            "chance_inicial": 0.3,
+            "sensibilidade": 8
+          },
+          "score": 0.9440174124018235,
+          "steps": 4
+        },
+        {
+          "order": 23,
+          "generation": 5,
+          "genes": {
+            "chance_inicial": 0.3,
+            "sensibilidade": 9
+          },
+          "score": 0.9836756549874581,
+          "steps": 6
+        }
+      ],
+      "finalists": [
+        {
+          "order": 23,
+          "generation": 5,
+          "genes": {
+            "chance_inicial": 0.3,
+            "sensibilidade": 9
+          },
+          "score": 0.9836756549874581,
+          "steps": 6,
+          "validation": 0.9862099356729831
+        },
+        {
+          "order": 19,
+          "generation": 4,
+          "genes": {
+            "chance_inicial": 0.3,
+            "sensibilidade": 8
+          },
+          "score": 0.9440174124018235,
+          "steps": 4,
+          "validation": 0.9599110837805523
+        },
+        {
+          "order": 14,
+          "generation": 3,
+          "genes": {
+            "chance_inicial": 0.34,
+            "sensibilidade": 8
+          },
+          "score": 0.795583293083922,
+          "steps": 4,
+          "validation": 0.8504920662197812
+        }
+      ],
+      "winner": {
+        "order": 23,
+        "generation": 5,
+        "genes": {
+          "chance_inicial": 0.3,
+          "sensibilidade": 9
+        },
+        "score": 0.9836756549874581,
+        "steps": 6,
+        "validation": 0.9862099356729831
+      }
+    },
+    "random": {
+      "fit_s": 11.346706800017273,
+      "validation_s": 1.2995850000006612,
+      "cached": 0,
+      "requests": [
+        {
+          "order": 0,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.66,
+            "sensibilidade": 1
+          },
+          "score": -28.411522995309518,
+          "steps": 1
+        },
+        {
+          "order": 1,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 4
+          },
+          "score": -17.76253886224061,
+          "steps": 1
+        },
+        {
+          "order": 2,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.62,
+            "sensibilidade": 6
+          },
+          "score": -26.692307812900207,
+          "steps": 1
+        },
+        {
+          "order": 3,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.24,
+            "sensibilidade": 12
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 4,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.52,
+            "sensibilidade": 17
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 5,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.48,
+            "sensibilidade": 20
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 6,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.22,
+            "sensibilidade": 10
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 7,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.54,
+            "sensibilidade": 3
+          },
+          "score": -27.44555722410435,
+          "steps": 1
+        },
+        {
+          "order": 8,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.28,
+            "sensibilidade": 19
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 9,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.48,
+            "sensibilidade": 8
+          },
+          "score": -3.562713147462951,
+          "steps": 8
+        },
+        {
+          "order": 10,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.26,
+            "sensibilidade": 2
+          },
+          "score": -7.838856708903789,
+          "steps": 1
+        },
+        {
+          "order": 11,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.56,
+            "sensibilidade": 4
+          },
+          "score": -27.047015654698335,
+          "steps": 1
+        },
+        {
+          "order": 12,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 6
+          },
+          "score": -9.276801185599595,
+          "steps": 2
+        },
+        {
+          "order": 13,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.32,
+            "sensibilidade": 14
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 14,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 11
+          },
+          "score": 0.9832042822133362,
+          "steps": 8
+        },
+        {
+          "order": 15,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.38,
+            "sensibilidade": 19
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 16,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.44,
+            "sensibilidade": 3
+          },
+          "score": -23.071107264276716,
+          "steps": 1
+        },
+        {
+          "order": 17,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.8,
+            "sensibilidade": 8
+          },
+          "score": -28.348026447380832,
+          "steps": 1
+        },
+        {
+          "order": 18,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.48,
+            "sensibilidade": 7
+          },
+          "score": -10.467600271131577,
+          "steps": 8
+        },
+        {
+          "order": 19,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.44,
+            "sensibilidade": 5
+          },
+          "score": -15.963155810424539,
+          "steps": 1
+        },
+        {
+          "order": 20,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.5,
+            "sensibilidade": 14
+          },
+          "score": 0.7997908281738126,
+          "steps": 2
+        },
+        {
+          "order": 21,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.22,
+            "sensibilidade": 14
+          },
+          "score": null,
+          "steps": 1
+        },
+        {
+          "order": 22,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.68,
+            "sensibilidade": 19
+          },
+          "score": 0.5761527453122729,
+          "steps": 1
+        },
+        {
+          "order": 23,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.62,
+            "sensibilidade": 5
+          },
+          "score": -27.59194092867581,
+          "steps": 1
+        }
+      ],
+      "finalists": [
+        {
+          "order": 14,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.42,
+            "sensibilidade": 11
+          },
+          "score": 0.9832042822133362,
+          "steps": 8,
+          "validation": 0.9851796707707041
+        },
+        {
+          "order": 20,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.5,
+            "sensibilidade": 14
+          },
+          "score": 0.7997908281738126,
+          "steps": 2,
+          "validation": 0.8339261711583384
+        },
+        {
+          "order": 22,
+          "generation": 0,
+          "genes": {
+            "chance_inicial": 0.68,
+            "sensibilidade": 19
+          },
+          "score": 0.5761527453122729,
+          "steps": 1,
+          "validation": 0.6519198352831543
+        }
+      ],
+      "winner": {
+        "order": 14,
+        "generation": 0,
+        "genes": {
+          "chance_inicial": 0.42,
+          "sensibilidade": 11
+        },
+        "score": 0.9832042822133362,
+        "steps": 8,
+        "validation": 0.9851796707707041
+      }
+    }
+  }
+}

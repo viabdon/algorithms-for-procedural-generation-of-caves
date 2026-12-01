@@ -1,0 +1,143 @@
+{
+  "verified": [
+    {
+      "variant": "occupancy",
+      "train_seed": 17,
+      "experiment": "d659cba3ff5118d0f53d33fb488f3e19fc770f368c80e238c6c6503b6f53bfdc",
+      "environment": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "git_commit": null,
+        "git_dirty": null
+      },
+      "checkpoint": "a00d44c28d837dc10751afed661939777d6272ace5af6f387c1fbf7127adc370",
+      "evaluation_sha256": "62de84342e61cb8b4a455765059ba48167b30683e4e23578cd2a5de9b0f6bfcf",
+      "best_step": 4500,
+      "validation_score": 0.3146971864411587,
+      "train_s": 482.18269477499996,
+      "peak_cuda_bytes": 242672640
+    },
+    {
+      "variant": "occupancy",
+      "train_seed": 29,
+      "experiment": "4f991c2ca388093248d4e91cb67d7052c6cca19d2b2b45667fd4c72baacc9a0f",
+      "environment": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "git_commit": null,
+        "git_dirty": null
+      },
+      "checkpoint": "1fe514e6cc9389e4ed996fa5467cd108f0ecfb8a05ae330fb80d416c06d3a7bd",
+      "evaluation_sha256": "015b2c891b94503b0cee914476acc335929bfd0d1297dc61d928c35c45638e97",
+      "best_step": 2750,
+      "validation_score": 0.502166540595786,
+      "train_s": 472.39304146099994,
+      "peak_cuda_bytes": 242672640
+    },
+    {
+      "variant": "occupancy",
+      "train_seed": 43,
+      "experiment": "a08ae5897cb3a1c5f980cc74ed73f16766f9cba30a9ac26ae368df5be79f6509",
+      "environment": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "git_commit": null,
+        "git_dirty": null
+      },
+      "checkpoint": "d3d6f105cfdb7827f56fc5fdd97f1fe1d7913bc0a23fdbadb41593df19e2c57a",
+      "evaluation_sha256": "d98d7b7ab19d5cbe980aefacc99877510dddb67383916b04967a0fa7888544cd",
+      "best_step": 4250,
+      "validation_score": 0.3152774743722103,
+      "train_s": 468.74235789700015,
+      "peak_cuda_bytes": 242672640
+    },
+    {
+      "variant": "sdf",
+      "train_seed": 17,
+      "experiment": "a211b33850b2803963d3f056df83396cd83b58790fdf60e60b1b1169fbf33baf",
+      "environment": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "git_commit": null,
+        "git_dirty": null
+      },
+      "checkpoint": "fcceaf16847235bf068c712a882afeb2323dc562366450856a7450fdb3ce1158",
+      "evaluation_sha256": "55be5de101b034cb7399485e4d035a4a5a8d4e4321d43ce5be820de415070e9f",
+      "best_step": 2250,
+      "validation_score": 0.7429948236634877,
+      "train_s": 486.0900064339994,
+      "peak_cuda_bytes": 242672640
+    },
+    {
+      "variant": "sdf",
+      "train_seed": 29,
+      "experiment": "ccaf855111781bc746f09031a9ed4619e2105b2eae4a5692e3dc7de24a300b83",
+      "environment": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "git_commit": null,
+        "git_dirty": null
+      },
+      "checkpoint": "bc9ace886e20af5b41697ba99f742cace9c52bac4a63d7526c5cafa8cec29d42",
+      "evaluation_sha256": "924cfbe92cca997c95c09b97fd106c8772673c1ee8c3a4996c0c6e4983c65179",
+      "best_step": 3250,
+      "validation_score": 0.4258159229485664,
+      "train_s": 471.33194936199993,
+      "peak_cuda_bytes": 242672640
+    },
+    {
+      "variant": "sdf",
+      "train_seed": 43,
+      "experiment": "07dab127548050dfa387a1b2e0b6dac5ea095cdee1132a85df369b770ef32381",
+      "environment": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "git_commit": null,
+        "git_dirty": null
+      },
+      "checkpoint": "72959da60a2448338c2e7c8d39d15d940469091c50efe176fa782ae591a6d9fc",
+      "evaluation_sha256": "43a9b6a53d5d3fb2070a67f0a8cce8a12a5617ddb087ae97a76b2461dff0fb0a",
+      "best_step": 4250,
+      "validation_score": 0.7516452269386548,
+      "train_s": 476.8407317399997,
+      "peak_cuda_bytes": 242672640
+    }
+  ],
+  "missing": []
+}
