@@ -1,0 +1,5 @@
+method,generator_source_lines,direct_dependencies,packages,source_lines_by_file
+sdf_ga,98,2,"numpy, scipy",benchmark/final_cpu.py:8; generators/cellular_automata/seeds.py:4; generators/cellular_automata/generator.py:41; tools/flood_fill/__init__.py:4; tools/flood_fill/inundacao.py:10; tools/sdf/sdf.py:17; sdf/manipulacao.py:14
+rw_linha_central,388,2,"numpy, scipy",generators/random_walk/recorte.py:103; generators/random_walk/cena.py:7; generators/random_walk/caminhada.py:50; generators/random_walk/voxelizacao.py:20; datastream/centreline.py:37; datastream/centreline_walk.py:171
+gan_occupancy,76,2,"numpy, torch",generators/gan_3d.py:19; training/gan_models.py:51; training/gan_data.py:6
+gan_sdf,76,2,"numpy, torch",generators/gan_3d.py:19; training/gan_models.py:51; training/gan_data.py:6

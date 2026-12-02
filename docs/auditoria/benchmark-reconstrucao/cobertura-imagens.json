@@ -1,0 +1,13 @@
+{
+  "total": 534,
+  "status": {
+    "png": 278,
+    "mascara_ausente": 256
+  },
+  "arquivos_t4_ausentes": [
+    "tcc-occupancy-29.zip",
+    "tcc-occupancy-43.zip",
+    "tcc-sdf-29.zip",
+    "tcc-sdf-43.zip"
+  ]
+}

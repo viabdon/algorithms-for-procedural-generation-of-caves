@@ -1,0 +1,844 @@
+[
+  {
+    "crop": "experiments/madeleine_rupt_16cm/madeleine/las2mm_16cm/data/processed/reference_sections/madeleine/Filleul/teste_externo/las2mm_16cm/ramo_001_002/64x64x64/interior.npz",
+    "graph_files": {
+      "GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt": "c0f8ccac7a77417295a926bc68d790b590cd1edcf335b0448fef74e03498fb52",
+      "GrotteDeLaMadeleine_Filleul_links_from_LBC.txt": "ab25226ecd27628e3874c38876ebb13edc07145f53e4d1aef1de8db62af71381"
+    },
+    "origin_xyz": [
+      -4.356952100000004,
+      4.593191100000002,
+      -2.403088598061215
+    ],
+    "waypoints_xyz": [
+      [
+        -1.1606925577756968,
+        5.396066065170899,
+        -0.3644014970134606
+      ],
+      [
+        -0.9967986091815746,
+        6.31599544368367,
+        -1.0036049917007877
+      ],
+      [
+        -0.7615371454024339,
+        7.430929147784012,
+        -1.0896593707469884
+      ],
+      [
+        -1.06619331634922,
+        8.540850229996293,
+        -1.0342588334825886
+      ],
+      [
+        -1.6173100387071442,
+        9.554061092988546,
+        -1.0500392015131248
+      ],
+      [
+        -2.2670580463689802,
+        10.522685486239979,
+        -1.0512360024302938
+      ],
+      [
+        -2.746556304654595,
+        11.568705107771503,
+        -0.9709799624922691
+      ],
+      [
+        -2.909780065385249,
+        12.141314316657741,
+        -0.4071060812708538
+      ]
+    ],
+    "guide_m": 8.247712177902182,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.5677121779021816
+  },
+  {
+    "crop": "experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/data/processed/reference_sections/madeleine/Filleul/teste_externo/las5cm_16cm/ramo_001_006/64x64x64/interior.npz",
+    "graph_files": {
+      "GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt": "c0f8ccac7a77417295a926bc68d790b590cd1edcf335b0448fef74e03498fb52",
+      "GrotteDeLaMadeleine_Filleul_links_from_LBC.txt": "ab25226ecd27628e3874c38876ebb13edc07145f53e4d1aef1de8db62af71381"
+    },
+    "origin_xyz": [
+      -16.712115700000002,
+      30.39883022565583,
+      -1.0888861046229945
+    ],
+    "waypoints_xyz": [
+      [
+        -10.068093895367305,
+        31.443147851391245,
+        2.2868969855940406
+      ],
+      [
+        -9.914681842847026,
+        31.674074809650936,
+        1.1608022474152497
+      ],
+      [
+        -10.285197482140775,
+        32.33864181331706,
+        0.7869630757044093
+      ],
+      [
+        -11.183060559048595,
+        33.040629376355874,
+        0.8626154356327687
+      ],
+      [
+        -12.144651691764606,
+        33.60969279973267,
+        1.123893276657353
+      ],
+      [
+        -12.8139600584741,
+        34.3389754067863,
+        1.6848868916622457
+      ],
+      [
+        -13.290857393174756,
+        35.3740726718713,
+        1.8869424318220382
+      ],
+      [
+        -13.851551172086538,
+        36.31695282725927,
+        2.232418930624121
+      ],
+      [
+        -14.362373226836006,
+        37.106479052354715,
+        2.839151560750821
+      ]
+    ],
+    "guide_m": 9.277764824830662,
+    "guide_statuses": [
+      "longe_do_grafo",
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 1.5977648248306655
+  },
+  {
+    "crop": "experiments/madeleine_rupt_16cm/madeleine/las2mm_16cm/data/processed/reference_sections/madeleine/Filleul/teste_externo/las2mm_16cm/ramo_002_001/64x64x64/interior.npz",
+    "graph_files": {
+      "GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt": "c0f8ccac7a77417295a926bc68d790b590cd1edcf335b0448fef74e03498fb52",
+      "GrotteDeLaMadeleine_Filleul_links_from_LBC.txt": "ab25226ecd27628e3874c38876ebb13edc07145f53e4d1aef1de8db62af71381"
+    },
+    "origin_xyz": [
+      -47.2011351,
+      75.19067348658768,
+      13.719441199999999
+    ],
+    "waypoints_xyz": [
+      [
+        -44.54446000616896,
+        79.95524895393679,
+        17.842365906861744
+      ],
+      [
+        -44.02827782278304,
+        78.9287829942697,
+        17.539693969549177
+      ],
+      [
+        -43.25474076972083,
+        78.17725453332784,
+        17.330324254219757
+      ],
+      [
+        -42.6308041880773,
+        77.4363539390215,
+        16.81805740327607
+      ],
+      [
+        -42.085992849652904,
+        76.39932899667681,
+        16.716492068013697
+      ],
+      [
+        -43.012995946933394,
+        76.18310075327423,
+        16.016383184106303
+      ]
+    ],
+    "guide_m": 5.980913483893296,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 1.180913483893289
+  },
+  {
+    "crop": "experiments/madeleine_rupt_16cm/madeleine/las5cm_16cm/data/processed/reference_sections/madeleine/Filleul/teste_externo/las5cm_16cm/ramo_002_003/64x64x64/interior.npz",
+    "graph_files": {
+      "GrotteDeLaMadeleine_Filleul_nodes_from_LBC.txt": "c0f8ccac7a77417295a926bc68d790b590cd1edcf335b0448fef74e03498fb52",
+      "GrotteDeLaMadeleine_Filleul_links_from_LBC.txt": "ab25226ecd27628e3874c38876ebb13edc07145f53e4d1aef1de8db62af71381"
+    },
+    "origin_xyz": [
+      -44.3877119,
+      64.44805591786633,
+      10.9651419007583
+    ],
+    "waypoints_xyz": [
+      [
+        -41.403845857447465,
+        71.88822010778136,
+        15.011662635253856
+      ],
+      [
+        -42.26098250604592,
+        71.30745975098692,
+        15.07176418823213
+      ],
+      [
+        -41.621071045639006,
+        70.45695723664466,
+        15.43331496010482
+      ],
+      [
+        -40.92266602959405,
+        69.56206728128143,
+        15.547341123812881
+      ],
+      [
+        -40.066804487627564,
+        68.91210293878106,
+        15.329319041689486
+      ],
+      [
+        -39.28643447083446,
+        68.08578882886016,
+        15.319794315908153
+      ],
+      [
+        -38.88106769935901,
+        67.03862187051966,
+        15.207263432476628
+      ],
+      [
+        -38.1395223468983,
+        66.18595336645356,
+        15.396082670729129
+      ]
+    ],
+    "guide_m": 8.052578637354888,
+    "guide_statuses": [
+      "longe_do_grafo",
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 1.0125786373548917
+  },
+  {
+    "crop": "experiments/madeleine_rupt_16cm/rupt_du_puits/las5cm_16cm/data/processed/reference_sections/rupt_du_puits/Cascades/teste_externo/las5cm_16cm/ramo_001_001/64x64x64/interior.npz",
+    "graph_files": {
+      "RuptDuPuits_Cascades_nodes_from_LBC.txt": "08f01a9465a1a59ec50a5e298d016981b534459d1302f1360b79a9bf7a0114bf",
+      "RuptDuPuits_Cascades_links_from_LBC.txt": "31c0ff808a6fb7f4bc12f381ec906e412b67b278a9a80a5bfb90fc74bf421dd0"
+    },
+    "origin_xyz": [
+      -1.7566006632048214,
+      -14.947065695109648,
+      -3.6890999721738384
+    ],
+    "waypoints_xyz": [
+      [
+        3.757098683739045,
+        -13.880301660005127,
+        0.6406860109711475
+      ],
+      [
+        3.2008837313404497,
+        -12.929978714752584,
+        0.5989697076308559
+      ],
+      [
+        2.609040602616332,
+        -12.048471859634041,
+        0.8214632507333619
+      ],
+      [
+        2.3229003250507025,
+        -10.972742155375352,
+        0.7672758583738424
+      ],
+      [
+        1.9896885932257113,
+        -9.928080534878319,
+        0.850221254827527
+      ],
+      [
+        1.7432319197438821,
+        -8.87393515336597,
+        1.0669531867110722
+      ],
+      [
+        1.5666330960018762,
+        -7.777998070769081,
+        1.08504496403911
+      ],
+      [
+        2.306889728043352,
+        -7.577904736943843,
+        0.3133779456086707
+      ]
+    ],
+    "guide_m": 7.806856012483018,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 1.086856012483014
+  },
+  {
+    "crop": "experiments/madeleine_rupt_16cm/rupt_du_puits/las2mm_16cm/data/processed/reference_sections/rupt_du_puits/Cascades/teste_externo/las2mm_16cm/ramo_001_002/64x64x64/interior.npz",
+    "graph_files": {
+      "RuptDuPuits_Cascades_nodes_from_LBC.txt": "08f01a9465a1a59ec50a5e298d016981b534459d1302f1360b79a9bf7a0114bf",
+      "RuptDuPuits_Cascades_links_from_LBC.txt": "31c0ff808a6fb7f4bc12f381ec906e412b67b278a9a80a5bfb90fc74bf421dd0"
+    },
+    "origin_xyz": [
+      -1.4115993632048214,
+      -8.70779964304766,
+      -3.8918999721738383
+    ],
+    "waypoints_xyz": [
+      [
+        2.306889728043352,
+        -7.577904736943843,
+        0.3133779456086707
+      ],
+      [
+        1.7728737523741014,
+        -6.673968715958881,
+        0.6217797712650086
+      ],
+      [
+        1.418230028525675,
+        -5.625412206479001,
+        0.5588701322792972
+      ],
+      [
+        1.3127738294353808,
+        -4.5443381592965295,
+        0.6958324352807718
+      ],
+      [
+        1.4380280718362484,
+        -3.464216220274028,
+        0.8936031994278456
+      ],
+      [
+        1.3846649023455684,
+        -2.362831332414234,
+        0.916735346237709
+      ],
+      [
+        1.1107358374477199,
+        -1.2902319681722927,
+        0.908927387492814
+      ],
+      [
+        0.5517968472362469,
+        -1.5195564938140969,
+        0.04588146278189659
+      ]
+    ],
+    "guide_m": 7.7762016171042205,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 1.056201617104219
+  },
+  {
+    "crop": "experiments/madeleine_rupt_16cm/rupt_du_puits/las2mm_16cm/data/processed/reference_sections/rupt_du_puits/Cascades/teste_externo/las2mm_16cm/ramo_001_003/64x64x64/interior.npz",
+    "graph_files": {
+      "RuptDuPuits_Cascades_nodes_from_LBC.txt": "08f01a9465a1a59ec50a5e298d016981b534459d1302f1360b79a9bf7a0114bf",
+      "RuptDuPuits_Cascades_links_from_LBC.txt": "31c0ff808a6fb7f4bc12f381ec906e412b67b278a9a80a5bfb90fc74bf421dd0"
+    },
+    "origin_xyz": [
+      -4.194259506899434,
+      -2.337235155869334,
+      -4.6228750319576015
+    ],
+    "waypoints_xyz": [
+      [
+        0.5517968472362469,
+        -1.5195564938140969,
+        0.04588146278189659
+      ],
+      [
+        0.5376758008405529,
+        -0.3456919158851472,
+        -0.0963620964791673
+      ],
+      [
+        0.20629241490013894,
+        0.8002065848802759,
+        -0.10743570022197359
+      ],
+      [
+        -0.10824457683622936,
+        1.950114581677584,
+        -0.01915317338561834
+      ],
+      [
+        -0.4185958865579346,
+        3.0884770248185287,
+        -0.004303553243561631
+      ],
+      [
+        -0.6021586083028497,
+        4.133665899635272,
+        0.5412431411879083
+      ],
+      [
+        -1.0727005279116049,
+        5.042646320748631,
+        0.6133795171892129
+      ],
+      [
+        -1.9817873977537346,
+        4.608709816839324,
+        -0.036180481806595055
+      ]
+    ],
+    "guide_m": 8.390276092796434,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 1.3502760927964303
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_001_003/64x64x64/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      83.69626372714535,
+      29.15399800000558,
+      9.20052672972659
+    ],
+    "waypoints_xyz": [
+      [
+        84.79496377147734,
+        33.69367130519822,
+        11.933912498603263
+      ],
+      [
+        85.95448958839576,
+        33.87002558813274,
+        12.03777172874801
+      ],
+      [
+        87.08232896825045,
+        34.11986596777481,
+        12.26493775587207
+      ],
+      [
+        88.22213182689107,
+        34.18593882922293,
+        12.520065841933826
+      ],
+      [
+        89.3647940623855,
+        34.34558807562555,
+        12.726024091022914
+      ],
+      [
+        90.49932079267522,
+        34.584435780214186,
+        12.933340667955703
+      ],
+      [
+        91.04079342167825,
+        35.189366177422926,
+        13.259629697162609
+      ]
+    ],
+    "guide_m": 7.078750610344753,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.5187506103447255
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_001_004/64x64x64/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      90.00800400012668,
+      31.429999000005587,
+      10.330984999999991
+    ],
+    "waypoints_xyz": [
+      [
+        91.04079342167825,
+        35.189366177422926,
+        13.259629697162609
+      ],
+      [
+        92.1805564205039,
+        35.42313203114071,
+        13.464919522473105
+      ],
+      [
+        93.25661696312673,
+        35.82617701996825,
+        13.703867135220364
+      ],
+      [
+        94.27141088362437,
+        36.39107214114359,
+        13.92852468874087
+      ],
+      [
+        95.36929835364202,
+        36.81033701674978,
+        14.05956241969015
+      ],
+      [
+        96.46253963335906,
+        37.21416775410105,
+        14.2509780332712
+      ],
+      [
+        97.27797661954537,
+        36.85722775524482,
+        14.400749729539143
+      ]
+    ],
+    "guide_m": 7.104453382566339,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.5444533825663669
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_001_005/64x64x64/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      95.69501600012666,
+      33.0263329729502,
+      11.516763060282287
+    ],
+    "waypoints_xyz": [
+      [
+        97.27797661954537,
+        36.85722775524482,
+        14.400749729539143
+      ],
+      [
+        98.33517793092345,
+        37.14588941429301,
+        14.59617767978539
+      ],
+      [
+        99.39296031501394,
+        37.4428320662281,
+        14.774698579464173
+      ],
+      [
+        100.43145265174132,
+        37.7963338076721,
+        14.954755827084714
+      ],
+      [
+        101.44064567428926,
+        38.25920235541488,
+        15.016988796591193
+      ],
+      [
+        102.47876653600696,
+        38.6266989482016,
+        15.176941167833522
+      ],
+      [
+        103.36765681020916,
+        39.05485200393014,
+        15.432091601773891
+      ]
+    ],
+    "guide_m": 6.684006211990999,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.12400621199101869
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_001_006/64x66x64/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      101.93046771788958,
+      34.598538014889314,
+      12.072990000000054
+    ],
+    "waypoints_xyz": [
+      [
+        103.36765681020916,
+        39.05485200393014,
+        15.432091601773891
+      ],
+      [
+        104.38315580883184,
+        39.43604574885611,
+        15.641969810222523
+      ],
+      [
+        105.39595937978531,
+        39.817235351621164,
+        15.865336740052289
+      ],
+      [
+        106.39260892395554,
+        40.2299261727496,
+        16.10232475471332
+      ],
+      [
+        107.3451708389611,
+        40.757654272105505,
+        16.283189923379215
+      ],
+      [
+        108.27538162141744,
+        41.312638662475024,
+        16.499892977440307
+      ],
+      [
+        109.14173894980922,
+        41.892543664434925,
+        16.668717171072785
+      ]
+    ],
+    "guide_m": 6.6336720153775754,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.07367201537758526
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_002_004/64x64x64/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      46.10566135405932,
+      20.284998000005587,
+      -0.6848584682119718
+    ],
+    "waypoints_xyz": [
+      [
+        53.25236750114709,
+        26.188051394652575,
+        4.168969971925094
+      ],
+      [
+        52.19017143618303,
+        25.948448893960254,
+        3.8219728741424435
+      ],
+      [
+        51.13207767403195,
+        25.72463281954259,
+        3.4532363755159947
+      ],
+      [
+        50.06433551692564,
+        25.534478236685104,
+        3.0932354754720026
+      ],
+      [
+        49.01263797520355,
+        25.335965890614744,
+        2.6967248935835526
+      ],
+      [
+        47.946807462647605,
+        25.151956504496145,
+        2.3299313923169414
+      ],
+      [
+        47.148085549939424,
+        25.311946250498295,
+        2.1658076604834378
+      ]
+    ],
+    "guide_m": 6.860963841946523,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.30096384194651893
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_002_007/64x68x66/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      26.336007000126635,
+      16.458616284809114,
+      -3.3798344714703688
+    ],
+    "waypoints_xyz": [
+      [
+        34.83911500452086,
+        22.734411264536902,
+        -0.7240598333627304
+      ],
+      [
+        33.71195987434836,
+        22.374655710568195,
+        -0.5910329201507472
+      ],
+      [
+        32.64370541068842,
+        21.8362562024448,
+        -0.5994124110912767
+      ],
+      [
+        31.601575954516182,
+        21.259302145675317,
+        -0.7022638188080113
+      ],
+      [
+        30.546154630135277,
+        20.70438446688407,
+        -0.8131655985161393
+      ],
+      [
+        29.530089083430617,
+        20.075290811188236,
+        -0.9032881690793705
+      ],
+      [
+        29.222148983273655,
+        19.65122947539203,
+        -1.5454303791083248
+      ]
+    ],
+    "guide_m": 7.19524093004288,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.6352409300428649
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_004_003/64x64x64/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      -4.129700430859442,
+      -3.329999999994413,
+      -4.4287452566811165
+    ],
+    "waypoints_xyz": [
+      [
+        3.1358083519153297,
+        0.32358617964200675,
+        0.268422217221314
+      ],
+      [
+        1.9566721974204249,
+        0.4238659403799492,
+        0.2966165626896913
+      ],
+      [
+        0.7755226674066871,
+        0.3353807118237224,
+        0.18500332020457314
+      ],
+      [
+        -0.4025492739614912,
+        0.19254220662304555,
+        0.07746125200531277
+      ],
+      [
+        -1.5877426644535442,
+        0.1859203209385473,
+        0.11433182905258893
+      ],
+      [
+        -2.777304199807759,
+        0.12544424502829019,
+        0.10089793732160893
+      ],
+      [
+        -3.4290002728812397,
+        -0.28967798920348287,
+        -0.23899759324206116
+      ]
+    ],
+    "guide_m": 7.154769034056848,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.4347690340568441
+  },
+  {
+    "crop": "experiments/vallorbe_16cm/vallorbe/las5cm_16cm/data/processed/reference_sections/vallorbe/GalerieSemiActive/teste_externo/las5cm_16cm/ramo_004_004/64x64x64/interior.npz",
+    "graph_files": {
+      "Vallorbe_GalerieSemiActive_nodes_from_LBC.txt": "6eb7b232a2a9cd9d5744e78afe9024a9f0ca3d7db9c10f0b119ebfc77e45bdd2",
+      "Vallorbe_GalerieSemiActive_links_from_LBC.txt": "2d6a80fca3ea309b7894ffb8a8fa48fb97395a647c0b96449f70b1efa8d30022"
+    },
+    "origin_xyz": [
+      -10.95299399987335,
+      -4.350571223153613,
+      -4.122017999999976
+    ],
+    "waypoints_xyz": [
+      [
+        -3.4290002728812397,
+        -0.28967798920348287,
+        -0.23899759324206116
+      ],
+      [
+        -4.591185175401548,
+        -0.2816471035561095,
+        -0.25655534297577803
+      ],
+      [
+        -5.744681104813998,
+        -0.39733349215259006,
+        -0.25668574817094636
+      ],
+      [
+        -6.883582745771531,
+        -0.6053554215524608,
+        -0.3445936476803878
+      ],
+      [
+        -8.016533970631317,
+        -0.8080952542624374,
+        -0.47127420381558405
+      ],
+      [
+        -9.161166177132067,
+        -0.9857153715057233,
+        -0.4792487832190509
+      ],
+      [
+        -9.99146583257243,
+        -1.055716082919389,
+        -0.19956529436888104
+      ]
+    ],
+    "guide_m": 6.987305106486725,
+    "guide_statuses": [
+      "fim_da_rota"
+    ],
+    "endpoint_gap_m": 0.26730510648672573
+  }
+]

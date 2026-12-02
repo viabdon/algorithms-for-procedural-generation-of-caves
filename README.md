@@ -2,6 +2,7 @@
 
 > **Frente científica.** Avaliação do CA guiado por SDF com ajuste genético,
 > do Random Walk guiado pela linha central e das duas GANs no fold cárstico.
+> [Resultados e revisão para o artigo](docs/relatorios/revisao-experimento-final.md) ·
 > [Protocolo e reprodução](docs/relatorios/benchmark-reconstrucao-protocolo.md) ·
 > [Coleta histórica de 30/11](docs/relatorios/benchmark-final.md)
 >
