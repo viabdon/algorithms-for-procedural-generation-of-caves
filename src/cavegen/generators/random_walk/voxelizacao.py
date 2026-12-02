@@ -70,6 +70,17 @@ def escavar_trecho(vazio: np.ndarray, a: np.ndarray, b: np.ndarray, raio: float)
     janela = tuple(slice(i, f) for i, f in zip(baixo, alto))
     vazio[janela] |= dentro
 
+
+def escavar_caminhos(indices: np.ndarray, inicios: np.ndarray,
+                     shape_zyx: tuple[int, int, int], raio: float) -> np.ndarray:
+    """Escava cápsulas em uma grade já registrada, sem transladar ou redimensionar."""
+    vazio = np.zeros(shape_zyx, dtype=bool)
+    for inicio, fim in pairwise(inicios):
+        for a, b in pairwise(indices[inicio:fim]):
+            escavar_trecho(vazio, a, b, raio)
+    return vazio
+
+
 def voxelizar(pontos: np.ndarray, inicios: np.ndarray, raio_unity: float, lado: int,
               raio_voxels: float | None = None) -> tuple[np.ndarray, dict]:
     """
@@ -85,11 +96,7 @@ def voxelizar(pontos: np.ndarray, inicios: np.ndarray, raio_unity: float, lado: 
     raio = raio_voxels if raio_voxels is not None else max(proporcional, RAIO_MINIMO)
 
     indices = na_grade * escala + deslocamento
-    vazio = np.zeros((lado, lado, lado), dtype=bool)
-    for inicio, fim in pairwise(inicios):
-        caminho = indices[inicio:fim]
-        for a, b in pairwise(caminho):
-            escavar_trecho(vazio, a, b, raio)
+    vazio = escavar_caminhos(indices, inicios, (lado, lado, lado), raio)
 
     info = dict(escala=escala, deslocamento=deslocamento, raio_voxels=raio,
                 raio_proporcional=proporcional)

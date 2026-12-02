@@ -77,6 +77,7 @@ test-um = { cmd = "python -m pytest -v", help = "Roda os módulos informados, re
 test-relatorio = { cmd = "python tests/rodar.py", help = "Roda o relatório legado de testes unittest" }
 menu-ca = { cmd = "python -m cavegen.generators.cellular_automata.menu", help = "Abre o menu do CA" }
 menu-rw = { cmd = "python -m cavegen.generators.random_walk.menu", help = "Abre o menu do Random Walk" }
+gerar-rw-recorte = { cmd = "python -m cavegen.generators.random_walk.recorte", help = "Gera um recorte com o Random Walk guiado por waypoints da linha central" }
 ga = { cmd = "python -m cavegen.generators.cellular_automata.genetico.pipeline", help = "Roda o GA do CA inteiro: campos, busca e resultados (aceita --cavernas, --forcar, --orcamento, --top, --seed...)" }
 busca-aleatoria = { cmd = "python -m cavegen.generators.cellular_automata.genetico.pipeline --metodo aleatoria", help = "Roda o fluxo com a busca aleatoria do CA, o controle do GA: so sorteia, sem selecao nem cruzamento (mesmas opcoes)" }
 ga-campos = { cmd = "python -m cavegen.generators.cellular_automata.genetico.campos", help = "Etapa 2 do GA: gera os campos que faltam ou estao desatualizados (--forcar refaz todos)" }

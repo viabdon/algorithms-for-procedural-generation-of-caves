@@ -16,6 +16,7 @@ from cavegen.datastream.centreline import Passage
 from cavegen.datastream.centreline_recentering import _section_centres
 
 METHOD = "random_walk_guiado_por_grafo"
+COMPLETE = "fim_da_rota"
 
 
 @dataclass(frozen=True)
@@ -173,7 +174,7 @@ def walk_route(points, route: Passage, settings: WalkSettings, *, tree=None, sta
     for _ in range(limit):
         station = guide.project(position, station)
         if station >= guide.length - settings.step / 2:
-            status = "fim_da_rota"
+            status = COMPLETE
             break
         # Um desvio de vários metros indica que o caminhante saiu da caverna.
         if np.linalg.norm(position - route.at(station)) > settings.max_graph_distance:

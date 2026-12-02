@@ -11,14 +11,13 @@ from scipy.spatial import cKDTree
 
 from cavegen.datastream.centreline import Passage, passage_paths, passages_from_graph
 from cavegen.datastream.centreline_walk import (
-    METHOD, WalkSettings, _centred_start, walk_junction, walk_route,
+    COMPLETE, METHOD, WalkSettings, _centred_start, walk_junction, walk_route,
 )
 from cavegen.tools.centreline import first_point_per_cell
 
 
 JUNCTION_REACH = 12.0
 MAX_WALL_SAMPLES = 1_000_000
-COMPLETE = "fim_da_rota"
 
 
 def _sample_wall(batches: Iterable[np.ndarray], spacing: float):

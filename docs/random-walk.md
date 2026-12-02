@@ -6,6 +6,37 @@ O porte nasceu no protótipo `random_walk_temp/` (`101aa24`, `2cf8f8c`, `a58155e
 
 O projeto base, escrito em C#, gera uma malha de tubos em volta dos caminhos. Por isso a caminhada foi portada para Python e a malha foi trocada por uma voxelização direta.
 
+## Recortes reais com waypoints automáticos
+
+O gerador por recorte usa os pontos de passagem de Oliveira e Freitas (2024) como
+modelo de entrada. As estações das duas seções selecionam uma parte do ramo de Racine
+no planejamento original. O caminhante da linha central usa essa rota e os centros dos
+voxels de parede medida para refinar o percurso. Se a primeira direção falhar, tenta a
+outra. Uma falha nos dois sentidos fica explícita. O trajeto termina no ponto de seção e
+é reamostrado a intervalos uniformes de no máximo três espaçamentos do RW. Os
+waypoints consecutivos formam as ligações entregues ao mesmo `gerar_caminhos` da cena.
+
+Os parâmetros de caminhada permanecem `weight=1`, `k=30`, `spacer=5` e raio 7
+nas unidades do projeto base. Fixou-se uma unidade em meio voxel para conservar a
+proporção entre raio e passo em todos os recortes. Na grade de 16 cm, o passo de
+referência é 0,40 m, o raio é 0,56 m e o espaçamento máximo ao longo do guia é 1,20 m.
+Isso representa o trajeto e a conectividade de um trecho. As seções transversais são
+aproximadas por tubos de raio constante. O volume usa as cápsulas do porte existente,
+nas coordenadas registradas da grade, limitado pelos planos das duas seções. O ar
+inferido por inundação serve à avaliação. A geração recebe o grafo, a parede medida,
+as seções e o registro da grade.
+
+```bash
+uv run --locked poe gerar-rw-recorte --surface <recorte>/surface.npz \
+  --centreline <levantamento>_nodes_from_LBC.txt --seed 0 --output results/recorte-rw.npz
+```
+
+O comando escreve na grade nativa. O benchmark pode aplicar a janela inteira de `64³`
+cadastrada no fold, deslocando a origem pelos mesmos voxels da parede e do ar de
+referência. Os waypoints, a escala, os estados do refinamento e a distância do último
+passo ao ponto de seção são registrados para inspeção. As cenas fixas descritas nas
+seções seguintes continuam disponíveis como demonstrações do porte.
+
 ```text
 Cena original com os grafos de waypoints (fonte externa usada na exportação)
   -> exportar_cena.py   exporta uma vez os grafos para configs/random_walk/<caverna>.yaml
