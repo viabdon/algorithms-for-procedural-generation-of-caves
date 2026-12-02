@@ -101,7 +101,7 @@ def read_run(folder, cfg, variant, seed, published):
                   "peak_cuda_bytes": max(r["peak_cuda_bytes"] for r in losses)}, repetitions
 
 
-def collect_t4(cfg, base):
+def collect_t4(cfg, base, *, allow_missing_pilot=False):
     results, info, repetitions, missing = [], [], [], []
     published = json.loads((ROOT / "docs/auditoria/gan/holdout_carste/piloto-semente-17.json"
                             ).read_text(encoding="utf-8"))["models"]
@@ -110,6 +110,9 @@ def collect_t4(cfg, base):
             relative = f"gan_{variant}_64/{cfg['fold']}/train_seed_{seed}"
             if seed == 17:
                 paths = list(Path(base).glob(f"*/gan_runs/{relative}/run.json"))
+                if allow_missing_pilot and not paths:
+                    missing.append(f"piloto/{relative}")
+                    continue
                 require(len(paths) == 1, f"origem do piloto {variant}")
                 data = read_run(paths[0].parent, cfg, variant, seed, published[variant])
             else:

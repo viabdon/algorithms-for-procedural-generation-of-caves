@@ -1,31 +1,23 @@
 # CaveGen TCC — Algoritmos de Geração Procedural de Cavernas 3D
 
-> **Benchmark de encerramento, 30/11/2026.** A avaliação reuniu 1.283 saídas
-> dos clássicos, das GANs e dos controles. Foram verificados seis treinos
-> na T4, três por representação. [Resultados e reprodução](docs/relatorios/benchmark-final.md) ·
-> [Tabelas para o artigo](docs/relatorios/benchmark-final-tabelas.md) ·
-> [Linha do tempo](docs/relatorios/linha-do-tempo-do-tcc.md)
+> **Frente científica.** Avaliação do CA guiado por SDF com ajuste genético,
+> do Random Walk guiado pela linha central e das duas GANs no fold cárstico.
+> [Protocolo e reprodução](docs/relatorios/benchmark-reconstrucao-protocolo.md) ·
+> [Coleta histórica de 30/11](docs/relatorios/benchmark-final.md)
+>
+> **Frente de jogos.** Exploração visual de geradores livres para modelagem 3D.
+> [Catálogo procedural e exportação de imagens](docs/experiments/catalogo-procedural-jogos.md)
 
 Repositório do Trabalho de Conclusão de Curso **"Algoritmos de Geração Procedural de Cavernas: Uma Comparação Holística"**.
 
-O objetivo do projeto é comparar algoritmos clássicos e baseados em aprendizado de máquina para geração procedural de cavernas tridimensionais. A avaliação atual prioriza custo computacional, estrutura, controle e diversidade dos volumes gerados. A IoU volumétrica contra o scan do Elaphes saiu do escopo atual porque ainda não há uma referência validada de seu espaço interno.
+O projeto estuda a geração tridimensional de cavernas para reconstrução de trechos observados e para criação de ambientes virtuais. A avaliação de carste mede custo, estrutura e, nos métodos que recebem evidências do recorte, fidelidade espacial. A IoU usa os interiores candidatos das galerias reservadas. O Elaphes continua como referência de superfície para inspeção qualitativa.
 
 ## Estratégia atual
 
-A arquitetura prioriza um pipeline científico **offline-first**:
-
-1. Python gera volumes 3D booleanos em ZYX, persiste NPZ e calcula métricas e CSV.
-2. Random Walk e Cellular Automata básico formam o benchmark inicial, com
-   domínio, resolução, sementes e orçamento documentados.
-3. O Plotly permite inspecionar os resultados em HTML. A pesquisa compara a estrutura
-   dos volumes e o custo dos algoritmos de geração. As métricas são calculadas nos voxels.
-4. As GANs de ocupação e SDF já têm um piloto em recortes de galeria de
-   64³ a 16 cm. O CA com peso espacial já tem ensaios de ajuste genético.
-   O ajuste evolutivo de Random Walk, o PCGRL e o PCGARL estão em planejamento.
-5. O Elaphes permanece referência de superfície para inspeção qualitativa,
-   sem IoU volumétrica ou SDF real no benchmark atual.
-
-Essa decisão reduz risco operacional e mantém o foco principal na comparação quantitativa dos algoritmos.
+A arquitetura prioriza o processamento em Python. Os volumes são booleanos em ZYX,
+persistidos em NPZ e inspecionáveis em HTML ou PNG. A análise científica opera
+nos voxels e escreve CSVs. O catálogo de jogos explora visualmente os resultados
+do CA sem guia, do RW de pontos sorteados, dos híbridos e dos geodos.
 
 ## Guia de interação e reprodução
 
@@ -606,7 +598,7 @@ ajuda. APIs Python e scripts de plotagem não compartilham essas mesmas flags.
    experimentais compatíveis. Repetir a seed reproduz a geometria sob a mesma
    implementação/versões; IDs, timestamps, tempos e RSS podem variar.
 
-O baseline de desenvolvimento usa 64³. O benchmark de encerramento tem protocolo, sementes, orçamento de ajuste, repetições e plataformas documentados. [Comandos da coleta final](docs/relatorios/benchmark-final.md#reprodução)
+O baseline de desenvolvimento usa 64³. O benchmark de reconstrução tem protocolo, sementes, orçamento de ajuste, repetições e plataformas documentados. [Comandos da coleta e das imagens](docs/relatorios/benchmark-reconstrucao-protocolo.md#reprodução-e-imagens)
 
 Datasets reais não são necessários para gerar/avaliar os baselines sintéticos.
 Para reproduzir diagnósticos de superfície, fornecer os arquivos externos e
