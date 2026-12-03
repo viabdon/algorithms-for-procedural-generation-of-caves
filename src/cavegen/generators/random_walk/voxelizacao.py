@@ -1,7 +1,7 @@
 """Escava os caminhos do Random Walk em uma grade ZYX.
 
-Escava os voxels dentro de um raio fixo ou proporcional ao tamanho da cena. Veja
-docs/random-walk.md.
+Escava os voxels dentro de um raio fixo, proporcional ao tamanho da cena ou medido por ponto.
+Veja docs/random-walk.md.
 """
 import sys
 from itertools import pairwise
@@ -48,15 +48,19 @@ def encaixe(pontos: np.ndarray, raio: float, lado: int) -> tuple[float, np.ndarr
     deslocamento = sobra / 2 - minimos * escala
     return escala, deslocamento
 
-def escavar_trecho(vazio: np.ndarray, a: np.ndarray, b: np.ndarray, raio: float) -> None:
+def escavar_trecho(vazio: np.ndarray, a: np.ndarray, b: np.ndarray, raio: float,
+                   raio_b: float | None = None) -> None:
     """
         Marca como vazio os voxels a até raio do segmento de a até b (uma cápsula).
         vazio: grade booleana, alterada no lugar.
         a, b: pontas do trecho, em coordenadas de índice.
-        raio: raio do tubo, em voxels.
+        raio: raio do tubo, em voxels; com raio_b, é o raio na ponta a.
+        raio_b: raio na ponta b. O limite varia linearmente com a projeção no trecho.
+            None mantém a cápsula de raio constante.
     """
-    baixo = np.maximum(np.floor(np.minimum(a, b) - raio).astype(int), 0)
-    alto = np.minimum(np.ceil(np.maximum(a, b) + raio).astype(int) + 1, vazio.shape)
+    alcance = raio if raio_b is None else max(raio, raio_b)
+    baixo = np.maximum(np.floor(np.minimum(a, b) - alcance).astype(int), 0)
+    alto = np.minimum(np.ceil(np.maximum(a, b) + alcance).astype(int) + 1, vazio.shape)
     centros = np.stack(np.meshgrid(*(np.arange(i, f) for i, f in zip(baixo, alto)),
                                    indexing="ij"), axis=-1).astype(float)
 
@@ -65,19 +69,31 @@ def escavar_trecho(vazio: np.ndarray, a: np.ndarray, b: np.ndarray, raio: float)
     t = np.zeros(centros.shape[:-1]) if comprimento2 == 0 else \
         np.clip(((centros - a) @ trecho) / comprimento2, 0, 1)
     mais_perto = a + t[..., None] * trecho
-    dentro = np.linalg.norm(centros - mais_perto, axis=-1) <= raio
+    limite = raio if raio_b is None else raio + t * (raio_b - raio)
+    dentro = np.linalg.norm(centros - mais_perto, axis=-1) <= limite
 
     janela = tuple(slice(i, f) for i, f in zip(baixo, alto))
     vazio[janela] |= dentro
 
 
 def escavar_caminhos(indices: np.ndarray, inicios: np.ndarray,
-                     shape_zyx: tuple[int, int, int], raio: float) -> np.ndarray:
-    """Escava cápsulas em uma grade já registrada, sem transladar ou redimensionar."""
+                     shape_zyx: tuple[int, int, int], raio: float | np.ndarray) -> np.ndarray:
+    """
+        Escava cápsulas em uma grade já registrada, sem transladar ou redimensionar.
+        raio: um raio para todos os trechos ou um raio por ponto de indices, em voxels.
+    """
     vazio = np.zeros(shape_zyx, dtype=bool)
+    if np.ndim(raio) == 0:
+        for inicio, fim in pairwise(inicios):
+            for a, b in pairwise(indices[inicio:fim]):
+                escavar_trecho(vazio, a, b, raio)
+        return vazio
+    raios = np.asarray(raio, dtype=float)
+    if raios.shape != (len(indices),) or not np.all(np.isfinite(raios) & (raios > 0)):
+        raise ValueError("Esperado um raio positivo por ponto dos caminhos.")
     for inicio, fim in pairwise(inicios):
-        for a, b in pairwise(indices[inicio:fim]):
-            escavar_trecho(vazio, a, b, raio)
+        for i, j in pairwise(range(inicio, fim)):
+            escavar_trecho(vazio, indices[i], indices[j], raios[i], raios[j])
     return vazio
 
 
