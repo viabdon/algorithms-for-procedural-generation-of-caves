@@ -10,6 +10,7 @@ import numpy as np
 
 from cavegen.benchmark.final_cpu import ROOT
 
+# "ca26" rotula as linhas da coleta de 30/11. O gerador foi removido do código.
 NAMES = {"ca26": "CA26 histórico", "ca27": "CA27 sem guia", "rw_cena": "RW de cena",
          "rw_pontos": "RW de pontos (r=1,5)", "rw_pontos_r3": "RW de pontos (r=3)",
          "rw_sdf_ca_r15": "RW + SDF + CA (r=1,5)", "rw_sdf_ca_r3": "RW + SDF + CA (r=3)",

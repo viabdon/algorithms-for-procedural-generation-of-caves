@@ -120,16 +120,25 @@ class ExperimentRecordTests(unittest.TestCase):
             self.assertEqual(row["shape"], "64x64x64")
             self.assertEqual(int(row["total_voxels"]), 64 ** 3)
 
-    def test_ca_baseline_excludes_center_and_preserves_the_solid_border(self) -> None:
+    def test_ca27_counts_the_cell_itself_and_treats_the_outside_as_rock(self) -> None:
         config = dict(shape=(3, 3, 3), seed=0, initial_open_probability=1, iterations=1)
-        isolated = generate_cellular_automata(**config, threshold_open_neighbors=1)
-        self.assertEqual(isolated.open_voxels, 0)
-        solid_border = generate_cellular_automata(**config, threshold_open_neighbors=0)
+        # Só o centro tem as 27 células abertas; com fora da grade como rocha, os demais têm menos.
+        solid_border = generate_cellular_automata(**config, threshold_open_neighbors=27)
         self.assertEqual(solid_border.open_voxels, 1)
         open_border = generate_cellular_automata(
-            **config, threshold_open_neighbors=0, keep_border_solid=False,
+            **config, threshold_open_neighbors=27, border_treatment="ones",
         )
         self.assertEqual(open_border.open_voxels, 27)
+        with self.assertRaises(ValueError):
+            generate_cellular_automata(**config, border_treatment="random")
+
+    def test_ca27_volume_matches_the_catalog_ca27(self) -> None:
+        from cavegen.benchmark.final_hybrid import generate
+
+        catalog, _ = generate("ca27", 0)
+        # O catálogo sorteia a grade inicial com a semente deslocada em 10000.
+        volume = generate_cellular_automata(seed=10000)
+        np.testing.assert_array_equal(volume.data, catalog)
 
     def test_non_cubic_grid_keeps_zyx_order_through_the_benchmark(self) -> None:
         # O Random Walk exige grade cúbica; o CA aceita qualquer formato.

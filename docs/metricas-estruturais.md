@@ -255,13 +255,13 @@ Na raiz do repositório, execute:
 uv run --locked poe menu
 ```
 
-O Random Walk usa waypoints. O CA do benchmark mantém a regra de 26 vizinhos
-e borda sólida por padrão. Use caminhos relativos à raiz e cole um caminho
+O Random Walk usa waypoints. O CA do benchmark é o CA27, que conta as 27
+células do cubo 3×3×3 e trata o lado de fora da grade como rocha. Use caminhos relativos à raiz e cole um caminho
 absoluto se o volume ou a configuração estiverem fora do checkout.
 
 | Comando | Ação e parâmetros | Efeito nos arquivos |
 | --- | --- | --- |
-| `1` — Gerar e avaliar um volume 64³ | Escolher Random Walk ou CA básico; informar seed e parâmetros com padrões visíveis. Random Walk usa caverna e raio; o CA usa probabilidade inicial de ar, iterações e limiar de vizinhos abertos. | Gera NPZ em subpasta própria e acrescenta uma linha `baseline` ao CSV da sessão. |
+| `1` — Gerar e avaliar um volume 64³ | Escolher Random Walk ou CA básico; informar seed e parâmetros com padrões visíveis. Random Walk usa caverna e raio; o CA usa probabilidade inicial de ar, iterações e limiar de células abertas. | Gera NPZ em subpasta própria e acrescenta uma linha `baseline` ao CSV da sessão. |
 | `2` — Executar experimento YAML | Informar o caminho da configuração, conferir shape/seeds e iniciar. O padrão é `configs/experiments/baseline_64.yaml`. | Executa todos os algoritmos/seeds do YAML, mostrando cada resultado persistido. Usa a pasta de volumes do YAML e o CSV da sessão. |
 | `3` — Avaliar NPZ existente | Escolher entre as últimas dez linhas da tabela ou informar outro caminho. Definir conectividade 6/26 e spacing Z Y X; o padrão é `6` e `1 1 1`. | Mantém o NPZ original e acrescenta nova linha `structural_evaluation`, com novo run_id. Tempo de geração e RSS ficam ausentes. |
 | `4` — Consultar resultados recentes | Informar quantas linhas mostrar, de 1 a 1000; o padrão é 10. Mostra identidade, variante, seed, shape, ocupação, componentes, EDT, conectividade, spacing e caminho do volume. | Apenas lê o CSV. Usa streaming e retém somente as linhas solicitadas, sem abrir os volumes. |

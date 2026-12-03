@@ -1,6 +1,6 @@
 # Benchmark final de geração de cavernas
 
-> **Coleta histórica de 30/11/2026.** A análise atual está no [protocolo da frente científica](../escrita/benchmark-reconstrucao-protocolo.md) e no [catálogo procedural para jogos](../../experiments/catalogo-procedural-jogos.md). Este registro documenta a primeira coleta, incluindo os resultados T4 reutilizados.
+> **Coleta histórica de 30/11/2026.** A análise atual está no [protocolo da frente científica](../escrita/benchmark-reconstrucao-protocolo.md) e no [catálogo procedural para jogos](../../experiments/catalogo-procedural-jogos.md). Este registro documenta a primeira coleta, incluindo os resultados T4 reutilizados. O CA26 desta coleta foi removido do código depois dela: suas linhas permanecem na auditoria, mas não podem mais ser regeneradas.
 
 O Random Walk com pontos sorteados produziu **64 moldes conectados em 64 tentativas**, tanto com raio 1,5 quanto com raio 3 voxels. Na CPU local, as latências medianas foram 42 e 48 ms. Acrescentar SDF e quatro iterações do CA mudou a forma dos túneis e reduziu o rendimento bruto para **0/64** e **44/64**, respectivamente. Para quem vai adaptar um molde à mão, o RW de pontos entrega uma base conectada sem limpeza e permite variar o traçado. A conclusão vale para a definição estrutural de molde deste estudo. [Tabelas históricas](benchmark-final-tabelas.md) · [Fragmento LaTeX](benchmark-final-tabelas.tex) · [PDF das oito tabelas](benchmark-final-tabelas.pdf)
 

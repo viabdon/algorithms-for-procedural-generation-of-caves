@@ -21,6 +21,7 @@ from cavegen.metrics.connectivity import largest_component
 from cavegen.training.gan_evaluation import FEATURES, SCALE_FLOORS, describe_volume, pattern_histogram
 from cavegen.training.reference_data import gallery_training_air, read_reference, sha256_file, voxel_hash
 
+# "ca26" só nomeia as linhas já gravadas na coleta de 30/11. O gerador foi removido.
 FREE = ("ca26", "rw_cena", "rw_pontos", "geodos_primeiro", "geodos")
 DETERMINISTIC = ("flood_parede", "flood_fechado", "sdf_sinal")
 WEIGHTED = ("sdf_ga", "sdf_random")

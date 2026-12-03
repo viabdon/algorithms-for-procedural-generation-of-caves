@@ -101,7 +101,7 @@ class TerminalMenuTests(unittest.TestCase):
             self.assertEqual(row["algorithm"], "cellular_automata")
             self.assertEqual(params["initial_open_probability"], .5)
             self.assertEqual(params["iterations"], 0)
-            self.assertTrue(params["keep_border_solid"])
+            self.assertEqual(params["border_treatment"], "zeros")
             self.assertEqual(row["shape"], "64x64x64")
             self.assertIn("número finito", text)
 

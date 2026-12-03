@@ -6,8 +6,8 @@ algorithms:
     caverna: knotlow_cavern
     raio_voxels: 1.5
   cellular_automata:
-    initial_open_probability: 0.45
-    iterations: 5
+    initial_open_probability: 0.5
+    iterations: 4
     threshold_open_neighbors: 13
 outputs:
   volumes_dir: results/volumes
