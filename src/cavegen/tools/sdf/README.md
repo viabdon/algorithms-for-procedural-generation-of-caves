@@ -27,7 +27,6 @@ carregam o Plotly pela internet, então precisa estar online.
 | `../../../../data/processed/references/` | npz base do Elaphes (entrada) | não (vem do PLY em `data/raw`) |
 | `npz/` | o SDF | não (regenerado) |
 | `plots/` | figura do SDF | não (regenerado) |
-| `articles/` | artigos de base (EDT e FEED) | não (PDFs das editoras) |
 
 ## Etapas
 
@@ -101,7 +100,7 @@ níveis.
 - [elaphes_surface_64_sdf.html](plots/elaphes_surface_64_sdf.html)
 
 A EDT do scipy entra por enquanto. A implementação do artigo do Fuseiller
-(`articles/`) pode substituir `distancia_ate_borda()`: qualquer EDT exata dá o
+(em `artigos/`, na raiz do TCC, fora do repositório) pode substituir `distancia_ate_borda()`: qualquer EDT exata dá o
 mesmo resultado, então o npz do scipy serve de referência para testar.
 
 ### 3. Manipulação (limiar e log)

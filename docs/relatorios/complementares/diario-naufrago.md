@@ -1130,7 +1130,8 @@ desconexos, e um tubo mais grosso resolveria um pouco esse problema.
   túneis.
 - **Distâncias:** o projeto usa o `distance_transform_edt` do SciPy, exato, que
   resolve uma dimensão por vez (algoritmo de Maurer e outros, 2003). Os artigos
-  em `src/cavegen/tools/sdf/articles/` não foram implementados:
+  de base (hoje em `artigos/`, na raiz do TCC, fora do repositório) não foram
+  implementados:
   - Fuseiller e outros, *Enhancing distance transform computation by leveraging
     the discrete nature of images* (2022): parte do método que calcula o envelope
     inferior de parábolas, uma dimensão por vez, e troca parábolas vizinhas de
