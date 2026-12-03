@@ -1,4 +1,4 @@
-from cavegen.generators.cellular_automata.baseline import generate_cellular_automata
+from cavegen.generators.cellular_automata.volume import generate_cellular_automata
 from cavegen.generators.cellular_automata.generator import (
     BorderTreatment,
     aplicar_peso,

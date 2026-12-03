@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from cavegen.benchmark.final_cpu import CONFIG, ROOT, read_json, references, save_json
+from cavegen.benchmark.final_cpu import ROOT, references, save_json
 from cavegen.benchmark.final_report import write_csv
 from cavegen.benchmark.reconstruction import DEFAULT_OUTPUT, read_csv
 from cavegen.datastream.voxel_io import load_volume_npz
@@ -19,7 +19,7 @@ RAW_COLOR = "#51c4de"
 LABELS = {
     "rw_linha_central": "Random Walk por linha central", "sdf_ga": "CA guiado por SDF + GA",
     "gan_occupancy": "GAN de ocupação", "gan_sdf": "GAN SDF",
-    "ca26": "CA com 26 vizinhos", "ca27": "CA com 27 células",
+    "ca27": "CA com 27 células",
     "rw_pontos": "RW de pontos sorteados, raio 1,5", "rw_pontos_r3": "RW de pontos sorteados, raio 3",
     "rw_sdf_ca_r15": "RW + SDF + CA, raio 1,5", "rw_sdf_ca_r3": "RW + SDF + CA, raio 3",
     "geodos_primeiro": "Geodos antes das ligações", "geodos": "Geodos ligados com CA guiado",
@@ -130,19 +130,14 @@ def reconstruction_images(results: Path, gans: Path, output: Path) -> None:
 
 
 def catalog_images(first: int, last: int, output: Path) -> None:
-    import json
-
     from cavegen.benchmark.final_hybrid import generate
-    from cavegen.generators.cellular_automata import generate_cellular_automata
     from cavegen.tools.ca_geodes.generator import gerar_caverna
     from cavegen.tools.random_walk_points.generator import escavar_rede, gerar_rede
 
-    ca26 = json.loads(read_json(CONFIG))["ca26"]
     rows = []
     for seed in range(first, last + 1):
         geodes = gerar_caverna(seed)
-        examples = {"ca26": generate_cellular_automata(seed=seed, **ca26).data,
-                    "rw_pontos": escavar_rede(gerar_rede(seed), 64, 1.5)[0],
+        examples = {"rw_pontos": escavar_rede(gerar_rede(seed), 64, 1.5)[0],
                     "geodos_primeiro": geodes.primeiro, "geodos": geodes.final}
         for name in ("ca27", "rw_pontos_r3", "rw_sdf_ca_r15", "rw_sdf_ca_r3"):
             examples[name] = generate(name, seed)[0]

@@ -320,9 +320,10 @@ Para automatizar a geração, use
 `cavegen.benchmark.run_generation_benchmark.run(config_path, out_csv)` ou
 `run_configuration(config, out_csv)` com um dicionário equivalente ao YAML.
 O Random Walk e `generate_cellular_automata` retornam `Volume3D`. O CA
-estrutural aplica a regra de 26 vizinhos e borda sólida por padrão. O menu
-experimental do Felipe usa `cellular_automata`, que inclui a célula na
-contagem e retorna a matriz e o histórico. A persistência isolada usa
+estrutural é o CA27: conta as 27 células do cubo 3×3×3 e, por padrão, usa
+p=0,5, limiar 13, quatro iterações e fora da grade como rocha, como o CA
+sem guia do catálogo. O menu experimental do Felipe chama diretamente
+`cellular_automata`, a mesma regra, que retorna a matriz e o histórico. A persistência isolada usa
 `save_volume_npz` e `load_volume_npz` de `cavegen.datastream.voxel_io`.
 
 Os leitores de point clouds são APIs incrementais, não comandos independentes:

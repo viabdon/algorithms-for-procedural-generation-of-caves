@@ -14,7 +14,6 @@ import psutil
 import scipy
 
 from cavegen.core.seed import numpy_rng
-from cavegen.generators.cellular_automata import generate_cellular_automata
 from cavegen.generators.cellular_automata.generator import cellular_automata, iterate
 from cavegen.generators.cellular_automata.genetico import algoritmo, ca
 from cavegen.generators.cellular_automata.seeds import generate_seed_matrix
@@ -173,8 +172,9 @@ def collect(cfg, rows, out, fit):
                 record.update(error=f"{type(exc).__name__}: {exc}", gen_s=perf_counter() - start)
             log.write(json.dumps(record, allow_nan=False) + "\n")
 
+    # O CA26 desta coleta foi removido do código. Suas linhas continuam em
+    # docs/auditoria/benchmark-final e não podem mais ser regeneradas.
     generators = {
-        "ca26": lambda s: generate_cellular_automata(seed=s, **cfg["ca26"]).data,
         "rw_cena": lambda s: generate_random_walk(seed=s, **cfg["rw_scene"]).data,
         "rw_pontos": lambda s: escavar_rede(gerar_rede(s), 64, 1.5)[0],
         "geodos_primeiro": first_geodes,

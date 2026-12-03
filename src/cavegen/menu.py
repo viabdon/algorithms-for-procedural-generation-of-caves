@@ -58,7 +58,7 @@ def _integer(
 def _probability(session: _Session) -> float:
     while True:
         try:
-            value = float(_answer(session, "Probabilidade inicial de ar (0 a 1)", "0.45"))
+            value = float(_answer(session, "Probabilidade inicial de ar (0 a 1)", "0.5"))
             if not 0 <= value <= 1:
                 raise ValueError
             return value
@@ -112,7 +112,7 @@ def _describe_record(session: _Session, row: dict[str, MetricValue]) -> None:
 def _generate(session: _Session) -> None:
     session.write("\nGerar um volume 64³ em ZYX e salvar NPZ + métricas no CSV.")
     session.write("1) Random Walk: caminha entre os waypoints do projeto base e escava um tubo.")
-    session.write("2) CA básico do main: suaviza ruído pela contagem de 26 vizinhos.")
+    session.write("2) CA27: suaviza ruído pela contagem das 27 células do cubo 3x3x3.")
     choice = _integer(session, "Algoritmo", 1, 1, 2)
     seed = _integer(session, "Seed reprodutível", 0, 0)
     if choice == 1:
@@ -120,12 +120,12 @@ def _generate(session: _Session) -> None:
         algorithm = "random_walk"
         params = {"caverna": _cave(session), "raio_voxels": _tube_radius(session)}
     else:
-        session.write("Limiar menor tende a abrir mais ar; a borda permanece sólida.")
+        session.write("Limiar menor tende a abrir mais ar; fora da grade conta como rocha.")
         algorithm = "cellular_automata"
         params = {
             "initial_open_probability": _probability(session),
-            "iterations": _integer(session, "Iterações (0 mantém a grade inicial)", 5, 0),
-            "threshold_open_neighbors": _integer(session, "Limiar de vizinhos abertos", 13, 0, 26),
+            "iterations": _integer(session, "Iterações (0 mantém a grade inicial)", 4, 0),
+            "threshold_open_neighbors": _integer(session, "Limiar de células abertas", 13, 0, 27),
         }
     config = {
         "experiment_name": "interactive_64",

@@ -4,7 +4,6 @@ Esta frente explora maneiras de gerar uma base voxelizada para o trabalho de mod
 
 | Experimento | O que o procedimento oferece | O que observar nas imagens |
 | --- | --- | --- |
-| **CA26** | Parte de uma matriz sorteada e a transforma com a regra histórica de 26 vizinhos. Serve de ponto de partida para experimentar texturas e bolsões de ar. | Onde a regra preserva cavidades isoladas e onde cria espaços contínuos. |
 | **CA27 sem guia** | Inclui a célula central na regra usada pelos híbridos. O ruído inicial pode produzir regiões vazias amplas, úteis quando o desenho pede um espaço mais aberto. | Como a mesma regra do híbrido se comporta antes de receber uma forma espacial. |
 | **RW de pontos sorteados** | Sorteia 24 pontos, organiza as ligações em veios e escava uma rede. O raio de 1,5 voxel preserva segmentos mais estreitos, e o de 3 voxels abre mais espaço ao longo do mesmo traçado. | O desenho dos veios e o efeito do raio na área de passagem e no espaço entre túneis. |
 | **RW + SDF + CA** | Converte a rede sorteada em um campo de distância que guia o CA. A combinação mantém a intenção geral do traçado e acrescenta irregularidade às paredes. | Para a mesma semente, compare a rede escavada com a versão que passou pelo CA. É possível obter um contorno mais irregular, estreitar ligações ou isolar partes do molde. |
@@ -15,7 +14,7 @@ O gerador devolve uma máscara de ar. A malha extraída dela é uma base editáv
 
 ## Imagens por experimento e semente
 
-O comando abaixo gera um PNG de cada realização das oito configurações da tabela, com vista 3D e três cortes. O índice permite localizar manualmente uma realização para ilustrar o artigo. O intervalo é inclusivo. Por padrão, usa somente a semente zero.
+O comando abaixo gera um PNG de cada realização das sete configurações da tabela, com vista 3D e três cortes. O índice permite localizar manualmente uma realização para ilustrar o artigo. O intervalo é inclusivo. Por padrão, usa somente a semente zero.
 
 ```bash
 uv run --locked poe imagens-resultados procedurais --first-seed 0 --last-seed 3 \

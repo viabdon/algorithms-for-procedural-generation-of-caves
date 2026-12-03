@@ -5,9 +5,8 @@ from scipy.ndimage import convolve
 
 # Cubo 3x3x3 de uns: a contagem soma a vizinhança inteira de uma célula de uma
 # vez só. O centro vale 1, então a própria célula entra na própria soma, que é o
-# comportamento que a versão em laço tinha. Zerar o centro (contar 26 vizinhos em
-# vez de 27 células) é uma mudança de regra, não de implementação, e por isso
-# fica para uma decisão separada.
+# comportamento que a versão em laço tinha. É a regra do CA27, o único autômato
+# celular do projeto.
 KERNEL_VIZINHANCA = np.ones((3, 3, 3), dtype=np.int16)
 
 class BorderTreatment(Enum):
