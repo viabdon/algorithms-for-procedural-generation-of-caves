@@ -34,7 +34,7 @@ MODOS_COR = ("altura", "vizinhos")
 
 # A Jet e a paleta de sempre; as outras vao do claro ao escuro, então a celula
 # com menos vizinhos (ou mais baixa) fica mais clara.
-PALETAS = ("Jet", "Mint", "Purp", "Teal", "Sunsetdark", "Emrld", "Burg")
+PALETAS = ("Jet", "Mint", "Purp", "Teal", "Sunsetdark", "Viridis", "Cividis", "Inferno", "BrBG", "Geyser")
 
 # A celula viva entra na propria contagem, então ela tem de 1 a 27 vizinhos.
 MIN_VIZINHOS, MAX_VIZINHOS = 1, 27
