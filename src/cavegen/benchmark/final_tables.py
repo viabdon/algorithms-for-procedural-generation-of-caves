@@ -1,8 +1,9 @@
-"""Publica tabelas em português a partir dos CSVs auditados, em Markdown e LaTeX."""
+"""Reproduz as tabelas históricas de 30/11/2026, em Markdown e LaTeX."""
 
 import argparse
 import csv
 from collections import defaultdict
+from os.path import relpath
 from pathlib import Path
 
 import numpy as np
@@ -132,15 +133,34 @@ def tex(text):
             .replace("³", r"\textsuperscript{3}").replace("—", "---").replace("–", "--"))
 
 
+
+def markdown_link(title, target, output):
+    try:
+        href = Path(relpath(target, output)).as_posix()
+    except ValueError:  # Unidades diferentes no Windows.
+        href = target.resolve().as_uri()
+    return f"[{title}](<{href}>)"
+
+
 def main(argv=None):
+    archive = ROOT / "docs/relatorios/historico"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, default=ROOT / "docs/auditoria/benchmark-final")
-    parser.add_argument("--output", type=Path, default=ROOT / "docs/relatorios")
+    parser.add_argument("--output", type=Path, default=archive)
     args = parser.parse_args(argv)
     args.output.mkdir(parents=True, exist_ok=True)
+    current = markdown_link("Auditoria da avaliação de 02/12",
+                            ROOT / "docs/auditoria/benchmark-reconstrucao/README.md", args.output)
+    sources = (
+        ("Dados por saída", args.csv / "saidas.csv"),
+        ("Protocolo", archive / "benchmark-final-protocolo.md"),
+        ("Complemento dos híbridos", archive / "benchmark-final-complemento-rw.md"),
+    )
+    links = " · ".join(markdown_link(title, path, args.output) for title, path in sources)
     md = ["# Tabelas comparativas do benchmark final", "",
-          "Resultados do TCC para o fold `holdout_carste`. [Dados por saída](../auditoria/benchmark-final/saidas.csv) · [Protocolo](benchmark-final-protocolo.md) · [Complemento dos híbridos](benchmark-final-complemento-rw.md)", ""]
-    latex = ["% Fragmento LaTeX UTF-8. Requer booktabs e tabularx. Usar com \\input.", ""]
+          f"> **Coleta histórica de 30/11/2026.** {current}.", "",
+          f"Resultados históricos do fold `holdout_carste`. {links}", ""]
+    latex = [r"% Coleta histórica de 30/11/2026. Requer booktabs e tabularx. Usar com \input.", ""]
     for key, title, headers, rows, note in build(args.csv):
         md.extend(["## " + title, "", "| " + " | ".join(headers) + " |",
                    "| " + " | ".join("---" for _ in headers) + " |"])

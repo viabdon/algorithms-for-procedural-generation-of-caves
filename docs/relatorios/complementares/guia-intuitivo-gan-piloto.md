@@ -1,5 +1,7 @@
 # Guia intuitivo do piloto das GANs de cavernas
 
+> **Documento complementar.** Os exemplos numéricos e as propostas abaixo acompanham o piloto da semente de treino 17. [Fontes para a escrita](../README.md)
+
 No fold `holdout_carste`, o controle que repete os recortes de treino obteve
 **1,488**, seguido pela GAN de ocupação (**1,776**) e pela GAN SDF (**2,101**).
 Menor é melhor. A maior vantagem do controle veio da conectividade, uma
@@ -7,7 +9,7 @@ propriedade compartilhada pelos recortes de treino e de teste. As GANs
 produziram máscaras inéditas em relação ao treino na grade avaliada. A
 igualdade voxel a voxel é um diagnóstico separado do escore. [Relatório do
 piloto](gan-piloto-holdout-carste.md) · [Registro
-numérico](../auditoria/gan/holdout_carste/piloto-semente-17.json)
+numérico](../../auditoria/gan/holdout_carste/piloto-semente-17.json)
 
 ## Quais volumes entraram na comparação
 
@@ -28,8 +30,8 @@ com o mesmo conjunto de 15 recortes de teste. No agregado, cada recorte de
 teste tem o mesmo peso, de modo que Vallorbe responde por oito das 15
 observações. Em Markov Spodmol, a validação selecionou os passos 4.500 para
 ocupação e 2.250 para SDF. [Manifesto do
-fold](../auditoria/gan/holdout_carste/splits.json) · [Construção do
-controle](../../src/cavegen/training/evaluate_gan.py)
+fold](../../auditoria/gan/holdout_carste/splits.json) · [Construção do
+controle](../../../src/cavegen/training/evaluate_gan.py)
 
 ## Como o escore é calculado
 
@@ -59,8 +61,8 @@ distância ao sólido estiver indefinida, seu valor entra como zero no cálculo
 de Wasserstein, e a máscara entra na fração degenerada. O escore resume
 distribuições marginais e padrões locais. Cópias, quase cópias e duplicatas
 são investigadas com outras medidas. [Implementação do
-escore](../../src/cavegen/training/gan_evaluation.py) · [Transformada de
-distância](../../src/cavegen/metrics/morphology.py)
+escore](../../../src/cavegen/training/gan_evaluation.py) · [Transformada de
+distância](../../../src/cavegen/metrics/morphology.py)
 
 ### Exemplo com dois recortes por conjunto
 
@@ -93,7 +95,7 @@ agregado por fragmentá-lo.
 Os termos das GANs constam do registro compacto. Os do controle foram
 transcritos das duas exportações completas `evaluation.json`, que registram
 o mesmo controle. Seus caminhos de execução e hashes SHA-256 estão na
-[auditoria da semente 17](../auditoria/gan/holdout_carste/piloto-semente-17.json).
+[auditoria da semente 17](../../auditoria/gan/holdout_carste/piloto-semente-17.json).
 
 Cada linha de Wasserstein é dividida por cinco antes de entrar no escore.
 A tabela abaixo usa os valores completos antes do arredondamento. Sinal
@@ -256,7 +258,7 @@ semente de treino, com tamanhos de amostra, métricas e diferenças pareadas.
 Guardar no Git o manifesto, a configuração, os hashes, os resumos compactos
 e as figuras citadas. Preservar checkpoints, NPZs e logs completos fora do
 Git, registrando a localização do pacote e seus hashes no resumo do
-experimento. [Protocolo de treino](../plano-redes-neurais.md)
+experimento. [Protocolo de treino](../historico/plano-redes-neurais.md)
 
 ## Parágrafo sugerido para o artigo
 

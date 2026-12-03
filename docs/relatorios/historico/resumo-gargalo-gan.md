@@ -1,5 +1,6 @@
-
 # Por que ainda não treinei a GAN?
+
+> **Registro histórico.** Diagnóstico do período anterior aos treinos das GANs nas referências. [Fontes para a escrita](../README.md)
 
 Resumo iniciado em novembro de 2026, com o primeiro piloto de Archamps.
 O código da GAN está preparado. Os exemplos globais da auditoria perderam
@@ -10,7 +11,7 @@ Em 27/11, a preparação reuniu 52 recortes que passaram na triagem de
 64³ a 16 cm. O fold `holdout_carste` inclui três cavernas reservadas
 para teste, e Indian Tunnel fica separado. Os resultados abaixo
 descrevem o problema dos volumes globais e os primeiros recortes que
-motivaram essa mudança. [Inventário do piloto ativo](relatorios/inventario-gan-holdout-carste.md)
+motivaram essa mudança. [Inventário do piloto ativo](../escrita/inventario-gan-holdout-carste.md)
 
 ## O gargalo atual
 
@@ -41,7 +42,7 @@ uma rota lateral ligava a semente ao exterior. A busca com duas tampas
 móveis restringiu a investigação a janelas menores. Um remendo de um
 voxel, sustentado pela continuidade da parede próxima, fechou o trecho.
 Esse voxel fica em uma máscara própria e o volume segue em revisão.
-O [registro do piloto](plano-reconstrucao-secoes.md#evolucao-do-piloto-em-archamps)
+O [registro do piloto](../complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 documenta como os testes distinguiram uma fresta lateral de um problema
 de tampa e o que ainda precisamos medir antes do treino.
 
@@ -49,7 +50,7 @@ de tampa e o que ainda precisamos medir antes do treino.
 
 1. **Buscar cortes com melhor cobertura.** Reavaliar primeiro os limites
    001/002 e 005/006 de PostEtroiture, em passos de quatro voxels pela linha
-   central e com refinamento de um voxel. [Planejamento da busca](planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
+   central e com refinamento de um voxel. [Planejamento da busca](../../planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
 2. **Reextrair e verificar os vizinhos.** Os dois recortes devem compartilhar
    o limite escolhido. A cobertura angular ajuda a escolher a posição, e
    o flood fill testa se o interior obtido fica isolado.
@@ -64,7 +65,7 @@ O objetivo da GAN planejada é gerar novas galerias semelhantes; reconstruir
 uma nuvem específica é outra tarefa. Exemplos melhores ajudam, mas a qualidade
 do treinamento ainda precisará ser testada.
 
-O [plano detalhado](plano-reconstrucao-secoes.md) registra o procedimento e
-os cuidados de validação; o [planejamento dos recortes](planejamento-recortes-voxelizacao.md)
-explica a separação dos pontos e dos limites. A [auditoria](auditoria/gan/README.md) apresenta as
+O [plano detalhado](../complementares/plano-reconstrucao-secoes.md) registra o procedimento e
+os cuidados de validação; o [planejamento dos recortes](../../planejamento-recortes-voxelizacao.md)
+explica a separação dos pontos e dos limites. A [auditoria](../../auditoria/gan/README.md) apresenta as
 evidências do problema atual.

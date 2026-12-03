@@ -68,7 +68,7 @@ campos são regenerados e os resultados são execuções.
 > 5.201 voxels positivos, vazio aceito de 2.600,5 a 26.005), 3 seeds de ajuste,
 > parada antecipada e só o Elaphes. A partir de 22/11/2026 o alvo é o próprio
 > campo do peso, as seeds de ajuste são 5, o CA roda sempre as 40 iterações e
-> pode haver várias cavernas (ver `docs/methodology-adjustments.md`). As
+> pode haver várias cavernas (ver `docs/relatorios/historico/methodology-adjustments.md`). As
 > notas antigas e novas medem coisas diferentes e não devem ser postas lado a
 > lado. Os arquivos antigos ficam como estão, com os campos antigos (`peso`,
 > `alvo`, `nota_teto_trivial`...), e a etapa 4 recusa esse formato dizendo por
@@ -202,7 +202,7 @@ porque é o lado de fora: quanto mais longe da parede, mais negativo.
 caverna tem entradas, o ar do túnel se liga ao lado de fora e a água o
 alcança: ele fica **externo** (negativo). O interno é a espessura da parede
 voxelizada (e buracos fechados), não o ar transitável. O
-`docs/methodology-adjustments.md` (seção 1) registra que esse campo não
+`docs/relatorios/historico/methodology-adjustments.md` (seção 1) registra que esse campo não
 valida `VOID` real. No Elaphes 64³ são 292 voxels internos, 783 de borda e
 261.069 externos.
 
@@ -872,8 +872,8 @@ rastreabilidade gravada, a lista em Markdown e as figuras a partir do npz.
 
 ## Mais contexto
 
-- Decisões e justificativas: `docs/methodology-adjustments.md`, blocos
+- Decisões e justificativas: `docs/relatorios/historico/methodology-adjustments.md`, blocos
   "Ajuste genético do CA", "Revisão do ajuste genético do CA" e "O GA na área
   do CA, em pipeline".
-- Tarefas e critérios de aceite: `docs/tarefas-felipe-sdf-ca.md`.
+- Tarefas e critérios de aceite: `docs/relatorios/historico/tarefas-felipe-sdf-ca.md`.
 - O SDF, o limiar, o log e a ordem entre eles: [`cavegen/tools/sdf/README.md`](../../../tools/sdf/README.md).

@@ -79,4 +79,4 @@ No fold cárstico, os recortes de Cascade no plano `contornos_16cm` usam
 os `crop_contorno.json` da pasta `las5cm_16cm_rev`. O recorte
 `ramo_001_008` de Archamps PreEtroiture usa a configuração de semente
 arquivada em `experiments/planejamento_auto_16cm/config_sementes_originais/`
-e o PLY do plano `ramos_cortes_16cm`. [Inventário do fold](../../../docs/relatorios/inventario-gan-holdout-carste.md)
+e o PLY do plano `ramos_cortes_16cm`. [Inventário do fold](../../../docs/relatorios/escrita/inventario-gan-holdout-carste.md)

@@ -313,7 +313,7 @@ antes de chamar `process_crop`. No caso de Archamps, a rechecagem usou a
 configuração local `crop_rechecagem_original.json` com os caminhos
 atualizados do LAS e da linha central.
 
-O [histórico e os critérios do piloto](plano-reconstrucao-secoes.md#evolucao-do-piloto-em-archamps)
+O [histórico e os critérios do piloto](relatorios/complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 explicam por que o 003 motivou a varredura e como interpretar um reparo
 verificado sem confundi-lo com uma observação da superfície.
 

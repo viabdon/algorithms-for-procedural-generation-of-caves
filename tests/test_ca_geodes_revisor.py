@@ -176,7 +176,7 @@ class LerGradeRevisorTests(unittest.TestCase):
 
 class ContratoSdfDoVolumeRevisorTests(unittest.TestCase):
     """
-        docs/architecture.md: no SDF sintético de um volume gerado, positivo no
+        docs/relatorios/historico/architecture.md: no SDF sintético de um volume gerado, positivo no
         vazio, negativo no sólido e zero no vazio que toca sólido por face. O
         caminho antigo (peso.py) seguia isso pelo classificar do RW; o novo
         (gravar_campo com "matrix") usa o flood fill da superfície.

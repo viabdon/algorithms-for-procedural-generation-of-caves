@@ -1,5 +1,7 @@
 # Plano de redes neurais: GAN, PCGRL e PCGARL
 
+> **Registro histórico.** Propostas e comandos do piloto neural, anteriores à consolidação dos seis treinos. [Fontes para a escrita](../README.md)
+
 ## Piloto ativo de 27/11/2026
 
 O fold **`holdout_carste`** reúne 52 máscaras de ar em **64³**, com
@@ -7,8 +9,8 @@ voxels de **16 cm**. Os 29 recortes de treino e os oito de validação
 conservam os arquivos e as atribuições do fold anterior. As partições
 são definidas por caverna. Cada recorte entra uma vez, mesmo quando
 as duas densidades do levantamento passaram na triagem.
-[Manifesto versionado](auditoria/gan/holdout_carste/splits.json) ·
-[Inventário dos 52 recortes](relatorios/inventario-gan-holdout-carste.md)
+[Manifesto versionado](../../auditoria/gan/holdout_carste/splits.json) ·
+[Inventário dos 52 recortes](../escrita/inventario-gan-holdout-carste.md)
 
 | Partição | Cavernas | Recortes |
 | --- | --- | ---: |
@@ -20,7 +22,7 @@ O Indian Tunnel fica reservado para avaliação externa em um tubo de
 lava. Esse ensaio usa a única referência aprovada a 16 cm e deve ter
 seus resultados registrados separadamente. Os quatro folds descritos
 na revisão de 15/11 documentam a configuração histórica.
-[Inventário externo do Indian Tunnel](auditoria/gan/holdout_carste/avaliacao_externa_indian_tunnel.json)
+[Inventário externo do Indian Tunnel](../../auditoria/gan/holdout_carste/avaliacao_externa_indian_tunnel.json)
 
 O manifesto tem status `gallery_proxy_pending_review`. Os fechamentos
 passaram pela reclassificação pelo exterior e pela triagem geométrica
@@ -30,7 +32,7 @@ o checkpoint e avalie os pesos congelados nas cavernas de teste.
 Para comparar visualmente passos sucessivos,
 gere as mesmas sementes latentes com o mesmo limiar em cada passo e
 registre a configuração, o manifesto e o hardware de cada execução.
-[Reparos e seleção das referências](auditoria/gan/historico-voxelizacao.md#vallorbe-e-novo-fold-cárstico)
+[Reparos e seleção das referências](../../auditoria/gan/historico-voxelizacao.md#vallorbe-e-novo-fold-cárstico)
 
 Em 27/11, ocupação e SDF concluíram os 5.000 passos com a semente de
 treino 17. Markov selecionou os passos 4.500 e 2.250, respectivamente.
@@ -40,8 +42,8 @@ todos os recortes de Rupt du Puits e Vallorbe. A próxima rodada repete
 as duas variantes com as sementes de treino 29 e 43, preservando os
 critérios para comparação. O escore no teste foi 1,488 para o controle
 de cópia, 1,776 para ocupação e 2,101 para SDF. A conectividade explica a
-maior parte da vantagem do controle. [Avaliação dos NPZs](relatorios/gan-piloto-holdout-carste.md) ·
-[Decomposição do escore e plano estatístico](relatorios/guia-intuitivo-gan-piloto.md)
+maior parte da vantagem do controle. [Avaliação dos NPZs](../complementares/gan-piloto-holdout-carste.md) ·
+[Decomposição do escore e plano estatístico](../complementares/guia-intuitivo-gan-piloto.md)
 
 Com os NPZ locais e PyTorch no ambiente, verifique o carregamento antes
 de iniciar um treino de ocupação:
@@ -64,8 +66,8 @@ Para obter um volume maior, informe o layout dos trechos gerados à
 ferramenta de montagem. Ela aceita uma união conectada por faces e
 preserva o ar dos trechos. A topologia global é dada pelo layout;
 a GAN do piloto aprende a distribuição geométrica dos recortes.
-[Montagem de galerias](../src/cavegen/tools/README.md#montagem-de-galerias) ·
-[Preparação do pacote Colab](../notebooks/colab/README.md)
+[Montagem de galerias](../../../src/cavegen/tools/README.md#montagem-de-galerias) ·
+[Preparação do pacote Colab](../../../notebooks/colab/README.md)
 
 ## Revisão executável de 15/11/2026 — GAN de referências voxelizadas
 
@@ -89,20 +91,20 @@ uma obrigação de demonstrar superioridade da GAN.
 **Próxima etapa definida em 15/11/2026:** reconstruir recortes de galerias por
 seções transversais sucessivas, com tampas computacionais nas extremidades e
 validação de detalhe, continuidade e regiões inferidas antes do treino.
-O procedimento está no [plano de reconstrução por seções](plano-reconstrucao-secoes.md).
+O procedimento está no [plano de reconstrução por seções](../complementares/plano-reconstrucao-secoes.md).
 O [resumo simplificado](resumo-gargalo-gan.md) explica o gargalo atual e por que
 treinar agora ensinaria a imitar referências inadequadas.
 
-Em 17/11/2026, o [planejamento dos recortes](planejamento-recortes-voxelizacao.md)
+Em 17/11/2026, o [planejamento dos recortes](../../planejamento-recortes-voxelizacao.md)
 detalhou a seleção dos pontos por galeria, contexto além dos cortes, planos
 das tampas, bounds da grade e metadados. O split continua por caverna antes
-da extração. O [piloto de recortes e tampas](preparacao-volumes.md#piloto-local-de-recortes-por-galeria)
+da extração. O [piloto de recortes e tampas](../../preparacao-volumes.md#piloto-local-de-recortes-por-galeria)
 usa o menu local. No ensaio em Archamps / PostEtroiture, o 004 fechou
 diretamente e o 003 fechou com um reparo de um voxel após a busca por
 janelas e a comparação com a nuvem de origem. A máscara conserva essa
 decisão para revisão. Os recortes continuam fora dos dados de treino.
 A comparação de resoluções, a validação geométrica e a política sobre
-voxels artificiais permanecem pendentes. [Histórico do piloto](plano-reconstrucao-secoes.md#evolucao-do-piloto-em-archamps)
+voxels artificiais permanecem pendentes. [Histórico do piloto](../complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 
 **Próxima prioridade da preparação dos dados.** Buscar posições alternativas
 para os cortes com cobertura insuficiente em Archamps / PostEtroiture.
@@ -110,7 +112,7 @@ O ensaio explorará a linha central a cada quatro voxels e refinará a
 posição em passos de um voxel. Cada novo limite será compartilhado pelos
 dois recortes vizinhos. A voxelização em lote de Archamps e a consolidação
 dos relatórios ficam para depois desse ensaio.
-[Planejamento da busca](planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
+[Planejamento da busca](../../planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
 
 ### 1. Resultado da auditoria e alcance científico
 
@@ -118,9 +120,9 @@ Foram percorridos todos os nove NPZ de `data/processed/references` e seus
 recibos. São cinco cavernas com superfícies, mas **apenas quatro com
 interiores candidatos**. Não são nove exemplos independentes. O resultado
 detalhado, com imagem inspecionada e comandos para reprodução, está na
-[auditoria GAN](auditoria/gan/README.md); os hashes, origens, licenças,
+[auditoria GAN](../../auditoria/gan/README.md); os hashes, origens, licenças,
 configurações, eixos e métricas estão no
-[manifesto](auditoria/gan/reference_audit.json).
+[manifesto](../../auditoria/gan/reference_audit.json).
 
 | Caverna | Superfície 64³: voxels observados | Interior 64³: voxels de ar | Componentes 6 | Maior componente | EDT máxima (voxels) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -168,7 +170,7 @@ semelhantes à distribuição positiva. Sua acurácia não responde, sozinha,
 à pergunta de qualidade ou conectividade.
 
 Usar treino/validação/teste por **caverna antes de recortes e aumentos**. O
-[arquivo de partições](auditoria/gan/splits.json) congela quatro folds:
+[arquivo de partições](../../auditoria/gan/splits.json) congela quatro folds:
 
 | Fold | Treino | Validação | Teste |
 | --- | --- | --- | --- |
@@ -264,7 +266,7 @@ reforça a necessidade de explicitar métricas, comparadores e alcance. A leitur
 de *Compressing and Comparing the Generative Spaces* não sustenta usar um
 embedding treinado em duas cavernas como medida universal de qualidade; essa
 alternativa foi adiada. Identidades das sete cópias locais efetivamente
-consultadas estão no [inventário bibliográfico](auditoria/gan/papers.json).
+consultadas estão no [inventário bibliográfico](../../auditoria/gan/papers.json).
 
 ### 5. Representações, perdas e otimização
 
@@ -319,7 +321,7 @@ durante a atualização de G. Configuração efetiva inicial:
 
 Esses números são propostas pré-experimento, não parâmetros ótimos derivados
 dos artigos. Ocupação e SDF têm configurações JSON separadas em
-[`configs/gan`](../configs/gan), com mesmo orçamento. Comparar capacidade e
+[`configs/gan`](../../../configs/gan), com mesmo orçamento. Comparar capacidade e
 custo real; o TSDF acrescenta pré-processamento e não contém informação
 geométrica nova quando o interior de origem é ruim.
 
@@ -375,7 +377,7 @@ confiança entre cavernas. Com quatro fontes, os resultados serão descritivos.
 | `generators/gan_3d.py` | Inferência de checkpoint para `Volume3D`, com seed, hash, backend e proveniência |
 | `training/gan_evaluation.py` e `evaluate_gan.py` | Métricas, controles, avaliação em seeds arbitrárias e exportação de campo/NPZ |
 | `training/prepare_colab.py` | ZIP privado com código, configurações e voxels pequenos, manifesto verificável |
-| [Template Colab](../notebooks/colab/template_01_gan_reference_volumes.ipynb) | Instalação mínima, upload, Drive opcional, inspeção, preflight e execução explícita |
+| [Template Colab](../../../notebooks/colab/template_01_gan_reference_volumes.ipynb) | Instalação mínima, upload, Drive opcional, inspeção, preflight e execução explícita |
 
 Checkpoints `latest.pt` e `best.pt` contêm redes, Adam, passo, configuração,
 estado RNG torch CPU/CUDA, melhor score, tempo acumulado, hash do código,
@@ -398,7 +400,7 @@ gravados. O template mantém treino e avaliação desativados
 
 Os comandos abaixo pertencem à auditoria histórica de grades globais.
 Para o piloto cárstico, use os passos da seção inicial e os notebooks
-específicos de cada variante. [Instruções do Colab](../notebooks/colab/README.md)
+específicos de cada variante. [Instruções do Colab](../../../notebooks/colab/README.md)
 
 ```powershell
 $env:PYTHONPATH='src'
@@ -432,7 +434,7 @@ das flags de execução.
   dados justifiquem o custo. Seus passos históricos abaixo continuam propostas.
 
 O relatório de verificações e limitações do ambiente fica em
-[`verificacao.md`](auditoria/gan/verificacao.md). As referências adicionais desta
+[`verificacao.md`](verificacao.md). As referências adicionais desta
 revisão estão registradas neste Markdown e em `papers.json`; não foi alterado
 o DOCX bibliográfico externo durante uma tarefa de código/auditoria.
 
@@ -451,7 +453,7 @@ escalas menores são ensaios de desenvolvimento e não resultados comparáveis.
   probabilidades devem ser limiarizadas explicitamente antes da conversão.
 - `cavegen.metrics.evaluate_structure` fornece `structural-v1`: ocupação,
   componentes, fração na maior componente e EDT. Há testes e casos degenerados
-  definidos em [métricas estruturais](metricas-estruturais.md). Não confundir
+  definidos em [métricas estruturais](../../metricas-estruturais.md). Não confundir
   conectividade por faces (6) com arestas/cantos (26).
 - `benchmark/records.py` já cria linhas e acrescenta ao CSV, mas fixa backend
   CPU e repetição zero, exige cabeçalho idêntico e um escritor por vez. Antes
@@ -816,8 +818,8 @@ proposta, não reprodução demonstrada do artigo.
 Pasta da revisão original: `/home/midnavi/Documents/CESUPA/TCC/Docs/References`.
 Na revisão de 15/11, as cópias foram consultadas em
 `C:\Users\Vinícius Abdon\OneDrive - Associacao Cultural e Educacional do Para\TCC\Docs\References`.
-Veja [identidades dos PDFs](auditoria/gan/papers.json) e
-[referências adicionais](auditoria/gan/referencias-adicionais.md).
+Veja [identidades dos PDFs](../../auditoria/gan/papers.json) e
+[referências adicionais](../../auditoria/gan/referencias-adicionais.md).
 A paginação abaixo distingue páginas do PDF e páginas impressas do periódico.
 
 - **[R1] Liu, J. et al. (2021).** *Deep learning for procedural content

@@ -1,5 +1,7 @@
 # indian_tunnel_temp — SDF do Indian Tunnel (NASA)
 
+> **Procedimento exploratório em tubo de lava.** O [protocolo de 02/12](../docs/relatorios/escrita/benchmark-reconstrucao-protocolo.md) especifica as cavernas do fold cárstico avaliado.
+
 Experimento para levar a nuvem de pontos do Indian Tunnel, um tubo de lava do
 NASA Planetary Pits and Caves Analog Dataset, pela mesma pipeline do Elaphes
 (voxelização, inundação e SDF) e usar o SDF como peso do CA.

@@ -1,4 +1,4 @@
-"""Coleta os braços clássicos do protocolo em docs/relatorios/benchmark-final-protocolo.md."""
+"""Coleta os braços clássicos do protocolo em docs/relatorios/historico/benchmark-final-protocolo.md."""
 
 import argparse
 import json
@@ -30,7 +30,7 @@ from cavegen.training.reference_data import (
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = ROOT / "configs/experiments/final_carste.json"
-PROTOCOL = ROOT / "docs/relatorios/benchmark-final-protocolo.md"
+PROTOCOL = ROOT / "docs/relatorios/historico/benchmark-final-protocolo.md"
 DEFAULT_OUTPUT = ROOT / "results/benchmark_final/cpu"
 
 

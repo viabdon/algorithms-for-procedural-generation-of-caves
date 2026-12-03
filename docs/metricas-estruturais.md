@@ -1,5 +1,7 @@
 # Métricas estruturais e tabela de execuções
 
+> **Guia técnico de métricas e baselines.** Para as métricas, unidades e agregações da avaliação de 02/12, use o [protocolo de reconstrução](relatorios/escrita/benchmark-reconstrucao-protocolo.md).
+
 Implementação de 02/11/2026. Este registro cobre o contrato estrutural até
 `evaluate_structure`, as perguntas sobre distância, conectividade e linha
 central e a persistência inicial em uma tabela única. A padronização completa

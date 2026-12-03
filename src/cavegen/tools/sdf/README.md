@@ -76,11 +76,11 @@ quanto mais longe da parede.
 **O que o interno é no Elaphes.** O PLY observa a parede, não o ar. Como a
 caverna tem entradas, o ar do túnel se liga ao lado de fora e a água o
 alcança: ele fica externo. O interno é a espessura da parede voxelizada (e
-buracos fechados), não o ar transitável; o `docs/architecture.md` registra
+buracos fechados), não o ar transitável; o `docs/relatorios/historico/architecture.md` registra
 que esse campo não valida `VOID` real.
 
 **Sinal:** interno positivo, combinado para este experimento. O
-`docs/architecture.md` usa o inverso (`SDF < 0` no `VOID`); para mudar, troque
+`docs/relatorios/historico/architecture.md` usa o inverso (`SDF < 0` no `VOID`); para mudar, troque
 `SINAL_INTERNO` para `-1`. O npz guarda a convenção usada no campo
 `convencao`.
 
@@ -164,11 +164,11 @@ em aberto), somado pelo GA depois do log
 (não é o limiar, que desloca a distância antes do log). No Elaphes o peso tem
 292 voxels positivos, só a espessura da parede (o ar do túnel é alcançado
 pela água e fica negativo), e o alvo tem 2.170 (a parede, a borda e, com o
-acréscimo de 1,5, a primeira camada de fora), e o `docs/architecture.md` registra que esse campo
+acréscimo de 1,5, a primeira camada de fora), e o `docs/relatorios/historico/architecture.md` registra que esse campo
 não valida `VOID` real. A nota mede aderência a esse campo, não ao vazio real.
 De 12/11 a 22/11/2026 o alvo foi o SDF com `L = −3` e log (5.201 positivos, a
 casca mais a faixa de até 3 voxels em volta); o limiar continua disponível na
-ferramenta, mas o GA não o usa mais. Ver `docs/methodology-adjustments.md`.
+ferramenta, mas o GA não o usa mais. Ver `docs/relatorios/historico/methodology-adjustments.md`.
 
 ## Como regenerar
 
@@ -219,7 +219,7 @@ vazio gerado (o túnel), e não a espessura da parede, como no Elaphes.
 
 **O volume não passa pelo flood fill.** Borda e interno saem da erosão (o
 `classificar` do RW): borda é o vazio que encosta em rocha por face, como pede
-o `docs/architecture.md`. Com o flood fill, a rocha cercada de vazio seria
+o `docs/relatorios/historico/architecture.md`. Com o flood fill, a rocha cercada de vazio seria
 interno e ficaria positiva. Nos volumes da `random_walk_points`, isso mudava
 de 2 a 8 voxels em 3 de 12 seeds, o que o revisor encontrou em 28/11/2026. Com
 a erosão, o caminho é o mesmo do antigo `peso.py` da `random_walk_points`, e o

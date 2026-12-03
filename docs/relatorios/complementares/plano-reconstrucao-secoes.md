@@ -1,24 +1,26 @@
 # Plano de reconstrução de interiores por seções sucessivas
 
+> **Documento complementar.** Relato do piloto em Archamps e de propostas de preparação. O protocolo de reconstrução descreve o desenho de avaliação usado em 02/12. [Fontes para a escrita](../README.md)
+
 Registro iniciado em 15/11/2026. O piloto local de recortes, tampas e
 diagnóstico de vazamentos está implementado. A validação geométrica dos
 resultados e a reconstrução por interpolação de seções continuam em aberto.
 O uso no treinamento depende dessa validação.
 
 Detalhamento de 17/11/2026: o
-[planejamento dos recortes e limites da voxelização](planejamento-recortes-voxelizacao.md)
+[planejamento dos recortes e limites da voxelização](../../planejamento-recortes-voxelizacao.md)
 define como separar os pontos de cada trecho, distinguir seleção/seções/grade,
 preservar contexto e registrar os limites corretos. As funções do menu e
-os arquivos de inspeção estão no [guia de preparação](preparacao-volumes.md).
+os arquivos de inspeção estão no [guia de preparação](../../preparacao-volumes.md).
 
 O objetivo é obter interiores mais fiéis às paredes observadas e preservar
 detalhes que se perdem ao colocar uma caverna inteira em uma grade pequena.
 Referências melhores tornam o treinamento mais pertinente, mas sua qualidade
 e o desempenho da GAN precisarão ser demonstrados separadamente.
 
-Leitura complementar: [resumo simplificado do gargalo](resumo-gargalo-gan.md),
-[auditoria dos dados atuais](auditoria/gan/README.md) e
-[plano das redes](plano-redes-neurais.md).
+Leitura complementar: [resumo simplificado do gargalo](../historico/resumo-gargalo-gan.md),
+[auditoria dos dados atuais](../../auditoria/gan/README.md) e
+[plano das redes](../historico/plano-redes-neurais.md).
 
 ## Evolução do piloto em Archamps
 
@@ -157,7 +159,7 @@ O algoritmo das ablações usa a inundação a partir da borda e compara
 a componente com o ar encontrado pela busca a partir da semente.
 O `bins.csv` registra os dois zeros medidos, o apoio dos vizinhos e
 o voxel publicado. `probes.csv` e `paths.csv` ligam essa decisão aos
-testes por janela e à trajetória. A [reprodução em CLI](preparacao-volumes.md#relatorio-por-recorte-e-reproducao)
+testes por janela e à trajetória. A [reprodução em CLI](../../preparacao-volumes.md#relatório-por-recorte-e-reprodução)
 repete as ablações sem recontar pontos. Uma nova voxelização com o mesmo
 recorte e a mesma fonte repete a investigação dos bins.
 
@@ -262,8 +264,8 @@ a partir de 1. `cut` numera os cortes a partir de 0.
   valendo. A extração refaz a seleção dos pontos e a grade com os
   limites revisados.
 
-O código está em [`crop_planner.py`](../src/cavegen/datastream/crop_planner.py).
-Para reproduzir pelo [menu da datastream](preparacao-volumes.md#propor-e-extrair-recortes-pela-linha-central),
+O código está em [`crop_planner.py`](../../../src/cavegen/datastream/crop_planner.py).
+Para reproduzir pelo [menu da datastream](../../preparacao-volumes.md#propor-e-extrair-recortes-pela-linha-central),
 entre em **Preparar recortes por galeria**, use a opção **5** com a
 configuração revisada e gere o plano em uma pasta nova. O resultado
 registra as estações e a cobertura em `plan.json` e os contornos em
@@ -274,7 +276,7 @@ A busca no planejador também pode comparar a cobertura por setor
 antes e depois dos filtros e escolher uma estação próxima com
 contorno sustentado. O campo `section_reviews` do `plan.json`
 registra os candidatos e preserva os cortes fixados acima.
-[Revisão automática dos contornos](planejamento-recortes-voxelizacao.md#revisão-de-contornos-no-planejador)
+[Revisão automática dos contornos](../../planejamento-recortes-voxelizacao.md#revisão-de-contornos-no-planejador)
 
 Os testes sintéticos confirmaram o descarte de um grupo lateral separado,
 a fronteira compartilhada entre recortes, a rejeição de dois contornos
@@ -410,7 +412,7 @@ tamanho do voxel. Nas pastas `ramo_001_001`, `ramo_001_005` e
 `proposal.section_bins_supported` nos `crop.json` e os contornos em
 `recorte.html`. Esses artefatos permanecem locais.
 Para recriar as vistas a partir dos PLYs, usar a opção 6 no
-[menu de preparação](preparacao-volumes.md#propor-e-extrair-recortes-pela-linha-central).
+[menu de preparação](../../preparacao-volumes.md#propor-e-extrair-recortes-pela-linha-central).
 
 ### Próximo ensaio: selecionar a abertura e buscar posições melhores
 
@@ -431,7 +433,7 @@ posição serve para avaliar um contorno observado e escolher um novo
 limite compartilhado. A evidência será registrada em duas etapas, com
 cobertura angular na escolha da seção e conectividade após reextrair e
 voxelizar os vizinhos. O lote de Archamps fica para depois desse ensaio.
-[Detalhes da busca e critérios de escolha](planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
+[Detalhes da busca e critérios de escolha](../../planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
 
 ## Abordagem escolhida
 

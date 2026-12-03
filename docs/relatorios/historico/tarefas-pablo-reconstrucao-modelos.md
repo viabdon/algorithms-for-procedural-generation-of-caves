@@ -1,5 +1,7 @@
 # Tarefas de Pablo — redes neurais e protocolo compartilhado
 
+> **Registro histórico.** Lista de tarefas da frente de dados e modelos antes da recoleta. [Fontes para a escrita](../README.md)
+
 Atualizado em 17/11/2026. Pablo conduz GAN, PCGRL e PCGARL em paralelo ao
 trabalho de Felipe nos clássicos, coleta e tabela. O
 [plano neural](plano-redes-neurais.md) detalha contratos, testes, recompensa,
@@ -11,13 +13,13 @@ limites, referências e critérios de aceitação. Ver também
 - [ ] Ampliar a busca ao redor de cortes com cobertura insuficiente. Testar
   posições nos dois sentidos em passos de quatro voxels e refinar em passos
   de um voxel. Recalcular o contorno com pontos do LAS em cada posição.
-  [Busca proposta](planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
+  [Busca proposta](../../planejamento-recortes-voxelizacao.md#busca-de-cortes-com-melhor-cobertura)
 - [ ] Testar um critério que acompanhe a abertura da galeria de interesse
   nas seções. Usar a tampa inicial do 001 para verificar a extensão lateral
   que passou com 16 faixas cobertas.
 - [ ] Investigar a ausência das duas tampas no limite 005/006, confirmada
   no Plotly e nos JSONs. Comparar a cobertura na faixa do LAS original e
-  nos pontos selecionados para estimar a seção. [Registro do caso](plano-reconstrucao-secoes.md#limite-005006-sem-tampas)
+  nos pontos selecionados para estimar a seção. [Registro do caso](../complementares/plano-reconstrucao-secoes.md#limite-005006-sem-tampas)
 - [ ] Ensaiar os cortes compartilhados 001/002 e 005/006 de Archamps /
   PostEtroiture. Registrar tentativas, reextrair os vizinhos em um plano
   separado e verificar o fechamento com o flood fill. Preservar 003 e 004
@@ -27,7 +29,7 @@ limites, referências e critérios de aceitação. Ver também
 
 ## Entregas iniciais
 
-- [ ] Ler `metrics/structural.py` e [métricas estruturais](metricas-estruturais.md);
+- [ ] Ler `metrics/structural.py` e [métricas estruturais](../../metricas-estruturais.md);
   combinar com Felipe conectividade, ocupação, degeneração, unidade e schema.
 - [ ] Especificar e testar MDP pequeno: observações, ações, transições, seed,
   orçamento e distinção entre término e truncamento; validar episódio aleatório.
@@ -37,11 +39,11 @@ limites, referências e critérios de aceitação. Ver também
   definir folds por caverna. Os quatro interiores não passaram a triagem.
 - [x] Preparar a GAN de ocupação/SDF e notebook Colab, com testes em máscaras
   artificiais, checkpoints e avaliação por seeds. Sem treino nas referências.
-- [x] Implementar o [piloto de recortes](planejamento-recortes-voxelizacao.md)
+- [x] Implementar o [piloto de recortes](../../planejamento-recortes-voxelizacao.md)
   com seleção em lotes, precisão local, seções, tampas, busca por janelas e
   máscara de reparo.
 - [ ] Revisar a geometria do 003 reparado e do controle 004 em resoluções
-  comparáveis e repetir o diagnóstico em outras galerias. [Resultados do piloto](plano-reconstrucao-secoes.md#evolucao-do-piloto-em-archamps)
+  comparáveis e repetir o diagnóstico em outras galerias. [Resultados do piloto](../complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 - [ ] Acordar o que PCGARL significa no projeto e a referência adversarial; testar
   alcançabilidade e custos do solucionador antes de acoplar os agentes.
 - [ ] Implementar provas pequenas e só então treinar, versionar checkpoints,

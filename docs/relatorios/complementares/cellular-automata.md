@@ -1,5 +1,7 @@
 # Teste NN — [nome curto]
 
+> **Documento complementar.** Ficha de registro para ensaios de CA. A tabela preenchida exemplifica o formato. [Fontes para a escrita](../README.md)
+
 **Objetivo da série:** medir como regra de borda, iterações, % inicial de rocha e sensibilidade (limiar) do autômato celular afetam conectividade e jogabilidade das cavernas geradas, comparando cada variação com o caso-base.
 
 ## Parâmetros

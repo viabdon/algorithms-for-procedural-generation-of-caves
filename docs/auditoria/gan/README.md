@@ -1,12 +1,12 @@
 # Auditoria dos voxels de referência para a GAN
 
 O relatório técnico explica a preparação dos recortes, os consertos e
-o estado atual das referências para a GAN. O histórico reúne as
+o estado dos pilotos anteriores à avaliação de 02/12. O histórico reúne as
 rodadas e indica onde conferir a evidência por recorte.
 [Relatório de voxelização](relatorio-voxelizacao.md) ·
 [Histórico das rodadas](historico-voxelizacao.md) ·
 [Linha central por random walk](proposta-linha-central-random-walk.md) ·
-[Lote pareado Racine e Random Walk](../../relatorios/comparacao-linha-central-holdout-carste.md)
+[Lote pareado Racine e Random Walk](../../relatorios/escrita/comparacao-linha-central-holdout-carste.md)
 
 ## Manifesto ativo de galerias a 16 cm
 
@@ -15,7 +15,7 @@ O fold `holdout_carste` tem 29 recortes de treino, oito de validação e
 Indian Tunnel permanece como avaliação externa. Os 52 tensores usam
 `64³`, com quatro janelas derivadas que preservam todo o ar da grade
 original. O estado permanece `gallery_proxy_pending_review`.
-[Inventário do fold](../../relatorios/inventario-gan-holdout-carste.md) ·
+[Inventário do fold](../../relatorios/escrita/inventario-gan-holdout-carste.md) ·
 [Manifesto](holdout_carste/splits.json) ·
 [Auditoria](holdout_carste/reference_audit.json) ·
 [Seleção das versões](holdout_carste/selecao_teste.json)
@@ -163,14 +163,14 @@ todos os folds separadamente e agregados, sem escolher só o mais favorável.
 Foi escolhido um piloto de **recortes por seções transversais sucessivas, com
 tampas computacionais nas extremidades**, para inferir o interior de uma
 galeria delimitada e preservar seus detalhes. O
-[plano detalhado](../../plano-reconstrucao-secoes.md) registra os passos,
+[plano detalhado](../../relatorios/complementares/plano-reconstrucao-secoes.md) registra os passos,
 as validações e a integração futura com a GAN; o
-[resumo simplificado](../../resumo-gargalo-gan.md) explica o problema atual.
+[resumo simplificado](../../relatorios/historico/resumo-gargalo-gan.md) explica o gargalo anterior aos treinos nas referências.
 O piloto local já produziu os primeiros interiores candidatos em Archamps.
 O 004 fechou com as tampas, enquanto o 003 exigiu diagnóstico por janelas
 e um remendo de um voxel. Esses resultados ficam em
 `data/processed/reference_sections/`, com revisão geométrica pendente,
-fora dos manifests e partições desta auditoria. [Evolução do piloto](../../plano-reconstrucao-secoes.md#evolucao-do-piloto-em-archamps)
+fora dos manifests e partições desta auditoria. [Evolução do piloto](../../relatorios/complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 
 Em 17/11/2026, o [planejamento dos recortes](../../planejamento-recortes-voxelizacao.md)
 detalhou a seleção incremental de pontos com contexto, as seções das tampas,

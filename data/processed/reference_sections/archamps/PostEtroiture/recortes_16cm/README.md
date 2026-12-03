@@ -55,7 +55,7 @@ do ar inferido continua pendente.
 Os documentos do repositório registram as estações exatas, o
 diagnóstico das fugas, a diferença entre tampas e reparos e o cálculo
 da grade de 68 células em X no 005.
-[Registro do piloto](../../../../../../docs/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps) ·
+[Registro do piloto](../../../../../../docs/relatorios/complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps) ·
 [Planejamento dos recortes](../../../../../../docs/planejamento-recortes-voxelizacao.md#como-a-grade-cresce-ao-mover-um-corte) ·
 [Relatório de voxelização](../../../../../../docs/auditoria/gan/relatorio-voxelizacao.md#5-archamps-do-primeiro-erro-ao-fechamento-do-piloto)
 

@@ -1,6 +1,8 @@
 # Tabelas comparativas do benchmark final
 
-Resultados do TCC para o fold `holdout_carste`. [Dados por saída](../auditoria/benchmark-final/saidas.csv) · [Protocolo](benchmark-final-protocolo.md) · [Complemento dos híbridos](benchmark-final-complemento-rw.md)
+> **Coleta histórica de 30/11/2026.** [Auditoria da avaliação de 02/12](<../../auditoria/benchmark-reconstrucao/README.md>).
+
+Resultados históricos do fold `holdout_carste`. [Dados por saída](<../../auditoria/benchmark-final/saidas.csv>) · [Protocolo](<benchmark-final-protocolo.md>) · [Complemento dos híbridos](<benchmark-final-complemento-rw.md>)
 
 ## Referências por caverna e partição
 

@@ -1,5 +1,7 @@
 # Verificações da implementação GAN — 15/11/2026
 
+> **Registro histórico.** Verificações sintéticas de novembro, anteriores aos seis treinos nas referências. [Fontes para a escrita](../README.md)
+
 **Nenhum treino foi executado nas referências.** As atualizações de pesos
 abaixo são exclusivamente testes automatizados de um ou dois passos sobre
 pequenas máscaras artificiais. Não há checkpoint de caverna treinado nem

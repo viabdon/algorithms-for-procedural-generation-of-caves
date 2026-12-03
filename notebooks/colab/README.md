@@ -1,6 +1,6 @@
 # Notebooks Colab
 
-O [fold ativo de galerias](../../docs/relatorios/inventario-gan-holdout-carste.md)
+O [fold ativo de galerias](../../docs/relatorios/escrita/inventario-gan-holdout-carste.md)
 é `holdout_carste`, com 29 recortes de treino, oito de validação e 15 de
 teste. O [template](template_01_gan_reference_volumes.ipynb) lê o fold e a
 raiz de dados do pacote e concentra as opções na célula **Parâmetros do
@@ -9,13 +9,13 @@ notebooks de [ocupação](gan-piloto-holdout-carste/gan-occupancy64.ipynb)
 e [SDF](gan-piloto-holdout-carste/gan-sdf64.ipynb), arquivados com as
 saídas da execução. Os NPZ precisam estar
 disponíveis nos caminhos registrados no manifesto de galerias.
-[Relatório do piloto](../../docs/relatorios/gan-piloto-holdout-carste.md)
+[Relatório do piloto](../../docs/relatorios/complementares/gan-piloto-holdout-carste.md)
 
 ## Preparar e abrir
 
-Para o benchmark final, abra [benchmark-final-t4.ipynb](benchmark-final-t4.ipynb) com GPU T4 e use o ZIP congelado em `data/processed/gan_colab_holdout_carste.zip`.
+Para reproduzir a série histórica da T4 de 30/11, abra [benchmark-final-t4.ipynb](benchmark-final-t4.ipynb) com GPU T4 e use o ZIP congelado em `data/processed/gan_colab_holdout_carste.zip`.
 
-Na extensão Colab do VS Code, use **Upload to Colab** no menu do ZIP no Explorer. Informe o caminho remoto em `BUNDLE_PATH` e defina `BROWSER_TRANSFERS=False`. Monte o Drive para gravar os ZIPs em uma pasta persistente indicada em `RESULTS_DIR`. [Guia de reprodução](../../docs/relatorios/benchmark-final.md#reprodução)
+Na extensão Colab do VS Code, use **Upload to Colab** no menu do ZIP no Explorer. Informe o caminho remoto em `BUNDLE_PATH` e defina `BROWSER_TRANSFERS=False`. Monte o Drive para gravar os ZIPs em uma pasta persistente indicada em `RESULTS_DIR`. [Guia de reprodução](../../docs/relatorios/historico/benchmark-final.md#reprodução)
 
 Na raiz do projeto, empacote os 52 recortes auditados:
 
@@ -51,9 +51,9 @@ congelados no teste. A rodada documentada usou uma Tesla T4.
 
 A célula de avaliação compara as saídas de um checkpoint congelado aos
 recortes das cavernas de teste, com controles de cópia e todo-sólido. O
-piloto registrou 259 sementes de inferência por variante. Os inteiros da
+piloto registrou 259 sementes de inferência por variante. A [avaliação de 02/12](../../docs/relatorios/escrita/benchmark-reconstrucao-protocolo.md) usa 64 saídas por checkpoint. Os inteiros da
 lista pertencem a `[0,2**63)`. O guia registra um par repetido e o
-diagnóstico previsto para os latentes. [Guia de avaliação](../../docs/relatorios/guia-intuitivo-gan-piloto.md#o-que-sabemos-sobre-novidade)
+diagnóstico previsto para os latentes. [Guia de avaliação](../../docs/relatorios/complementares/guia-intuitivo-gan-piloto.md#o-que-sabemos-sobre-novidade)
 
 Para abrir resultados exportados no template, indique a pasta do treino
 em `RUN_DIR_OVERRIDE` e configure a mesma lista de sementes de inferência
@@ -78,8 +78,7 @@ Guardar `evaluation.json`, campos `*.field.npz`, volumes `seed_N.npz`,
 logs e checkpoints em `results/gans/`, ignorado pelo Git. Versionar a
 configuração, o manifesto e a auditoria compacta com os hashes das
 execuções. Identificar hardware e versões ao relatar tempos de Colab e
-de execução local. PCGRL, PCGARL e a integração com o benchmark dos
-clássicos têm etapas próprias no [plano neural](../../docs/plano-redes-neurais.md).
+de execução local. O [registro de treinos da T4](../../docs/auditoria/benchmark-final/treinos-t4.csv) reúne as execuções reaproveitadas na avaliação final.
 
 Cada seed produz um trecho gerado. Para montar vários trechos num volume
 maior, use um plano com posições ZYX e verifique a continuidade do ar.

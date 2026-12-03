@@ -1,5 +1,7 @@
 # Origem das nuvens de cavernas
 
+> **Inventário de origem de 07/11/2026.** Para a composição e as partições da avaliação final, consulte o [inventário do fold cárstico](../relatorios/escrita/inventario-gan-holdout-carste.md).
+
 O arquivo [origem_nuvens.csv](origem_nuvens.csv) registra a identificação inicial
 das nuvens ativas no HD externo, consultadas em 07/11/2026. É um inventário de
 origem, não uma aprovação de volumes para treinamento.

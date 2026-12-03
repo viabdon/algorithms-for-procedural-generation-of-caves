@@ -16,7 +16,7 @@ from cavegen.tools.random_walk_points.generator import gerar_rede, escavar_rede
 from cavegen.tools.sdf.sdf import sdf_do_volume
 from cavegen.training.reference_data import sha256_file, voxel_hash
 
-SUPPLEMENT = ROOT / "docs/relatorios/benchmark-final-complemento-rw.md"
+SUPPLEMENT = ROOT / "docs/relatorios/historico/benchmark-final-complemento-rw.md"
 METHODS = ("ca27", "rw_pontos_r3", "rw_sdf_ca_r15", "rw_sdf_ca_r3")
 
 

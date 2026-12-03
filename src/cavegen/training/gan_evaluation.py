@@ -1,6 +1,6 @@
 """Compara distribuições de cavernas sem pares e avalia cópia e colapso da GAN.
 
-Veja docs/relatorios/guia-intuitivo-gan-piloto.md.
+Veja docs/relatorios/complementares/guia-intuitivo-gan-piloto.md.
 """
 
 from __future__ import annotations

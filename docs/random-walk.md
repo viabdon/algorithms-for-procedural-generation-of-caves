@@ -146,7 +146,7 @@ O **peso 002** do CA foi gerado por essa etapa, antes da migração: Knotlow Cav
 
 ### Teste rápido do CA com o peso 002
 
-Mesma configuração do Dia 8 do [diário](diario-naufrago.md) com o Elaphes (seed 1 do CA, borda zeros, 3 iterações), rodado em memória, sem gravar resultado. IoU contra os 857 vazios da Knotlow:
+Mesma configuração do Dia 8 do [diário](relatorios/complementares/diario-naufrago.md) com o Elaphes (seed 1 do CA, borda zeros, 3 iterações), rodado em memória, sem gravar resultado. IoU contra os 857 vazios da Knotlow:
 
 | s | vazios | IoU | cobre da Knotlow | vazios fora dela |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ O peso guia o CA do mesmo jeito que o do Elaphes: a sensibilidade controla a esp
 ## Limites e pendências
 
 - **Faixa dos parâmetros.** `generate_random_walk` aceita `weight`, `k` e `spacer` contínuos e fora das faixas do C# (`weight` em [0,1; 1], `k` e `spacer` inteiros em [1, 30]). Se o ajuste genético buscar nesses parâmetros, precisa respeitar essas faixas para o gerador continuar sendo o do projeto base. Decisão pendente com o Pablo.
-- **Forma vem dos waypoints.** Os waypoints foram postos à mão sobre cavernas reais (Knotlow, Upper Long Churns, Odins Mine). Métricas de semelhança do Random Walk medem em boa parte os waypoints, e usar alguma dessas cavernas como referência de avaliação seria vazamento. Ver [ajustes metodológicos](methodology-adjustments.md#3-extensões-condicionadas-e-neurais).
+- **Forma vem dos waypoints.** Os waypoints foram postos à mão sobre cavernas reais (Knotlow, Upper Long Churns, Odins Mine). Métricas de semelhança do Random Walk medem em boa parte os waypoints, e usar alguma dessas cavernas como referência de avaliação seria vazamento. Ver [ajustes metodológicos](relatorios/historico/methodology-adjustments.md#3-extensões-condicionadas-e-neurais).
 - **Caverna do protocolo.** O padrão é `knotlow_cavern`; a caverna usada no benchmark precisa ser combinada com o Pablo.
 - **Benchmark.** `uv run --locked poe benchmark` e a opção **1 → Random Walk** de `uv run --locked poe menu` usam `caverna` e `raio_voxels`. A grade deve ser cúbica, com lado maior que 5.
 - **Caminho dos grafos.** `configs/random_walk/` é encontrado por caminho relativo ao arquivo (`Path(__file__).parents[4]`): funciona rodando do repositório ou de instalação editável, não de um pacote instalado fora dele.
@@ -204,4 +204,4 @@ Se a cena original já estiver disponível no HD, use `--cena` com o caminho
 absoluto do `SampleScene.unity` da revisão usada. Para conferir a exportação
 sem substituir os grafos do checkout, use `--saida tmp/waypoints`.
 
-Ver [arquitetura](architecture.md), [roadmap](roadmap.md) e tarefas de [Felipe](tarefas-felipe-sdf-ca.md) e [Pablo](tarefas-pablo-reconstrucao-modelos.md).
+Ver [arquitetura](relatorios/historico/architecture.md), [roadmap](relatorios/historico/roadmap.md) e tarefas de [Felipe](relatorios/historico/tarefas-felipe-sdf-ca.md) e [Pablo](relatorios/historico/tarefas-pablo-reconstrucao-modelos.md).

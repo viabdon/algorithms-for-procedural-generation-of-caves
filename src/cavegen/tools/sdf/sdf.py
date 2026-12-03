@@ -149,7 +149,7 @@ def sdf_do_volume(vazio: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray
         Devolve (sdf, borda, interno) do vazio de um gerador.
         Borda é o vazio que encosta em rocha por face (erosão, como o classificar
         do RW), e não o que encosta na água do flood fill: assim a rocha cercada
-        de vazio continua negativa, como pede o docs/architecture.md. É o mesmo
+        de vazio continua negativa, como pede o docs/relatorios/historico/architecture.md. É o mesmo
         cálculo do antigo peso.py da random_walk_points.
         vazio: matriz booleana (depth, height, width), True no vazio.
     """

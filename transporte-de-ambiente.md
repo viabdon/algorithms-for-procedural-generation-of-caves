@@ -36,11 +36,7 @@ venham com `git pull`.
   desenvolvimento, testes e orientação. Como esse arquivo pode estar ignorado
   na cópia local, confirme separadamente que ele existe na máquina de destino.
 - Leia `README.md` para objetivo, instalação, comandos e limites do benchmark.
-- Consulte `Orientacao-codex.md`, `docs/roadmap.md`,
-  `docs/methodology-adjustments.md` e `docs/architecture.md` para decisões e
-  próximos passos. As divisões de tarefas estão em
-  `docs/tarefas-pablo-reconstrucao-modelos.md` e
-  `docs/tarefas-felipe-sdf-ca.md`.
+- Use o [índice de relatórios](docs/relatorios/README.md) para localizar o protocolo, os dados auditados, o catálogo para jogos e os registros históricos.
 - Trate resultados confirmados e hipóteses separadamente. O scan do Elaphes
   é referência de **superfície**, sem interior validado; não usar IoU
   volumétrica ou SDF real dele no benchmark atual.
@@ -85,9 +81,7 @@ Os caminhos de dados externos dependem da máquina. O volume `D:` foi usado em
 outro ambiente; confirme montagem, caminho e término de qualquer extração antes
 de ler, calcular hashes ou validar arquivos. Evite duplicar point clouds grandes.
 
-Felipe finaliza os clássicos e assume coleta de métricas e tabela comparativa;
-Pablo inicia GAN, PCGRL e PCGARL. A dupla acorda o protocolo comum. Consulte o
-[roadmap](docs/roadmap.md) e o [plano neural](docs/plano-redes-neurais.md).
+As fontes versionadas identificam os arquivos locais necessários para cada reprodução. [Protocolo de reconstrução](docs/relatorios/escrita/benchmark-reconstrucao-protocolo.md) · [Catálogo para jogos](docs/experiments/catalogo-procedural-jogos.md)
 
 Registre o ambiente de cada medição. Resultados de Colab, máquina local e
 ROCm devem ser identificados separadamente; não misture seus tempos em uma
@@ -102,15 +96,12 @@ Use esta mensagem ao iniciar uma nova sessão, completando a última linha:
 
 > Estou continuando o TCC CaveGen na branch de trabalho atual. Leia
 > `AGENTS.md`, `README.md` e `transporte-de-ambiente.md` antes de
-> alterar arquivos. Confirme `git status`, branch e último commit. O
-> benchmark atual compara inicialmente Random Walk e Cellular Automata em
-> volumes booleanos ZYX; o Elaphes é somente referência de superfície, sem
-> IoU volumétrica validada. Use preferencialmente o volume `D:` para point
-> clouds e confirme se qualquer descompactação terminou antes da leitura.
-> Pablo inicia GAN, PCGRL e PCGARL; Felipe finaliza os clássicos e conduz
-> coleta e tabela comparativa. Siga as regras de testes do projeto.
+> alterar arquivos. Confirme `git status`, branch e último commit. Para a escrita,
+> comece por `docs/relatorios/README.md`. A avaliação de 02/12 reúne CA,
+> Random Walk por linha central e duas GANs. O catálogo qualitativo de jogos
+> tem exemplos e fontes próprias. Os artefatos locais necessários dependem da tarefa.
 > Minha próxima tarefa é: **[descrever aqui]**.
 
 Atualize esta seção quando uma decisão nova ainda não estiver registrada nos
 documentos do repositório. Para decisões duradouras, prefira atualizar o
-documento metodológico ou o roadmap correspondente.
+protocolo ou a documentação do fluxo correspondente.

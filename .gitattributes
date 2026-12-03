@@ -1,6 +1,6 @@
 # Preserva os bytes dos cinco arquivos identificados por SHA-256 na coleta clássica.
 /configs/experiments/final_carste.json text eol=lf
-/docs/relatorios/benchmark-final-protocolo.md text eol=lf
-/docs/relatorios/benchmark-final-complemento-rw.md text eol=lf
+/docs/relatorios/historico/benchmark-final-protocolo.md text eol=lf
+/docs/relatorios/historico/benchmark-final-complemento-rw.md text eol=lf
 /src/cavegen/benchmark/final_cpu.py text eol=lf
 /src/cavegen/benchmark/final_hybrid.py text eol=lf

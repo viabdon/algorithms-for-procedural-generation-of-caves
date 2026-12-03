@@ -1,5 +1,7 @@
 # Diário do Náufrago — Geração Procedural de Cavernas
 
+> **Documento complementar.** Os relatos acompanham o desenvolvimento dos clássicos e os ensaios de Felipe. Para recuperar um resultado local, identifique o dia, a configuração e os artefatos do ensaio. [Fontes para a escrita](../README.md)
+
 > Registro pessoal do desenvolvimento dos algoritmos clássicos do TCC (Random
 > Walk 3D e Cellular Automata 3D), escrito como um diário de bordo: a cada
 > "dia" de exploração, o que foi tentado, o que funcionou, o que confundiu e o
@@ -14,7 +16,7 @@ diário sem quebrar o padrão.
 1. **O que é isto.** Um relato em primeira pessoa (voz do Felipe) do processo
    de implementação dos algoritmos, separado da documentação oficial do
    projeto. Decisões de arquitetura definitivas ficam em
-   `docs/architecture.md`, o plano geral em `docs/roadmap.md`, e testes
+   `docs/relatorios/historico/architecture.md`, o plano geral em `docs/relatorios/historico/roadmap.md`, e testes
    formais de parâmetros em `docs/experiments/`. Este diário é o "como
    cheguei lá" — o raciocínio, as tentativas e os tropeços — não a versão
    final polida.
@@ -444,7 +446,7 @@ diretamente o problema da explosão combinatória que registrei no Dia 2 (as
 a ser muito mais viável em termos de tempo.
 
 Essa otimização também ganhou uma justificativa metodológica própria, que
-registrei em `docs/methodology-adjustments.md`: se o Cellular Automata vai
+registrei em `docs/relatorios/historico/methodology-adjustments.md`: se o Cellular Automata vai
 ser comparado contra métodos de IA — que rodam sobre bibliotecas compiladas —
 deixá-lo rodando num laço Python puro seria uma comparação de desempenho
 injusta. E, do lado da métrica de complexidade de implementação, a simetria
@@ -470,7 +472,7 @@ aparece.
 
 **Algoritmo:** Cellular Automata 3D, Random Walk 3D (SDF como campo de controle)
 **Commits relacionados:** `2290df4` (divisão de tarefas SDF/CA, em
-`docs/tarefas-felipe-sdf-ca.md`)
+`docs/relatorios/historico/tarefas-felipe-sdf-ca.md`)
 
 ### Tipo A — Narrativa
 
@@ -642,7 +644,7 @@ borda mais próxima com a EDT exata do scipy (`distance_transform_edt`), e o
 sinal vem da classificação da inundação: positivo dentro, negativo fora,
 zero na borda. No Elaphes 64³ o campo vai de +2 no interno até −63,16 no
 ponto mais distante do lado de fora. Esse sinal é o inverso do
-`docs/architecture.md` (lá `SDF < 0` é vazio), então o arquivo gerado grava
+`docs/relatorios/historico/architecture.md` (lá `SDF < 0` é vazio), então o arquivo gerado grava
 a convenção usada, até alinhar isso com o Pablo.
 
 Plotando o SDF, apareceu uma suspeita de água dentro da caverna, ou seja,
@@ -931,7 +933,7 @@ melhor.
 - **Contra o sorteio:** já sem a escala nos genes, com 100 candidatos e uma
   execução de cada, o algoritmo genético fez 0,637 e a busca aleatória 0,617
   (0,656 e 0,639 nas seeds reservadas). É pouco pra dizer qual é melhor. Os
-  [ensaios exploratórios de 28/11](experiments/duvidas-2026-11-28/README.md#3-busca-exaustiva-ga-e-busca-aleatória),
+  [ensaios exploratórios de 28/11](../../experiments/duvidas-2026-11-28/README.md#3-busca-exaustiva-ga-e-busca-aleatória),
   com outro alvo, repetiram a comparação muitas vezes: com o mesmo número de
   candidatos o sorteio empata ou ganha; com número parecido de execuções do CA,
   o algoritmo genético leva uma vantagem pequena.
@@ -1143,7 +1145,7 @@ desconexos, e um tubo mais grosso resolveria um pouco esse problema.
 - **Túnel mais grosso:** um ensaio exploratório de 28/11 testou, com 10 redes e
   10 seeds. Em s = 13, o raio 3 deu em média 1,3 pedaço (72% das execuções num só);
   com raio 1,5, foram 6,4 pedaços em s = 12, a melhor sensibilidade dele
-  ([registro](experiments/duvidas-2026-11-28/README.md#1-túnel-mais-grosso-no-random-walk-procedural)).
+  ([registro](../../experiments/duvidas-2026-11-28/README.md#1-túnel-mais-grosso-no-random-walk-procedural)).
 
 ---
 

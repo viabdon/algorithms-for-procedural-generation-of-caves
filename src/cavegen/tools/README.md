@@ -100,7 +100,7 @@ O NPZ guarda a origem ZYX, a escala e a posição de cada trecho, junto da
 semente e da identificação do checkpoint quando disponíveis. No primeiro
 ensaio com saídas das GANs, registre os trechos, o plano, a conectividade
 da união e a quantidade de ar. O piloto da semente 17 avaliou os trechos
-individualmente. [Relatório do piloto](../../../docs/relatorios/gan-piloto-holdout-carste.md)
+individualmente. [Relatório do piloto](../../../docs/relatorios/complementares/gan-piloto-holdout-carste.md)
 
 ## Dados
 

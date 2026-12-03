@@ -4,7 +4,7 @@
 
 Em 27/11, o piloto passou a usar `holdout_carste`, com 52 recortes a
 16 cm. As contagens históricas deste relatório descrevem os ensaios
-anteriores à atualização. [Inventário ativo](../../relatorios/inventario-gan-holdout-carste.md) ·
+anteriores à atualização. [Inventário ativo](../../relatorios/escrita/inventario-gan-holdout-carste.md) ·
 [Vallorbe e novo fold](historico-voxelizacao.md#vallorbe-e-novo-fold-cárstico)
 
 ## Resumo executivo
@@ -215,7 +215,7 @@ selecionada. Todas as máscaras de ar foram reproduzidas. A retirada
 das tampas auxiliares reabriu 005 e 006, que continuam com indicação
 de revisão geométrica. Os artefatos estão no plano
 `piloto_2mm_6_trechos_revisao_tampas`.
-[Registro detalhado do piloto](../../plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
+[Registro detalhado do piloto](../../relatorios/complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 
 ## 6. Extensão para os outros levantamentos
 

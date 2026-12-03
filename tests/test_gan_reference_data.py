@@ -126,10 +126,10 @@ def test_colab_bundle_contains_audited_inputs_and_no_raw_clouds(tmp_path):
     repository = tmp_path / "repo"
     audit = write_caves(repository / "data/processed/references")
     files = {"README.md": "test", "pyproject.toml": "test", "src/cavegen/__init__.py": "",
-             "docs/plano-redes-neurais.md": "plan", "docs/auditoria/origem_nuvens.csv": "test",
-             "docs/plano-reconstrucao-secoes.md": "reconstruction plan",
+             "docs/relatorios/historico/plano-redes-neurais.md": "plan", "docs/auditoria/origem_nuvens.csv": "test",
+             "docs/relatorios/complementares/plano-reconstrucao-secoes.md": "reconstruction plan",
              "docs/planejamento-recortes-voxelizacao.md": "crop bounds plan",
-             "docs/resumo-gargalo-gan.md": "plain language summary",
+             "docs/relatorios/historico/resumo-gargalo-gan.md": "plain language summary",
              "docs/preparacao-volumes.md": "preparation guide",
              "data/processed/README.md": "data layout",
              "docs/auditoria/gan/splits.json": json.dumps(make_splits(audit)),
@@ -142,8 +142,8 @@ def test_colab_bundle_contains_audited_inputs_and_no_raw_clouds(tmp_path):
     with zipfile.ZipFile(bundle) as archive:
         assert "bundle_manifest.json" in archive.namelist()
         assert "docs/planejamento-recortes-voxelizacao.md" in archive.namelist()
-        assert "docs/plano-reconstrucao-secoes.md" in archive.namelist()
-        assert "docs/resumo-gargalo-gan.md" in archive.namelist()
+        assert "docs/relatorios/complementares/plano-reconstrucao-secoes.md" in archive.namelist()
+        assert "docs/relatorios/historico/resumo-gargalo-gan.md" in archive.namelist()
         assert not any(name.startswith("data/raw") for name in archive.namelist())
         manifest = json.loads(archive.read("bundle_manifest.json"))
         import hashlib
@@ -162,9 +162,9 @@ def test_colab_bundle_selects_gallery_fold_and_evidence_under_a_broad_root(tmp_p
     audit = audit_gallery_references(root, plans, resolution=16, voxel_size=0.28)
     splits = make_splits(audit)
     splits_file = repository / "docs/auditoria/gan/pilot/splits.json"
-    for name in ("README.md", "pyproject.toml", "docs/plano-redes-neurais.md",
-                 "docs/plano-reconstrucao-secoes.md", "docs/planejamento-recortes-voxelizacao.md",
-                 "docs/resumo-gargalo-gan.md", "docs/preparacao-volumes.md",
+    for name in ("README.md", "pyproject.toml", "docs/relatorios/historico/plano-redes-neurais.md",
+                 "docs/relatorios/complementares/plano-reconstrucao-secoes.md", "docs/planejamento-recortes-voxelizacao.md",
+                 "docs/relatorios/historico/resumo-gargalo-gan.md", "docs/preparacao-volumes.md",
                  "data/processed/README.md", "docs/auditoria/origem_nuvens.csv"):
         path = repository / name
         path.parent.mkdir(parents=True, exist_ok=True)

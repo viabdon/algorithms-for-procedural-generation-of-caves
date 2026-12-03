@@ -46,14 +46,15 @@ def build_bundle(repository: str | Path, output: str | Path, *,
             selected.update(path.with_name(name) for name in row.get("gallery_evidence", {}))
     if root_name == "data/processed/references" and splits_name == "docs/auditoria/gan/splits.json":
         selected.update(p for p in reference_root.rglob("*") if p.is_file() and p.suffix != ".zip")
-    selected.update(repository / path for path in ("docs/plano-redes-neurais.md",
-                                                   "docs/plano-reconstrucao-secoes.md",
+    selected.update(repository / path for path in ("docs/relatorios/historico/plano-redes-neurais.md",
+                                                   "docs/relatorios/complementares/plano-reconstrucao-secoes.md",
                                                    "docs/planejamento-recortes-voxelizacao.md",
-                                                   "docs/resumo-gargalo-gan.md",
+                                                   "docs/relatorios/historico/resumo-gargalo-gan.md",
                                                    "docs/preparacao-volumes.md",
                                                    "data/processed/README.md",
                                                    "docs/auditoria/origem_nuvens.csv"))
-    for name in ("docs/relatorios/inventario-gan-holdout-carste.md", "src/cavegen/tools/README.md"):
+    for name in ("docs/relatorios/escrita/inventario-gan-holdout-carste.md",
+                 "docs/relatorios/historico/verificacao.md", "src/cavegen/tools/README.md"):
         path = repository / name
         if path.is_file():
             selected.add(path)

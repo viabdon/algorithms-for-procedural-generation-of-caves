@@ -1,6 +1,8 @@
 # Tarefas do Felipe — CA, Random Walk e algoritmo evolutivo
 
-**Responsabilidades atualizadas em 02/11/2026; migração do Random Walk em `216f38d` a `e121f44`.** Felipe continua responsável pelo CA, já iniciou o progresso no Random Walk e, depois da estabilização desses geradores e da interface comum de métricas, implementará o algoritmo evolutivo. Flood fill e SDF real do Elaphes não são dependências do benchmark. Ver o [resumo quinzenal](relatorios/resumo-quinzenal-tcc-2026-10-18.docx), o [roadmap](roadmap.md) e as [tarefas de Pablo](tarefas-pablo-reconstrucao-modelos.md).
+> **Registro histórico.** Lista de tarefas da frente clássica antes da recoleta. [Fontes para a escrita](../README.md)
+
+**Responsabilidades atualizadas em 02/11/2026; migração do Random Walk em `216f38d` a `e121f44`.** Felipe continua responsável pelo CA, já iniciou o progresso no Random Walk e, depois da estabilização desses geradores e da interface comum de métricas, implementará o algoritmo evolutivo. Flood fill e SDF real do Elaphes não são dependências do benchmark. Ver o [resumo quinzenal](resumo-quinzenal-tcc-2026-10-18.docx), o [roadmap](roadmap.md) e as [tarefas de Pablo](tarefas-pablo-reconstrucao-modelos.md).
 
 
 > **Atualização em 06/11/2026:** Felipe finaliza os clássicos e assume a coleta
@@ -29,7 +31,7 @@ o estado verificado neste checkout e o [roadmap](roadmap.md).
 
 Felipe finaliza a integração dos clássicos e conduz coleta de métricas e tabela comparativa; o algoritmo evolutivo continua planejado. Pablo conduz a frente neural. Os dois fecham juntos métricas, sementes, orçamento e hardware.
 
-Em 02/11/2026 o gerador de Random Walk do pacote passou a ser o porte do projeto base feito pelo Felipe (ver [Random Walk](random-walk.md)), no lugar do random walk de 6 direções criado na estrutura inicial do projeto (`cab2d1e`, Pablo). Felipe conduz sua integração e experimentos no benchmark.
+Em 02/11/2026 o gerador de Random Walk do pacote passou a ser o porte do projeto base feito pelo Felipe (ver [Random Walk](../../random-walk.md)), no lugar do random walk de 6 direções criado na estrutura inicial do projeto (`cab2d1e`, Pablo). Felipe conduz sua integração e experimentos no benchmark.
 
 ## Base disponível
 
@@ -66,7 +68,7 @@ Em 02/11/2026 o gerador de Random Walk do pacote passou a ser o porte do projeto
 
 ## Random Walk ponderado do projeto base
 
-Detalhes, números medidos e limites em [Random Walk](random-walk.md).
+Detalhes, números medidos e limites em [Random Walk](../../random-walk.md).
 
 - [x] Exportar os grafos de waypoints da cena do projeto base (3D-Cave-Generation, `7a6c617`) para `configs/random_walk/` (`example`, `knotlow_cavern`, `upper_long_churns`, `odins_mine`) com `exportar_cena.py`. O grafo de cada YAML é idêntico ao da cena nas quatro cavernas; o gerador lê os YAMLs versionados. Commit `216f38d`.
 - [x] Migrar `random_walk_temp/` para `src/cavegen/generators/random_walk/` sem mudança de lógica, com `generate_random_walk(...) -> Volume3D` e `RandomWalkGenerator`, apagando o protótipo e o `random_walk.py` de 6 direções. Evidência: NPZ da seed 1 das quatro cavernas (caminhos, inícios, classificação `64³`) idênticos bit a bit aos do protótipo; `tests/test_random_walk.py` (17) e `tests/test_random_walk_fidelidade.py` (15); suíte com 93 testes em `fe3fd04`, só `test_f32` falhando (`PermissionError` do Windows, anterior). Commits `df9b27b`, `fe3fd04` e `e121f44`.
@@ -83,14 +85,14 @@ Detalhes, números medidos e limites em [Random Walk](random-walk.md).
 Decididas pelo Felipe em 28/11/2026.
 
 - [x] Desacoplar a `random_walk_points` do SDF: ela grava só o volume, e o SDF sai da tool `sdf/`, que passou a aceitar o NPZ de resultado (chave `matrix`, com `metadata` opcional; o nome do campo leva a pasta da ferramenta). Saíram da `random_walk_points` o `peso.py`, a pasta `npz/` e a linha no `.gitignore`. Evidência: o `peso_005` do CA sai idêntico pelo caminho novo, `sdf.py <result> --log 2` seguido de `cellular_automata.pesos <sdf>` (diferença máxima 0,0), e os testes do peso em `tests/test_random_walk_points.py` e `tests/test_sdf.py` provam isso. O volume em `matrix` é classificado por erosão, e não pelo flood fill, para a rocha cercada de vazio continuar negativa (achado do revisor). Suíte com 489 testes em 28/11/2026, com as mesmas 8 falhas de antes da mudança (caminho curto do Windows em `test_run_reference_voxelization`, `test_f32`, `test_plot_volumes`, imports de `test_menu` e `test_experiment_records`).
-- [x] Implementar a tool `ca_geodes` conforme as regras confirmadas em [`src/cavegen/tools/ca_geodes/README.md`](../src/cavegen/tools/ca_geodes/README.md): generator, results, plot com as seis etapas, menu, `tests/test_ca_geodes.py` (23 testes) e `tests/test_ca_geodes_revisor.py` (11, do revisor). O raio dos túneis (`2 · SDF + 2`) e o segundo CA (s=10, 40 iterações) foram calibrados. Evidência: resultados 001 a 005 com plots, de 90% a 100% dos nós da rede no mesmo pedaço com proporção 0,25.
+- [x] Implementar a tool `ca_geodes` conforme as regras confirmadas em [`src/cavegen/tools/ca_geodes/README.md`](../../../src/cavegen/tools/ca_geodes/README.md): generator, results, plot com as seis etapas, menu, `tests/test_ca_geodes.py` (23 testes) e `tests/test_ca_geodes_revisor.py` (11, do revisor). O raio dos túneis (`2 · SDF + 2`) e o segundo CA (s=10, 40 iterações) foram calibrados. Evidência: resultados 001 a 005 com plots, de 90% a 100% dos nós da rede no mesmo pedaço com proporção 0,25.
 - [x] Decidir o dilema da calibração da `ca_geodes` (rede ligada com caverna em bloco ou caverna menor com rede solta). Decidido pelo Felipe em 28/11/2026: menos geodos (proporção 0,22), mesma sensibilidade e iterações nos dois CAs (10 e 12), túneis mais finos que antes (`SDF + 1,5`, raio típico 2,5) e escavados na matriz inicial do segundo CA. Evidência: resultados 006 a 011, todos com 100% dos nós da rede no mesmo pedaço e caverna final entre 3,8% e 6,1% de vazio.
 - [ ] Decidir qual regra fica como padrão da `ca_geodes`: a da rodada 3 (túneis escavados, raio 2,5, liga a rede inteira) ou a da rodada 4, que o Felipe preferiu (túneis só no peso, raio 4, a do resultado 004). A rodada 4 se parte quando os túneis são longos (016 a 018); com 160 iterações no segundo CA ela se liga, mas a caverna sobe para 9% a 12% de vazio. As quatro rodadas estão documentadas no README da tool. Aceite: padrão escolhido e registrado.
 - [ ] Decidir o destino dos targets isolados da `ca_geodes` (de 3 a 7 por caverna com 0,22, que são os pedaços soltos da caverna final) e dos túneis que cruzam outro geodo (de 0 a 1 por caverna com 0,22). Aceite: decisão registrada no README da tool.
 
 ## Etapa seguinte — algoritmo evolutivo para os dois geradores
 
-**Desenho do GA do CA decidido pelo Felipe em 12/11/2026.** Justificativa e limites em [ajustes metodológicos](methodology-adjustments.md#3-extensões-condicionadas-e-neurais). Estado verificado na branch `CA` em 28/11/2026 (`1fe2c39`): o GA está implementado em `cellular_automata/genetico/` e os testes dele passaram na suíte. Os itens abaixo seguem abertos até a conferência de cada critério de aceite. A busca aleatória de controle e o IoU entre seeds foram medidos de forma [exploratória](experiments/duvidas-2026-11-28/README.md); o valor do acréscimo, a escolha da iteração e a caverna fora da busca continuam sem decisão. O caminho até o artigo está no [mapa de evidências](artigo-evidencias.md).
+**Desenho do GA do CA decidido pelo Felipe em 12/11/2026.** Justificativa e limites em [ajustes metodológicos](methodology-adjustments.md#3-extensões-condicionadas-e-neurais). Estado verificado na branch `CA` em 28/11/2026 (`1fe2c39`): o GA está implementado em `cellular_automata/genetico/` e os testes dele passaram na suíte. Os itens abaixo seguem abertos até a conferência de cada critério de aceite. A busca aleatória de controle e o IoU entre seeds foram medidos de forma [exploratória](../../experiments/duvidas-2026-11-28/README.md); o valor do acréscimo, a escolha da iteração e a caverna fora da busca continuam sem decisão. O caminho até o artigo está no [mapa de evidências](artigo-evidencias.md).
 
 Resumo do desenho: pacote `src/cavegen/generators/cellular_automata/genetico/` (até 22/11/2026, `src/cavegen/optimization/genetic/`), organizado em pipeline (`1_entrada/` → `campos.py` → `busca.py` → `resultados.py`, ver o README da pasta), com `algoritmo.py` (motor genérico, reaproveitável no Random Walk), `aptidao.py` (nota e penalidades) e `ca.py` (cromossomo e limites do CA); grade sempre `64³` ZYX; peso e alvo vindos do mesmo campo de cada caverna avaliada (padrão: só o Elaphes; revisão de 22/11/2026 em [ajustes metodológicos](methodology-adjustments.md#3-extensões-condicionadas-e-neurais)); borda sempre `NEAREST`; orçamento contado em avaliações; saídas em `results/`, fora do Git.
 

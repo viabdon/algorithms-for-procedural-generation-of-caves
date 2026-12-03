@@ -12,7 +12,7 @@ do guia e as estações são mapeadas para o eixo refinado. O piloto
 diagnostica fugas com duas
 tampas móveis e valida remendos locais em uma máscara separada. Os primeiros
 resultados reais estão registrados na
-[evolução do piloto em Archamps](plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps).
+[evolução do piloto em Archamps](relatorios/complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps).
 A reconstrução mais ampla por interpolação e a validação geométrica
 sistemática continuam em aberto.
 
@@ -22,7 +22,7 @@ documenta limpeza, linhas centrais e identificação de ramos. O estudo
 conectividade de levantamentos. O fechamento com tampas e a inferência de ar
 no piloto são adaptações experimentais do projeto.
 [Racine et al.](https://doi.org/10.5194/essd-17-4671-2025) ·
-[Comparação Racine e Random Walk](relatorios/comparacao-linha-central-holdout-carste.md)
+[Comparação Racine e Random Walk](relatorios/escrita/comparacao-linha-central-holdout-carste.md)
 
 ## Busca de cortes com melhor cobertura
 
@@ -41,7 +41,7 @@ a **0,16 m**, tem **16 de 16 faixas** e mesmo assim se estende da galeria
 principal até a região de uma provável ramificação lateral. A hipótese é
 que o ajuste radial reuniu pontos de superfícies diferentes numa só
 volta. A extensão foi observada na prévia dos pontos do PLY, antes da
-voxelização. [Registro da inspeção do 001](plano-reconstrucao-secoes.md#contorno-da-tampa-inicial-do-001)
+voxelização. [Registro da inspeção do 001](relatorios/complementares/plano-reconstrucao-secoes.md#contorno-da-tampa-inicial-do-001)
 
 No limite **005/006**, a inspeção confirmou a ausência da tampa final
 do 005 e da inicial do 006. Os dois JSONs originais registravam a mesma
@@ -49,7 +49,7 @@ posição e deixavam o contorno em branco por cobertura insuficiente.
 Antes de deslocar esse limite, comparar a cobertura angular na faixa do LAS original e
 nos pontos selecionados para ajustar o contorno. A comparação deve usar
 o mesmo plano para investigar se a cobertura já era baixa na faixa
-observada ou se diminuiu durante a seleção. [Registro da inspeção do 005/006](plano-reconstrucao-secoes.md#limite-005006-sem-tampas)
+observada ou se diminuiu durante a seleção. [Registro da inspeção do 005/006](relatorios/complementares/plano-reconstrucao-secoes.md#limite-005006-sem-tampas)
 
 ### Busca proposta
 
@@ -110,7 +110,7 @@ No plano revisado de Archamps, o corte 001/002 passou de 8,76 m para
 reextraídos e as duas tampas de cada corte passaram a ter contorno.
 O histórico detalha o fechamento posterior e os lotes dos demais
 levantamentos.
-[Ajustes aplicados em Archamps](plano-reconstrucao-secoes.md#como-os-ajustes-foram-aplicados-no-planejador) ·
+[Ajustes aplicados em Archamps](relatorios/complementares/plano-reconstrucao-secoes.md#como-os-ajustes-foram-aplicados-no-planejador) ·
 [Histórico dos lotes](auditoria/gan/historico-voxelizacao.md)
 
 ### Revisão de contornos no planejador

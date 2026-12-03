@@ -1,8 +1,10 @@
 # Arquitetura técnica do pipeline experimental
 
+> **Registro histórico.** Arquitetura e estado técnico em novembro, antes da integração e dos treinos. [Fontes para a escrita](../README.md)
+
 ## Decisão vigente em 18/10/2026
 
-O fluxo principal parte dos geradores e é executado em Python. A reconstrução do Elaphes, o SDF real e a IoU volumétrica contra o scan saíram do caminho crítico do benchmark. A decisão consta do [resumo quinzenal](relatorios/resumo-quinzenal-tcc-2026-10-18.docx).
+O fluxo principal parte dos geradores e é executado em Python. A reconstrução do Elaphes, o SDF real e a IoU volumétrica contra o scan saíram do caminho crítico do benchmark. A decisão consta do [resumo quinzenal](resumo-quinzenal-tcc-2026-10-18.docx).
 
 ```text
 gerador -> Volume3D (bool[D,H,W], ZYX) -> NPZ
@@ -33,7 +35,7 @@ Este é o contrato escolhido para novos campos sintéticos; não afirma que já 
 
 A transformada de distância descreve o espaço livre em unidades da grade atual. Seus resumos não validam, por si sós, a largura de todos os túneis. Resolução, espaçamento e bordas precisam ser explicitados para interpretações físicas.
 
-O [contrato estrutural](metricas-estruturais.md) usa conectividade 6 por padrão,
+O [contrato estrutural](../../metricas-estruturais.md) usa conectividade 6 por padrão,
 spacing ZYX explícito e exterior sólido para a EDT de volumes mistos. Volumes
 totalmente sólidos ou abertos têm distâncias ausentes e motivo de degeneração.
 O benchmark obtém as colunas do agregador e acrescenta linhas a
@@ -67,7 +69,7 @@ O gerador público de Random Walk passou a ser o random walk ponderado por waypo
 | SDF do Random Walk | Contrato de SDF sintético acima | Fora do pacote por decisão do Felipe; protótipo só no histórico (`a58155e`) |
 | Benchmark | Aceitar os parâmetros novos | Lado do Random Walk adaptado no merge da `main` de 04/11/2026; só executa depois da integração do CA |
 
-Os waypoints vêm de modelos de cavernas reais do projeto base, portanto a forma da caverna não é independente dessa informação. O raio padrão de 1,5 voxel em `64³` engrossa os tubos em relação à escala original. Os grafos são encontrados por caminho relativo ao arquivo, o que exige rodar do repositório ou de instalação editável. Detalhes, números medidos e limites em [Random Walk](random-walk.md).
+Os waypoints vêm de modelos de cavernas reais do projeto base, portanto a forma da caverna não é independente dessa informação. O raio padrão de 1,5 voxel em `64³` engrossa os tubos em relação à escala original. Os grafos são encontrados por caminho relativo ao arquivo, o que exige rodar do repositório ou de instalação editável. Detalhes, números medidos e limites em [Random Walk](../../random-walk.md).
 
 ## Referência real como frente exploratória
 
@@ -85,7 +87,7 @@ Uma variante de CA com peso espacial já existe na branch `CA`. O ensaio com o c
 
 Uma GAN requer volumes de treino com semântica válida; dados sintéticos verificam a infraestrutura, mas não sustentam alegação de aprendizagem de cavernas reais. O código atual implementa G/D, treino e inferência a partir de checkpoint, sem modelo treinado nas referências. A variante neural usa TSDF discreto nos centros, com interface entre centros e recuperação por sinal, distinta do contrato histórico de borda zero acima; ver o [plano neural](plano-redes-neurais.md). PCGRL ainda depende de ambiente pequeno, recompensa e definição do MDP.
 
-Para preparar referências menores, o [planejamento dos recortes](planejamento-recortes-voxelizacao.md)
+Para preparar referências menores, o [planejamento dos recortes](../../planejamento-recortes-voxelizacao.md)
 separa seleção de pontos, seções/tampas e bounds da grade. O menu local
 executa o filtro em lotes e voxeliza o recorte em coordenadas locais.
 Se a semente alcança a borda, o diagnóstico por janelas localiza
@@ -93,6 +95,6 @@ caminhos de fuga e avalia um remendo apoiado pela nuvem. O NPZ de superfície
 guarda a observação, as máscaras registram tampas e reparo, e o NPZ de
 interior guarda apenas a componente de ar candidata. A integração
 posterior à GAN deve preservar a divisão por caverna e considerar a
-proveniência de cada máscara. [Histórico e critérios](plano-reconstrucao-secoes.md#evolucao-do-piloto-em-archamps)
+proveniência de cada máscara. [Histórico e critérios](../complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 
 Ver [ajustes metodológicos](methodology-adjustments.md) e [roadmap](roadmap.md).

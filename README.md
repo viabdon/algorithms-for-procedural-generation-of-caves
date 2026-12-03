@@ -2,14 +2,14 @@
 
 > **Frente científica.** Avaliação do CA guiado por SDF com ajuste genético,
 > do Random Walk guiado pela linha central e das duas GANs no fold cárstico.
-> [Resultados e revisão para o artigo](docs/relatorios/revisao-experimento-final.md) ·
-> [Protocolo e reprodução](docs/relatorios/benchmark-reconstrucao-protocolo.md) ·
-> [Coleta histórica de 30/11](docs/relatorios/benchmark-final.md)
+> [Resultados e revisão para o artigo](docs/relatorios/escrita/revisao-experimento-final.md) ·
+> [Protocolo e reprodução](docs/relatorios/escrita/benchmark-reconstrucao-protocolo.md) ·
+> [Índice das fontes para o artigo](docs/relatorios/README.md)
 >
 > **Frente de jogos.** Exploração visual de geradores livres para modelagem 3D.
 > [Catálogo procedural e exportação de imagens](docs/experiments/catalogo-procedural-jogos.md)
 
-Repositório do Trabalho de Conclusão de Curso **"Algoritmos de Geração Procedural de Cavernas: Uma Comparação Holística"**.
+Repositório do Trabalho de Conclusão de Curso **Reconstrução de ambientes cársticos por meio de algoritmos de geração procedural de conteúdo**.
 
 O projeto estuda a geração tridimensional de cavernas para reconstrução de trechos observados e para criação de ambientes virtuais. A avaliação de carste mede custo, estrutura e, nos métodos que recebem evidências do recorte, fidelidade espacial. A IoU usa os interiores candidatos das galerias reservadas. O Elaphes continua como referência de superfície para inspeção qualitativa.
 
@@ -30,8 +30,8 @@ estão reunidas nas seções abaixo:
 - [Geração automatizada pela CLI](#primeiro-teste-pela-cli).
 - [Avaliação, parsing e geração pela API Python](#api-python-para-scripts-e-notebooks).
 - [Voxelização de superfície](#voxelização-direta-de-superfície-para-diagnóstico).
-- [Planejamento dos recortes de galeria](docs/planejamento-recortes-voxelizacao.md),
-  [resumo do gargalo](docs/resumo-gargalo-gan.md) e [notebook GAN no Colab](notebooks/colab/README.md).
+- [Planejamento dos recortes de galeria](docs/planejamento-recortes-voxelizacao.md) e
+  [notebooks de GAN no Colab](notebooks/colab/README.md).
 - [Malhas](#exportação-de-volumes-gerados-para-malha) e [visualização](#visualização-de-volumes).
 - [Ferramentas legadas e frentes futuras](#interfaces-legadas-e-frentes-futuras).
 - [Roteiro de reprodução científica](#roteiro-de-reprodução-do-experimento).
@@ -47,15 +47,13 @@ Windows. Os caminhos relativos dentro desses JSONs partem da pasta do próprio
 JSON. Exemplos multilinha com `\` são para shells POSIX. No PowerShell, coloque
 o comando em uma linha.
 
-## Algoritmos previstos
+## Geradores avaliados
 
-- Random Walk 3D ponderado por waypoints, portado do projeto base
-  3D-Cave-Generation ([`docs/random-walk.md`](docs/random-walk.md))
-- Cellular Automata 3D básico; uma variante guiada por campo procedural
-  poderá ser estudada depois
-- Ajuste genético dos parâmetros do CA e adaptação futura ao Random Walk
-- GAN 3D de ocupação e SDF, com piloto em recortes separados por caverna
-- PCGRL 3D, após definir e validar um ambiente pequeno e a recompensa
+- CA 3D guiado pelo SDF do recorte, com parâmetros ajustados por algoritmo genético.
+- Random Walk 3D ponderado, portado de 3D-Cave-Generation, com [waypoints por linha central](docs/random-walk.md#recortes-reais-com-waypoints-automáticos).
+- GANs 3D de ocupação e SDF, treinadas no mesmo fold cárstico.
+
+As variantes livres de CA, Random Walk de pontos, híbridos e geodos estão no [catálogo procedural](docs/experiments/catalogo-procedural-jogos.md).
 
 ## Convenção de volume
 
@@ -82,7 +80,7 @@ integrada ao pacote principal.
 cavegen-tcc/
 ├── configs/              # Configurações de experimentos, cavernas do RW, dados e hardware
 ├── data/                 # Dados externos, brutos, processados e referências
-├── docs/                 # Arquitetura, roadmap e decisões metodológicas
+├── docs/                 # Guias, auditorias e relatórios por finalidade
 ├── models/               # Checkpoints de modelos treinados
 ├── notebooks/colab/      # Notebooks de treino e prototipação no Colab
 ├── results/              # CSVs, figuras, meshes e relatórios de profiling
@@ -146,12 +144,7 @@ meio de links locais para um HD. Se a nuvem estiver fora do checkout, informe
 o caminho absoluto no menu ou em `--input`. Mantenha as saídas em
 `data/processed/` ou `results/`, conforme o fluxo.
 
-Três cavernas obtidas entre as 16 usadas na fonte associada ao
-KarstConduitCatalogue ainda estão em descompactação. Elas não devem ser
-tratadas como entradas disponíveis até a extração terminar. Antes de criar ou
-escolher um parser, validar formato, cabeçalho, tamanho, eixos e unidade de
-cada conjunto. O processamento deve continuar incremental, preservar
-`float32` e não carregar a point cloud completa por padrão.
+O [inventário do fold cárstico](docs/relatorios/escrita/inventario-gan-holdout-carste.md) lista os recortes usados na avaliação. Ao preparar outra nuvem, confira formato, cabeçalho, tamanho, eixos e unidade. O processamento é incremental e preserva `float32`.
 
 ## Validação para contribuições e forks
 
@@ -508,10 +501,9 @@ de normais e espessamento não produziram uma malha com interior validado para
 o Elaphes. Mesmo as malhas sem arestas de borda no teste de dilatação tiveram
 auto-interseções. A grade de parede observada não pode ser invertida para
 obter o vazio: seu complemento reúne interior, exterior e regiões não
-observadas. Assim, SDF real e IoU volumétrica contra o scan não fazem parte
-do benchmark atual. Os experimentos estão preservados na branch
+observadas. Na avaliação de carste, a IoU usa o ar candidato de recortes registrados em uma grade comum. Os experimentos do Élaphes estão preservados na branch
 `experiment/elaphes-meshing` e em artefatos locais; o
-[resumo quinzenal](docs/relatorios/resumo-quinzenal-tcc-2026-10-18.docx)
+[resumo quinzenal](docs/relatorios/historico/resumo-quinzenal-tcc-2026-10-18.docx)
 registra os resultados e limites.
 
 No pacote integrado, o CA já aceita um peso espacial somado à
@@ -520,17 +512,8 @@ peso zero. O repositório também contém flood fill e EDT experimentais da grad
 de **parede** do Elaphes. O campo do Elaphes usa o mesmo sinal e unidade,
 mas seu "interno" pode representar parede ou buracos fechados; não fornece
 `VOID` real validado.
-Na mesma branch, o gerador de Random Walk passou a ser o random walk
-ponderado por waypoints do projeto base (3D-Cave-Generation), em
-`src/cavegen/generators/random_walk/`, no lugar do random walk de 6 direções;
-ver [`docs/random-walk.md`](docs/random-walk.md). Os waypoints vêm de modelos
-de cavernas reais, então essa caverna não é um controle totalmente
-independente de referências. Um guia procedural com semântica, escala e
-sinal definidos continua pendente. O benchmark mede pelo `ResourceSampler`, mas
-ainda precisa da integração do CA neste checkout. O ajuste genético do CA
-já tem ensaios com busca aleatória de mesmo orçamento. A extensão para
-Random Walk segue em planejamento, com o custo da busca medido separadamente
-do tempo de geração.
+
+Na recoleta, o CA recebe o SDF da barreira do recorte, preparado com tampas e reparos. O RW usa waypoints derivados da linha central e gera na grade registrada. O protocolo registra os custos de preparação, geração e ajuste separadamente. [Protocolo de reconstrução](docs/relatorios/escrita/benchmark-reconstrucao-protocolo.md)
 
 ## Exportação de volumes gerados para malha
 
@@ -566,8 +549,8 @@ Para gerar diretamente o HTML do resultado **1** do CA, use
 | Interface | Como acessar | Estado e limite |
 | --- | --- | --- |
 | Resumo estatístico legado | `uv run --locked poe resumir-benchmark --input results/csv/baseline_32.csv --output results/csv/baseline_32_summary.csv` | Agrupa apenas por algoritmo. Usar somente um conjunto homogêneo; não resumir diretamente o CSV central com variantes/experimentos misturados. O destino é regravado. |
-| IoU genérica | `uv run --locked poe benchmark-iou --reference CAMINHO_VOID_VALIDADO.npz --generated-dir PASTA_DO_EXPERIMENTO --out results/csv/iou.csv` | Exige volumes de vazio comparáveis, alinhados e com mesmo shape. Lê NPZ diretamente na pasta indicada, sem recursão; destino regravado. Não usar a superfície do Elaphes. Fora do benchmark atual. |
-| GAN: preflight | [Comando para o fold ativo](docs/plano-redes-neurais.md#piloto-ativo-de-27112026) | Verifica os recortes do manifesto. A otimização exige `--train`. |
+| IoU genérica | `uv run --locked poe benchmark-iou --reference CAMINHO_VOID_VALIDADO.npz --generated-dir PASTA_DO_EXPERIMENTO --out results/csv/iou.csv` | Exige volumes de vazio comparáveis, alinhados e com mesmo shape. Lê NPZ diretamente na pasta indicada, sem recursão; destino regravado. O benchmark de carste calcula sua própria IoU na grade registrada. |
+| GAN: preflight | `uv run --locked --extra gan poe treinar-gan --root data/processed --splits docs/auditoria/gan/holdout_carste/splits.json --fold holdout_carste` | Verifica os recortes do manifesto. A otimização exige `--train`. |
 | Treino PCGRL | `uv run --locked poe treinar-pcgrl` | Placeholder: encerra com mensagem, sem treinar. |
 | Colab GAN | [Orientações de notebooks](notebooks/colab/README.md) | Template com treino e avaliação desativados. Notebooks de ocupação e SDF usados no piloto. |
 | Menu experimental do CA | `uv run --locked poe menu-ca` | Usa a regra experimental do Felipe, com parâmetros próprios. |
@@ -578,6 +561,8 @@ exportação de malha, resumo estatístico e IoU. O menu oferece a opção `6` d
 ajuda. APIs Python e scripts de plotagem não compartilham essas mesmas flags.
 
 ## Roteiro de reprodução do experimento
+
+A reprodução da avaliação final e das imagens segue o [protocolo de 02/12](docs/relatorios/escrita/benchmark-reconstrucao-protocolo.md#reprodução-e-imagens) e o [catálogo para jogos](docs/experiments/catalogo-procedural-jogos.md). Os passos abaixo cobrem o baseline de desenvolvimento.
 
 1. Registrar a revisão e o estado do código com `git rev-parse HEAD` e
    `git status --short`. Para outra máquina reproduzir as mudanças, usar uma
@@ -599,7 +584,7 @@ ajuda. APIs Python e scripts de plotagem não compartilham essas mesmas flags.
    experimentais compatíveis. Repetir a seed reproduz a geometria sob a mesma
    implementação/versões; IDs, timestamps, tempos e RSS podem variar.
 
-O baseline de desenvolvimento usa 64³. O benchmark de reconstrução tem protocolo, sementes, orçamento de ajuste, repetições e plataformas documentados. [Comandos da coleta e das imagens](docs/relatorios/benchmark-reconstrucao-protocolo.md#reprodução-e-imagens)
+O baseline de desenvolvimento usa 64³. O benchmark de reconstrução tem protocolo, sementes, orçamento de ajuste, repetições e plataformas documentados. [Comandos da coleta e das imagens](docs/relatorios/escrita/benchmark-reconstrucao-protocolo.md#reprodução-e-imagens)
 
 Datasets reais não são necessários para gerar/avaliar os baselines sintéticos.
 Para reproduzir diagnósticos de superfície, fornecer os arquivos externos e
@@ -607,9 +592,9 @@ seus limites/proveniência. O JSON versionado de limites do Elaphes não substit
 a point cloud. Dados, volumes e tabelas gerados são ignorados pelo Git e devem
 ser transferidos separadamente quando necessários à reprodução.
 
-## Roadmap resumido
+## Extensões
 
-A coleta comparativa está concluída. PCGRL, PCGARL e o ajuste genético do Random Walk ficaram como extensões. [Roadmap](docs/roadmap.md) · [Plano neural](docs/plano-redes-neurais.md)
+PCGRL, PCGARL e o ajuste genético do Random Walk ficaram como propostas registradas no [arquivo histórico](docs/relatorios/historico/README.md).
 
 ## Observação sobre benchmarks
 

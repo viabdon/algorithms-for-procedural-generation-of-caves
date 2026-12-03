@@ -1,12 +1,14 @@
 # Roadmap do TCC
 
-**Atualizado em 30/11/2026.** O benchmark de encerramento comparou os clássicos em CPU e as duas GANs em Colab T4. A auditoria verificou seis treinos no fold cárstico. A generalização em novas cavernas e a transferência para Indian Tunnel ficaram como extensões. [Benchmark final](relatorios/benchmark-final.md) · [Linha do tempo](relatorios/linha-do-tempo-do-tcc.md)
+> **Registro histórico.** Plano de trabalho registrado em 30/11, anterior à recoleta. [Fontes para a escrita](../README.md)
+
+**Atualizado em 30/11/2026.** O benchmark de encerramento comparou os clássicos em CPU e as duas GANs em Colab T4. A auditoria verificou seis treinos no fold cárstico. A generalização em novas cavernas e a transferência para Indian Tunnel ficaram como extensões. [Benchmark final](benchmark-final.md) · [Linha do tempo](linha-do-tempo-do-tcc.md)
 
 A decisão de retorno ao pipeline de volumes gerados permanece vigente: não há
 interior real validado do Elaphes, logo SDF real e IoU volumétrica contra o
 scan estão fora do benchmark. Os documentos externos do projeto de TC,
 inclusive os denominados atualizados, antecedem esse rollback. O
-[resumo quinzenal](relatorios/resumo-quinzenal-tcc-2026-10-18.docx), a
+[resumo quinzenal](resumo-quinzenal-tcc-2026-10-18.docx), a
 [arquitetura](architecture.md) e a [metodologia](methodology-adjustments.md)
 registram os limites e os experimentos preservados.
 
@@ -17,9 +19,9 @@ registram os limites e os experimentos preservados.
   superfície. A superfície do scan não representa o ar interior.
 - [x] Pacotes de CA com peso espacial e Random Walk ponderado por waypoints,
   testes e ferramentas próprias. A origem dos waypoints condiciona a
-  independência do Random Walk; detalhes em [Random Walk](random-walk.md).
+  independência do Random Walk; detalhes em [Random Walk](../../random-walk.md).
 - [x] `evaluate_structure`, contrato `structural-v1`, casos degenerados e
-  testes de métricas geométricas; ver [métricas estruturais](metricas-estruturais.md).
+  testes de métricas geométricas; ver [métricas estruturais](../../metricas-estruturais.md).
 - [x] Código de registro incremental CSV, configuração inicial `64³` e
   amostragem de recursos; isso não comprova uma coleta final ou integração
   funcional do benchmark. Esquema e protocolo de hardware ainda precisam evoluir.
@@ -33,9 +35,9 @@ registram os limites e os experimentos preservados.
   ocupação/SDF, treino/checkpoints, inferência, avaliação e notebook Colab.
 - [x] Substituir, no piloto da GAN, as grades globais por recortes de
   galerias com escala física de 16 cm. O manifesto ativo registra os 52
-  candidatos aprovados na triagem. [Auditoria](auditoria/gan/README.md#manifesto-ativo-de-galerias-a-16-cm)
+  candidatos aprovados na triagem. [Auditoria](../../auditoria/gan/README.md#manifesto-ativo-de-galerias-a-16-cm)
 - [x] Treinar e avaliar ocupação e SDF no piloto cárstico com a semente
-  de treino 17 e 259 saídas por variante. [Resultados do piloto](relatorios/gan-piloto-holdout-carste.md)
+  de treino 17 e 259 saídas por variante. [Resultados do piloto](../complementares/gan-piloto-holdout-carste.md)
 - [ ] Preparar o primeiro ensaio de PCGRL. PCGARL aguarda definição.
 
 ## Frente de Felipe — clássicos, métricas e tabela
@@ -61,7 +63,7 @@ registram os limites e os experimentos preservados.
 - [ ] Implementar e avaliar a proposta de linha central por Random Walk de
   Felipe. Começar com um recorte em falha e depois comparar o eixo atual
   com o candidato no lote de junções. O trabalho consta como proposta na
-  branch `r-walk-center-line`. [Plano da comparação](planejamento-recortes-voxelizacao.md#proposta-de-linha-central-por-random-walk)
+  branch `r-walk-center-line`. [Plano da comparação](../../planejamento-recortes-voxelizacao.md#proposta-de-linha-central-por-random-walk)
 
 ## Frente de Pablo — modelos neurais
 
@@ -72,13 +74,13 @@ registram os limites e os experimentos preservados.
   do treino e da inferência.
 - [ ] Na outra máquina, executar o primeiro ensaio de montagem com
   máscaras das GANs e registrar o plano e a conectividade da união.
-  [Procedimento de montagem](../src/cavegen/tools/README.md#montagem-de-galerias)
+  [Procedimento de montagem](../../../src/cavegen/tools/README.md#montagem-de-galerias)
 - [x] Ampliar a busca de cortes de Archamps e aplicar as rotinas em
   outros levantamentos. Registrar os fechamentos, as intervenções por
-  recorte e as falhas remanescentes. [Histórico](auditoria/gan/historico-voxelizacao.md)
+  recorte e as falhas remanescentes. [Histórico](../../auditoria/gan/historico-voxelizacao.md)
 - [x] Executar o preflight de `holdout_carste` e registrar os checkpoints
-  das duas variantes, escolhidos em Markov Spodmol. [Auditoria da semente 17](auditoria/gan/holdout_carste/piloto-semente-17.json)
-- [x] Repetir ocupação e SDF com sementes 29 e 43 e medir diversidade, cópias exatas e distância ao treino. [Resultados](relatorios/benchmark-final.md)
+  das duas variantes, escolhidos em Markov Spodmol. [Auditoria da semente 17](../../auditoria/gan/holdout_carste/piloto-semente-17.json)
+- [x] Repetir ocupação e SDF com sementes 29 e 43 e medir diversidade, cópias exatas e distância ao treino. [Resultados](benchmark-final.md)
 - [ ] Avaliar a cobertura de formas e a generalização em novas cavernas.
 - [ ] Definir estado, ações, transições, recompensa, término e orçamento do
   PCGRL; validar ambiente pequeno e política aleatória antes do treinamento.
@@ -91,7 +93,7 @@ registram os limites e os experimentos preservados.
   primeiro passo completo no ambiente usado pelo piloto.
 - [ ] Confirmar o significado de PCGARL e definir gerador, adversário, objetivo,
   avaliação de alcançabilidade e custo antes de implementá-lo.
-- [x] Comparar os clássicos e as GANs sob o protocolo final, com registro das guias, sementes e plataformas. [Tabelas comparativas](relatorios/benchmark-final-tabelas.md)
+- [x] Comparar os clássicos e as GANs sob o protocolo final, com registro das guias, sementes e plataformas. [Tabelas comparativas](benchmark-final-tabelas.md)
 - [ ] Acordar com Felipe como registrar seeds de treino/geração, dataset,
   checkpoint, backend e métricas, sem preencher metadados desconhecidos com zero.
 

@@ -1,6 +1,8 @@
-# Dados do benchmark final
+# Dados da coleta histórica de 30/11/2026
 
-Os CSVs usam UTF-8, vírgula entre campos e ponto decimal. Uma célula vazia representa medida ausente ou inaplicável. Os tempos por saída estão em segundos, a memória em bytes e as distâncias ao sólido em voxels de 0,16 m. [Protocolo](../../relatorios/benchmark-final-protocolo.md) · [Tabelas para o artigo](../../relatorios/benchmark-final-tabelas.md)
+As medidas da avaliação de 02/12 estão na [auditoria da recoleta](../benchmark-reconstrucao/README.md). O [CSV de treinos T4](treinos-t4.csv) desta pasta documenta os seis checkpoints reaproveitados.
+
+Os CSVs usam UTF-8, vírgula entre campos e ponto decimal. Uma célula vazia representa medida ausente ou inaplicável. Os tempos por saída estão em segundos, a memória em bytes e as distâncias ao sólido em voxels de 0,16 m. [Protocolo](../../relatorios/historico/benchmark-final-protocolo.md) · [Tabelas históricas](../../relatorios/historico/benchmark-final-tabelas.md)
 
 | Arquivo | O que cada linha representa |
 | --- | --- |
@@ -18,11 +20,11 @@ Os CSVs usam UTF-8, vírgula entre campos e ponto decimal. Uma célula vazia rep
 
 Em `saidas.csv`, `gen_s` mede a geração com parâmetros fixados. Para o CA guiado pela parede, `pre_s` mede o preparo do campo, que pode ser reutilizado entre sementes do recorte. `total_s` soma as duas parcelas e `total_clean_s` acrescenta a limpeza. Para a GAN, a última soma combina a inferência na T4 e a limpeza na CPU local. O transporte entre máquinas fica fora dessa conta. `removed_air` é a fração do ar original descartada e fica vazia para uma grade totalmente sólida. `wall_as_air` usa a parede medida como denominador. `rss_end_bytes` é a memória residente do processo ao terminar a geração. `process_peak_bytes` é o máximo acumulado do processo até então.
 
-Os artefatos clássicos ficam em `results/benchmark_final/cpu` e `results/benchmark_final/hibridos`. Cada NPZ contém o vetor `bits` de `numpy.packbits`. Use `np.unpackbits(bits).reshape(64, 64, 64).astype(bool)` para recuperar a máscara. O agregador verifica cada chave, lê as máscaras e confere a forma e o hash dos voxels. [Comandos de reprodução](../../relatorios/benchmark-final.md#reprodução)
+Os artefatos clássicos ficam em `results/benchmark_final/cpu` e `results/benchmark_final/hibridos`. Cada NPZ contém o vetor `bits` de `numpy.packbits`. Use `np.unpackbits(bits).reshape(64, 64, 64).astype(bool)` para recuperar a máscara. O agregador verifica cada chave, lê as máscaras e confere a forma e o hash dos voxels. [Comandos de reprodução](../../relatorios/historico/benchmark-final.md#reprodução)
 
 ## Artefatos da T4
 
-O registro retém 64 saídas por checkpoint. As sementes de treino 17 vêm do [piloto arquivado](../../relatorios/gan-piloto-holdout-carste.md). Os quatro ZIPs foram fornecidos em `D:/TCC/Benchmark GAN` e copiados para `results/gans/`. Os hashes abaixo identificam os arquivos de retorno. Os hashes dos checkpoints e das avaliações estão no CSV de treinos.
+O registro retém 64 saídas por checkpoint. As sementes de treino 17 vêm do [piloto arquivado](../../relatorios/complementares/gan-piloto-holdout-carste.md). Os quatro ZIPs foram fornecidos em `D:/TCC/Benchmark GAN` e copiados para `results/gans/`. Os hashes abaixo identificam os arquivos de retorno. Os hashes dos checkpoints e das avaliações estão no CSV de treinos.
 
 | Arquivo | SHA-256 |
 | --- | --- |

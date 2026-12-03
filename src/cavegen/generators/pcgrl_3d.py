@@ -7,7 +7,7 @@ class PCGRL3DGenerator:
     """Reserva a interface de inferência do PCGRL.
 
     O ambiente de treino deve medir conectividade, proporção de ar e componentes isolados. Veja
-    docs/plano-redes-neurais.md.
+    docs/relatorios/historico/plano-redes-neurais.md.
     """
 
     def __init__(self, checkpoint_path: str | None = None) -> None:

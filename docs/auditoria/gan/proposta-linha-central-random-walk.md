@@ -6,7 +6,7 @@ ao grafo guia antes de propor as tampas e entrega a linha resultante à
 voxelização e à triagem de junções. No lote pareado, a junção 003 fechou com
 o eixo refinado e a 023 fechou em ambas as condições.
 [Integração no menu](../../preparacao-volumes.md#propor-e-extrair-recortes-pela-linha-central) ·
-[Comparação no fold cárstico](../../relatorios/comparacao-linha-central-holdout-carste.md)
+[Comparação no fold cárstico](../../relatorios/escrita/comparacao-linha-central-holdout-carste.md)
 
 **Ensaio inicial em 27/11/2026 (Felipe).** A etapa 1 foi implementada em
 [`centreline_walk.py`](../../../src/cavegen/datastream/centreline_walk.py)

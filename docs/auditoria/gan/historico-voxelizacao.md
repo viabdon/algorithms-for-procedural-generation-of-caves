@@ -22,7 +22,7 @@ transformações aplicadas a cada fonte.
 
 O [guia da Datastream](../../preparacao-volumes.md) descreve as entradas
 do menu e os contratos dos arquivos. O
-[plano de reconstrução](../../plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
+[plano de reconstrução](../../relatorios/complementares/plano-reconstrucao-secoes.md#evolução-do-piloto-em-archamps)
 documenta as primeiras inspeções com evidências de Archamps.
 
 ## Do piloto aos lotes
@@ -1017,12 +1017,12 @@ O manifesto anterior foi arquivado em
 partir de `data/processed`. O `ramo_002_001` de Indian
 Tunnel fica reservado em `avaliacao_externa_indian_tunnel.json`
 para uma avaliação separada no domínio de tubo de lava.
-[Inventário completo e comando de verificação do novo fold](../../relatorios/inventario-gan-holdout-carste.md)
+[Inventário completo e comando de verificação do novo fold](../../relatorios/escrita/inventario-gan-holdout-carste.md)
 
 O fold cárstico foi usado no piloto em Colab com duas variantes e uma
 semente de treino por variante. Os resultados de geração, os controles
-e a avaliação estatística futura constam do [relatório do piloto](../../relatorios/gan-piloto-holdout-carste.md)
-e do [guia de avaliação](../../relatorios/guia-intuitivo-gan-piloto.md).
+e a avaliação estatística futura constam do [relatório do piloto](../../relatorios/complementares/gan-piloto-holdout-carste.md)
+e do [guia de avaliação](../../relatorios/complementares/guia-intuitivo-gan-piloto.md).
 
 ### Refinamento da linha central no fold cárstico
 
@@ -1033,4 +1033,4 @@ respectivamente. Em Cascade, o refinamento também recuperou a junção 003
 com três tampas medidas e preservou a 023. Os volumes de junção ficam
 fora da contagem de candidatos da GAN. O relatório compara os pares que
 mudaram de resultado e dá acesso às prévias.
-[Comparação completa](../../relatorios/comparacao-linha-central-holdout-carste.md)
+[Comparação completa](../../relatorios/escrita/comparacao-linha-central-holdout-carste.md)

@@ -22,4 +22,4 @@ uv run --locked poe imagens-resultados procedurais --first-seed 0 --last-seed 3 
   --output results/figures/catalogo-procedural
 ```
 
-Para visualizar um volume NPZ existente, use `imagens-resultados volume --input volume.npz --output volume.png`. Os menus de [RW de pontos](../../src/cavegen/tools/random_walk_points/README.md) e [geodos](../../src/cavegen/tools/ca_geodes/README.md) permitem inspecionar a construção intermediária. As [ferramentas do CA](cellular-automata.md) detalham a variação de sementes, iterações e regras.
+Para visualizar um volume NPZ existente, use `imagens-resultados volume --input volume.npz --output volume.png`. Os menus de [RW de pontos](../../src/cavegen/tools/random_walk_points/README.md) e [geodos](../../src/cavegen/tools/ca_geodes/README.md) permitem inspecionar a construção intermediária. As [ferramentas do CA](../relatorios/complementares/cellular-automata.md) detalham a variação de sementes, iterações e regras.
