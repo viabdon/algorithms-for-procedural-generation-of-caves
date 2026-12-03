@@ -94,12 +94,13 @@ def load_fold(cfg, manifest):
 
 
 def guide_record(crop, graph_files, walk):
-    """Registra o guia do RW: waypoints, estado do caminhante e raios medidos na seção."""
+    """Registra o guia do RW: waypoints, estado do caminhante, seções medidas e raio usado."""
     return {"crop": crop, "graph_files": graph_files, "origin_xyz": walk.frame.origin_xyz.tolist(),
             "waypoints_xyz": walk.waypoints_xyz.tolist(), "guide_m": walk.guide_m,
             "guide_statuses": list(walk.statuses), "endpoint_gap_m": walk.endpoint_gap_m,
-            "radius_rule": walk.radius_rule, "curve_xyz": walk.curve_xyz.tolist(),
-            "radii_m": None if walk.radii_m is None else walk.radii_m.tolist()}
+            "radius_rule": walk.radius_rule, "radius_m": walk.radius_m,
+            "curve_xyz": walk.curve_xyz.tolist(),
+            "sections_m": None if walk.sections_m is None else walk.sections_m.tolist()}
 
 
 def collect_cpu(cfg, test, fit, output, surveys, radius_rule=RADIUS_RULE):

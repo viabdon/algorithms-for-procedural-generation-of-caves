@@ -28,7 +28,8 @@ SCENE_PARAMETERS = {"weight": 1.0, "k": 30.0, "spacer": 5.0, "radius": 7.0}
 SCENE_UNITS_PER_VOXEL = 2.0
 WAYPOINT_SPACERS = 3
 # "constante" reproduz a coleta histórica com o radius da cena. As outras regras medem a
-# seção da galeria em cada amostra da linha central refinada.
+# seção da galeria em cada amostra da linha central refinada e usam um raio único por
+# recorte: a mediana dessas medidas ao longo do eixo.
 RADIUS_RULES = ("constante", "mediana_secao", "area_equivalente")
 RADIUS_RULE = "mediana_secao"
 SECTION_SECTORS = 16
@@ -86,7 +87,8 @@ class WaypointWalk:
     endpoint_gap_m: float
     radius_rule: str = "constante"
     curve_xyz: np.ndarray = field(default_factory=lambda: np.empty((0, 3)))
-    radii_m: np.ndarray | None = None
+    sections_m: np.ndarray | None = None
+    radius_m: float | None = None
 
     def generate(self, seed: int) -> Volume3D:
         frame = self.frame
@@ -100,13 +102,8 @@ class WaypointWalk:
         points, starts = gerar_caminhos(graph, numpy_rng(seed))
         # Unity XYZ -> mundo ZYX, com os centros dos voxels em índice inteiro.
         grid_points = points[:, [1, 2, 0]] / SCENE_UNITS_PER_VOXEL - 0.5
-        if self.radii_m is None:
-            radius = SCENE_PARAMETERS["radius"] / SCENE_UNITS_PER_VOXEL
-        else:
-            # Cada ponto da caminhada usa o raio da amostra mais próxima da linha central.
-            local = points[:, [0, 2, 1]] * metres_per_unit + frame.origin_xyz
-            nearest = cKDTree(self.curve_xyz).query(local)[1]
-            radius = self.radii_m[nearest] / frame.voxel_size
+        radius = (SCENE_PARAMETERS["radius"] / SCENE_UNITS_PER_VOXEL if self.radius_m is None
+                  else self.radius_m / frame.voxel_size)
         air = escavar_caminhos(grid_points, starts, frame.shape_zyx, radius) & self.inside
         return Volume3D(air, metadata={
             "algorithm": "rw_linha_central", "seed": int(seed), "axis_order": "ZYX",
@@ -115,8 +112,8 @@ class WaypointWalk:
             "scene_parameters": dict(SCENE_PARAMETERS), "metres_per_scene_unit": metres_per_unit,
             "guide_m": self.guide_m, "guide_statuses": list(self.statuses),
             "endpoint_gap_m": self.endpoint_gap_m, "radius_rule": self.radius_rule,
-            "curve_xyz": self.curve_xyz.tolist(),
-            "radii_m": None if self.radii_m is None else self.radii_m.tolist(),
+            "radius_m": self.radius_m, "curve_xyz": self.curve_xyz.tolist(),
+            "sections_m": None if self.sections_m is None else self.sections_m.tolist(),
         })
 
 
@@ -132,13 +129,13 @@ def guide_path(spec: dict, surveys: Path = SURVEYS) -> Path:
 
 def section_radii(points: np.ndarray, tree: cKDTree, curve: np.ndarray, voxel_size: float,
                   rule: str) -> np.ndarray:
-    """Raio em metros por amostra da curva, medido na seção perpendicular ao eixo.
+    """Raio da seção em metros por amostra da curva, no plano perpendicular ao eixo.
 
     A fatia de ±1 voxel em torno do plano normal à tangente é dividida em setores angulares.
     Cada setor guarda a parede mais próxima do eixo, o que ignora paredes de outras galerias
     atrás dela. "mediana_secao" usa a mediana desses raios e "area_equivalente", o raio do
     círculo de mesma área, √(média de r²). Com menos de metade dos setores medidos, vale a
-    parede mais próxima. Meio voxel é descontado para não escavar o voxel da própria parede.
+    parede mais próxima.
     """
     if rule not in RADIUS_RULES[1:]:
         raise ValueError(f"Regra de raio desconhecida: {rule}.")
@@ -163,7 +160,16 @@ def section_radii(points: np.ndarray, tree: cKDTree, curve: np.ndarray, voxel_si
             radii[i] = np.median(nearest)
         else:
             radii[i] = np.sqrt(np.mean(nearest ** 2))
-    return np.maximum(radii - WALL_MARGIN_VOXELS * voxel_size, RAIO_MINIMO * voxel_size)
+    return radii
+
+
+def crop_radius(sections_m: np.ndarray, voxel_size: float) -> float:
+    """Raio único do recorte: mediana das seções ao longo do eixo, menos meio voxel.
+
+    O desconto evita escavar o voxel da própria parede; o mínimo não parte o tubo.
+    """
+    radius = float(np.median(sections_m)) - WALL_MARGIN_VOXELS * voxel_size
+    return max(radius, RAIO_MINIMO * voxel_size)
 
 
 def prepare_waypoints(wall: np.ndarray, spec: dict, frame: CropFrame,
@@ -212,10 +218,11 @@ def prepare_waypoints(wall: np.ndarray, spec: dict, frame: CropFrame,
     waypoint_stations = np.linspace(0.0, along[-1], int(np.ceil(along[-1] / spacing)) + 1)
     waypoints = np.stack([np.interp(waypoint_stations, along, axis) for axis in curve.T], axis=1)
     inside = frame.cut_distance(spec["sections"]) >= -1e-8
-    radii = (None if radius_rule == "constante"
-             else section_radii(points, tree, curve, size, radius_rule))
+    sections = (None if radius_rule == "constante"
+                else section_radii(points, tree, curve, size, radius_rule))
+    radius = None if sections is None else crop_radius(sections, size)
     return WaypointWalk(frame, waypoints, inside, float(along[-1]), tuple(statuses), gap,
-                        radius_rule, curve, radii)
+                        radius_rule, curve, sections, radius)
 
 
 def main(argv=None) -> None:

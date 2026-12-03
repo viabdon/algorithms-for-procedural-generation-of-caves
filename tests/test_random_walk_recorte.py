@@ -107,24 +107,9 @@ def test_constante_mantem_os_volumes_anteriores(monkeypatch):
     monkeypatch.setattr(recorte, "walk_route", lambda _, path, *a, **k: Walk(path.xyz, COMPLETE))
     walk = recorte.prepare_waypoints(wall, spec, recorte.CropFrame.from_spec(spec), passages,
                                      "constante")
-    assert walk.radii_m is None
+    assert walk.radius_m is None and walk.sections_m is None
     for seed, digest in CONSTANT_HASHES.items():
         assert voxel_hash(walk.generate(seed).data) == digest
-
-
-def test_raio_por_ponto_constante_repete_o_escalar_e_afunila_entre_pontas():
-    rng = np.random.default_rng(3)
-    points = rng.uniform(4, 28, (40, 3))
-    starts = np.array([0, 15, 40])
-    scalar = escavar_caminhos(points, starts, (32, 32, 32), 2.5)
-    assert np.array_equal(scalar, escavar_caminhos(points, starts, (32, 32, 32), np.full(40, 2.5)))
-
-    ends = np.array([[10., 10., 4.], [10., 10., 24.]])
-    tube = escavar_caminhos(ends, np.array([0, 2]), (20, 20, 30), np.array([1.5, 4.5]))
-    widths = tube[:, 10, :].sum(axis=0)
-    assert widths[4] == 3 and widths[24] == 9 and widths[14] == 7
-    with pytest.raises(ValueError, match="por ponto"):
-        escavar_caminhos(ends, np.array([0, 2]), (20, 20, 30), np.array([1.5]))
 
 
 @pytest.mark.parametrize("rule", ["mediana_secao", "area_equivalente"])
@@ -135,24 +120,25 @@ def test_cilindro_de_raio_r_gera_tubo_de_raio_r(monkeypatch, rule):
     frame = recorte.CropFrame.from_spec(spec)
     walk = recorte.prepare_waypoints(wall, spec, frame, passages, rule)
     # A parede tem um voxel de espessura: o raio fica dentro de um voxel de R, sem alcançá-la.
-    assert np.all((walk.radii_m > radius - 0.16) & (walk.radii_m < radius))
+    assert radius - 0.16 < walk.radius_m < radius
+    assert walk.radius_m == pytest.approx(np.median(walk.sections_m) - 0.08)
 
     # Sem a caminhada, o tubo ao longo do eixo reproduz a seção do cilindro.
     axis = np.column_stack((np.full(2, 20.), [5., 24.], np.full(2, 20.)))
-    tube = escavar_caminhos(axis, np.array([0, 2]), frame.shape_zyx,
-                            np.full(2, walk.radii_m.mean() / 0.16))
+    tube = escavar_caminhos(axis, np.array([0, 2]), frame.shape_zyx, walk.radius_m / 0.16)
     middle = np.s_[:, 15, :]
     assert np.sqrt(tube[middle].sum() / np.pi) * 0.16 == pytest.approx(radius, abs=0.16)
     assert not (tube & wall).any()
 
     record = json.loads(json.dumps(guide_record("recorte", {}, walk)))
-    assert record["radius_rule"] == rule and record["radii_m"] == walk.radii_m.tolist()
-    assert len(record["curve_xyz"]) == len(record["radii_m"])
+    assert record["radius_rule"] == rule and record["radius_m"] == walk.radius_m
+    assert record["sections_m"] == walk.sections_m.tolist()
+    assert len(record["curve_xyz"]) == len(record["sections_m"])
 
     volume = walk.generate(0)
     assert volume.metadata["radius_rule"] == rule
-    assert volume.metadata["radii_m"] == walk.radii_m.tolist()
-    assert len(volume.metadata["curve_xyz"]) == len(walk.radii_m)
+    assert volume.metadata["radius_m"] == walk.radius_m
+    assert volume.metadata["sections_m"] == walk.sections_m.tolist()
     air = volume.data[:, 8:22, :]
     ratio = air.sum() / interior[:, 8:22, :].sum()
     assert 0.6 < ratio < 1.4
@@ -162,3 +148,8 @@ def test_rejeita_regra_de_raio_desconhecida():
     spec, passages, wall = gallery()
     with pytest.raises(ValueError, match="Regra"):
         recorte.prepare_waypoints(wall, spec, recorte.CropFrame.from_spec(spec), passages, "maximo")
+
+
+def test_raio_do_recorte_e_a_mediana_das_secoes_e_nao_parte_o_tubo():
+    assert recorte.crop_radius(np.array([0.5, 0.9, 2.3]), 0.16) == pytest.approx(0.82)
+    assert recorte.crop_radius(np.array([0.05, 0.1]), 0.16) == pytest.approx(np.sqrt(3) / 2 * 0.16)

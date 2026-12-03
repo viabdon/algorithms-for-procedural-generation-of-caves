@@ -29,7 +29,7 @@ SCOPES = {
         RW + "recorte.py": ("SCENE_PARAMETERS SCENE_UNITS_PER_VOXEL WAYPOINT_SPACERS RADIUS_RULES "
                             "RADIUS_RULE SECTION_SECTORS SECTION_MIN_SECTORS "
                             "SECTION_HALF_WIDTH_VOXELS WALL_MARGIN_VOXELS CropFrame WaypointWalk "
-                            "section_radii prepare_waypoints"),
+                            "section_radii crop_radius prepare_waypoints"),
         RW + "cena.py": "Grafo",
         RW + "caminhada.py": ("TOLERANCIA_UNITY MAXIMO_DE_PASSOS movimentos_com_meio_passo "
                               "movimento_ponderado iguais cortar_lacos caminhar gerar_caminhos"),
