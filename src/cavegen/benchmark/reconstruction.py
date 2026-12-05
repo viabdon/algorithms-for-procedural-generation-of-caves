@@ -20,7 +20,9 @@ from cavegen.benchmark.final_report import distribution, structure, write_csv
 from cavegen.benchmark.reconstruction_complexity import generation_footprint
 from cavegen.datastream.centreline import passages_from_graph, read_graph
 from cavegen.datastream.surface_io import load_surface_npz
-from cavegen.generators.random_walk.recorte import CropFrame, SURVEYS, guide_path, prepare_waypoints
+from cavegen.generators.random_walk.recorte import (
+    RADIUS_RULE, RADIUS_RULES, SURVEYS, CropFrame, guide_path, prepare_waypoints,
+)
 from cavegen.metrics.reconstruction import AlignedReconstruction
 from cavegen.profiling.resource_tracker import BYTES_POR_MB, ResourceSampler
 from cavegen.training.gan_evaluation import FEATURES, SCALE_FLOORS, pattern_histogram
@@ -91,7 +93,17 @@ def load_fold(cfg, manifest):
     return items
 
 
-def collect_cpu(cfg, test, fit, output, surveys):
+def guide_record(crop, graph_files, walk):
+    """Registra o guia do RW: waypoints, estado do caminhante, seções medidas e raio usado."""
+    return {"crop": crop, "graph_files": graph_files, "origin_xyz": walk.frame.origin_xyz.tolist(),
+            "waypoints_xyz": walk.waypoints_xyz.tolist(), "guide_m": walk.guide_m,
+            "guide_statuses": list(walk.statuses), "endpoint_gap_m": walk.endpoint_gap_m,
+            "radius_rule": walk.radius_rule, "radius_m": walk.radius_m,
+            "curve_xyz": walk.curve_xyz.tolist(),
+            "sections_m": None if walk.sections_m is None else walk.sections_m.tolist()}
+
+
+def collect_cpu(cfg, test, fit, output, surveys, radius_rule=RADIUS_RULE):
     rows, repeats, guides = [], [], []
     graphs = {}
     winner = fit["strategies"]["ga"]["winner"]
@@ -117,13 +129,10 @@ def collect_cpu(cfg, test, fit, output, surveys):
                 graphs[source] = passages, {p.name: sha256_file(p) for p in paths}
             passages, hashes = graphs[source]
             start = perf_counter()
-            walk = prepare_waypoints(native, spec, frame, passages)
+            walk = prepare_waypoints(native, spec, frame, passages, radius_rule)
             generate_rw = lambda s: walk.generate(s).data
             rw_pre_s = perf_counter() - start
-            guides.append({"crop": row["path"], "graph_files": hashes,
-                           "origin_xyz": frame.origin_xyz.tolist(),
-                           "waypoints_xyz": walk.waypoints_xyz.tolist(), "guide_m": walk.guide_m,
-                           "guide_statuses": list(walk.statuses), "endpoint_gap_m": walk.endpoint_gap_m})
+            guides.append(guide_record(row["path"], hashes, walk))
         except (OSError, ValueError) as exc:
             guide_error = f"{type(exc).__name__}: {exc}"
             rw_pre_s = None
@@ -215,6 +224,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--surveys", type=Path, default=SURVEYS)
+    parser.add_argument("--rw-raio", choices=RADIUS_RULES, default=RADIUS_RULE,
+                        help="Regra do raio do RW; constante reproduz a coleta histórica")
     args = parser.parse_args(argv)
     cfg, manifest = references()
     neural, historical_caves, trainings = archived_gans(cfg, ARCHIVE)
@@ -224,7 +235,7 @@ def main(argv=None):
     output = args.output
     output.mkdir(parents=True, exist_ok=False)
     fit = search(cfg, manifest, output)
-    cpu, repeats, guides = collect_cpu(cfg, test, fit, output, args.surveys)
+    cpu, repeats, guides = collect_cpu(cfg, test, fit, output, args.surveys, args.rw_raio)
     ref = [record for record, _, _ in fold]
     crops, caves, methods = summarize(cpu, ref, neural, historical_caves, cfg)
     for name, rows in (("saidas", cpu + neural), ("referencias", ref), ("por-recorte", crops),
@@ -235,6 +246,7 @@ def main(argv=None):
     save_json(output / "ambiente.json", {
         "splits_id": cfg["splits_id"], "shape_zyx": cfg["shape_zyx"], "voxel_size_m": cfg["voxel_size_m"],
         "conditioned_seeds": cfg["conditioned_seeds"], "profiling_interval_s": SAMPLE_SECONDS,
+        "rw_radius_rule": args.rw_raio,
         "platform": platform.platform(), "cpu": cpu_description(),
         "logical_cpus": psutil.cpu_count(), "physical_cpus": psutil.cpu_count(logical=False),
         "ram_bytes": psutil.virtual_memory().total, "python": platform.python_version(),

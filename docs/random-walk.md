@@ -16,15 +16,26 @@ outra. Uma falha nos dois sentidos fica explícita. O trajeto termina no ponto d
 é reamostrado a intervalos uniformes de no máximo três espaçamentos do RW. Os
 waypoints consecutivos formam as ligações entregues ao mesmo `gerar_caminhos` da cena.
 
-Os parâmetros de caminhada permanecem `weight=1`, `k=30`, `spacer=5` e raio 7
-nas unidades do projeto base. Fixou-se uma unidade em meio voxel para conservar a
-proporção entre raio e passo em todos os recortes. Na grade de 16 cm, o passo de
-referência é 0,40 m, o raio é 0,56 m e o espaçamento máximo ao longo do guia é 1,20 m.
-Isso representa o trajeto e a conectividade de um trecho. As seções transversais são
-aproximadas por tubos de raio constante. O volume usa as cápsulas do porte existente,
-nas coordenadas registradas da grade, limitado pelos planos das duas seções. O ar
-inferido por inundação serve à avaliação. A geração recebe o grafo, a parede medida,
-as seções e o registro da grade.
+Os parâmetros de caminhada permanecem `weight=1`, `k=30` e `spacer=5` nas unidades do
+projeto base. Fixou-se uma unidade em meio voxel. Na grade de 16 cm, o passo de
+referência é 0,40 m e o espaçamento máximo ao longo do guia é 1,20 m.
+
+O raio do tubo vem da própria galeria (`--raio mediana_secao`, padrão) e é único no
+recorte. Em cada amostra da linha central refinada, a cada 0,16 m, os centros dos voxels
+de parede medida numa fatia de ±1 voxel em torno do plano normal à tangente são divididos
+em 16 setores angulares. Cada setor guarda a parede mais próxima do eixo, o que ignora
+paredes de outras galerias atrás dela. A medida da seção é a mediana desses valores; com
+menos de oito setores medidos, vale a distância à parede mais próxima. O raio do recorte
+é a mediana das medidas ao longo do eixo, menos meio voxel para não escavar o voxel da
+própria parede, com mínimo de √3/2 voxel. Ele fica fixo do início ao fim do recorte, como
+o raio da cena no projeto base. `area_equivalente` troca a medida da seção pelo raio do
+círculo de mesma área, √(média de r²). `constante` reproduz a coleta de raio fixo: raio 7
+da cena, 0,56 m.
+
+A parede medida define o eixo e o raio, mas não recorta a saída. O volume usa as
+cápsulas nas coordenadas registradas da grade, limitado só pelos planos das duas
+seções. O ar inferido por inundação serve à avaliação. A geração recebe o grafo, a
+parede medida, as seções e o registro da grade.
 
 ```bash
 uv run --locked poe gerar-rw-recorte --surface <recorte>/surface.npz \
@@ -33,8 +44,9 @@ uv run --locked poe gerar-rw-recorte --surface <recorte>/surface.npz \
 
 O comando escreve na grade nativa. O benchmark pode aplicar a janela inteira de `64³`
 cadastrada no fold, deslocando a origem pelos mesmos voxels da parede e do ar de
-referência. Os waypoints, a escala, os estados do refinamento e a distância do último
-passo ao ponto de seção são registrados para inspeção. As cenas fixas descritas nas
+referência. Os waypoints, a escala, os estados do refinamento, a distância do último
+passo ao ponto de seção, a regra do raio, a linha central refinada, a medida de cada
+seção e o raio do recorte são registrados para inspeção. As cenas fixas descritas nas
 seções seguintes continuam disponíveis como demonstrações do porte.
 
 ```text

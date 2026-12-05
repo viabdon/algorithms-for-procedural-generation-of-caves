@@ -26,12 +26,14 @@ SCOPES = {
         "sdf/manipulacao.py": "deslocar_zero manipular_sdf comprimir_log",
     },
     "rw_linha_central": {
-        RW + "recorte.py": ("SCENE_PARAMETERS SCENE_UNITS_PER_VOXEL WAYPOINT_SPACERS CropFrame "
-                            "WaypointWalk prepare_waypoints"),
+        RW + "recorte.py": ("SCENE_PARAMETERS SCENE_UNITS_PER_VOXEL WAYPOINT_SPACERS RADIUS_RULES "
+                            "RADIUS_RULE SECTION_SECTORS SECTION_MIN_SECTORS "
+                            "SECTION_HALF_WIDTH_VOXELS WALL_MARGIN_VOXELS CropFrame WaypointWalk "
+                            "section_radii crop_radius prepare_waypoints"),
         RW + "cena.py": "Grafo",
         RW + "caminhada.py": ("TOLERANCIA_UNITY MAXIMO_DE_PASSOS movimentos_com_meio_passo "
                               "movimento_ponderado iguais cortar_lacos caminhar gerar_caminhos"),
-        RW + "voxelizacao.py": "escavar_trecho escavar_caminhos",
+        RW + "voxelizacao.py": "RAIO_MINIMO escavar_trecho escavar_caminhos",
         "datastream/centreline.py": "Passage passage_paths passages_from_graph",
         "datastream/centreline_walk.py": ("COMPLETE WalkSettings Walk _unit _cap _rotation_to "
                                          "reverse _Route _sector_share walk_route"),
